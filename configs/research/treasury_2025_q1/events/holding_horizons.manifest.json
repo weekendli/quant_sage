@@ -1,0 +1,115 @@
+{
+  "schema_version": "holding_horizon_event_configuration_v1",
+  "created_at": "2026-11-12T15:49:59.974717+00:00",
+  "status": "configuration_only",
+  "holding_hour": {
+    "primary": "60m",
+    "profiles": [
+      {
+        "file": "holding_1h/context_10s.yaml",
+        "role": "hour_entry_context",
+        "feature_set_ref": "treasury_low_redundancy_v1@2",
+        "upstream_run_count": 12,
+        "item_ids": [
+          "price_move_slow",
+          "obi_broad",
+          "depth_level_now",
+          "spread_now",
+          "coverage_stress",
+          "size_cost",
+          "quote_interval_now"
+        ],
+        "interval": "10s",
+        "max_feature_age": "5s",
+        "baseline_window": "30m",
+        "min_obs": 60,
+        "reset_duration": "30s",
+        "config_hash": "sha256:5e502aa7001239a041710b8c7ffab520e0e1abe67c16d9c5628ede9a04e97023",
+        "execution_status": "configuration_only_not_executed",
+        "queue_support": "requires_owner_event_dispatch_extension"
+      },
+      {
+        "file": "holding_1h/statistics_30s.yaml",
+        "role": "hour_volatility_liquidity_context",
+        "feature_set_ref": "treasury_low_redundancy_v1@2",
+        "upstream_run_count": 12,
+        "item_ids": [
+          "price_dispersion",
+          "depth_instability"
+        ],
+        "interval": "30s",
+        "max_feature_age": "6s",
+        "baseline_window": "30m",
+        "min_obs": 20,
+        "reset_duration": "1m",
+        "config_hash": "sha256:93d0f286e6eb0b891398f311f22a88c5c5162e1a435ea93441ebcf55a609914d",
+        "execution_status": "configuration_only_not_executed",
+        "queue_support": "requires_owner_event_dispatch_extension"
+      }
+    ]
+  },
+  "holding_multiday": {
+    "primary_trading_days": 3,
+    "comparison_trading_days": [
+      2,
+      5
+    ],
+    "profiles": [
+      {
+        "file": "holding_multiday/entry_1m.yaml",
+        "role": "multiday_intraday_entry_context",
+        "feature_set_ref": "treasury_low_redundancy_v1@2",
+        "upstream_run_count": 12,
+        "item_ids": [
+          "price_move_slow",
+          "obi_broad",
+          "depth_level_now",
+          "coverage_stress",
+          "size_cost",
+          "spread_now"
+        ],
+        "interval": "1m",
+        "max_feature_age": "5s",
+        "baseline_window": "60m",
+        "min_obs": 20,
+        "reset_duration": "3m",
+        "config_hash": "sha256:4e3c698b44dfa93e28d1fb0afa49f8a9798f952e37be15b928d196afe586524d",
+        "execution_status": "configuration_only_not_executed",
+        "queue_support": "requires_owner_event_dispatch_extension"
+      },
+      {
+        "file": "holding_multiday/risk_10s.yaml",
+        "role": "multiday_intraday_risk_monitor",
+        "feature_set_ref": "treasury_low_redundancy_v1@2",
+        "upstream_run_count": 12,
+        "item_ids": [
+          "price_move_fast",
+          "depth_level_now",
+          "coverage_stress",
+          "size_cost",
+          "spread_now"
+        ],
+        "interval": "10s",
+        "max_feature_age": "5s",
+        "baseline_window": "30m",
+        "min_obs": 60,
+        "reset_duration": "30s",
+        "config_hash": "sha256:743f9282f9fe8f9bbc28d865a1ede9c4766c2cf3f28212d54f6e9bfafdfbb7ae",
+        "execution_status": "configuration_only_not_executed",
+        "queue_support": "requires_owner_event_dispatch_extension"
+      }
+    ],
+    "cross_day_detection_implemented": false
+  },
+  "all_profiles_bind_original_12_runs": true,
+  "upstream_readiness_rechecked": false,
+  "artifact_coverage_verified": false,
+  "detector_executed": false,
+  "composite_rules_executed": false,
+  "parameters_calibrated": false,
+  "execution_gates": [
+    "Refresh original12-run status and verify selected value/audit refs/hashes and cohort/session coverage.",
+    "Coordinate single-owner execution; current owner queue supports Step03–05, not event dispatch.",
+    "Existing frozen source/Study/split identities are unchanged; record Step06 execution scope separately."
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "checked_at": "2026-11-12T15:39:45.305402+00:00",
+  "read_only_audit": true,
+  "runs": [
+    {
+      "run_id": "run_e6113a0627344daa899c14527c71d729",
+      "earliest_publication": "2026-11-12T08:10:20.140096+00:00",
+      "latest_publication": "2026-11-12T15:39:43.908765+00:00",
+      "publication_receipts": 4629,
+      "unique_work_keys": 4629,
+      "duplicate_work_keys": 0,
+      "duplicate_result_ids": 0,
+      "receipt_attempt_counts": {
+        "1": 4629
+      },
+      "stage_directory_attempt_counts": {
+        "1": 4629
+      },
+      "sampled_artifacts": [
+        {
+          "artifact_uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_e6113a0627344daa899c14527c71d729/stages/stage_cae272a59caa41f3a53fdbfc64333e3c-attempt-1/artifacts/result/payload",
+          "hash": "sha256:aa2f5261491a82413a0cbb3a3af26411df58416d88b4e92d2afe748b5a13c575",
+          "producer_stage": "research_step_3",
+          "published_at": "2026-11-12T08:10:20.140096+00:00"
+        },
+        {
+          "artifact_uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_e6113a0627344daa899c14527c71d729/stages/stage_cae272a59caa41f3a53fdbfc64333e3c-attempt-1/artifacts/audit/payload",
+          "hash": "sha256:93a8d8f9d6ba7ad0e961bacd96568a5296b394eba26d61da3f232649a33d42a0",
+          "producer_stage": "research_step_3",
+          "published_at": "2026-11-12T08:10:20.140096+00:00"
+        },
+        {
+          "artifact_uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_e6113a0627344daa899c14527c71d729/stages/stage_ab760e0a1e5a4df29fb885b09a598623-attempt-1/artifacts/result/payload",
+          "hash": "sha256:fc8b66f7621f9b27741d63893359646e345a6e231b7f88438e4cd828324cbbde",
+          "producer_stage": "research_step_3",
+          "published_at": "2026-11-12T15:39:42.263873+00:00"
+        },
+        {
+          "artifact_uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_e6113a0627344daa899c14527c71d729/stages/stage_ab760e0a1e5a4df29fb885b09a598623-attempt-1/artifacts/audit/payload",
+          "hash": "sha256:c0cdda7a33d4d2e8677d61cf10241aea4b9729f8e2896536c5d81fa6ed5c7e30",
+          "producer_stage": "research_step_3",
+          "published_at": "2026-11-12T15:39:42.263873+00:00"
+        },
+        {
+          "artifact_uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_e6113a0627344daa899c14527c71d729/stages/stage_40a2ce794f7b4175a9ef35fa4f0c4d2d-attempt-1/artifacts/result/payload",
+          "hash": "sha256:c4fb03364fd6efbec80436e3600134c5cb87ab9f44f959b3fe9643734b37647c",
+          "producer_stage": "research_step_5",
+          "published_at": "2026-11-12T08:10:22.727504+00:00"
+        },
+        {
+          "artifact_uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_e6113a0627344daa899c14527c71d729/stages/stage_40a2ce794f7b4175a9ef35fa4f0c4d2d-attempt-1/artifacts/audit/payload",
+          "hash": "sha256:a4e4e3d6b40bff655d08448f2eaf3742361e4896956ec829b6f997cf92f6022e",
+          "producer_stage": "research_step_5",
+          "published_at": "2026-11-12T08:10:22.727504+00:00"
+        },
+        {
+          "artifact_uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_e6113a0627344daa899c14527c71d729/stages/stage_e3481441ba2342479b615a05185eae70-attempt-1/artifacts/result/payload",
+          "hash": "sha256:eda91b4ed6d4bda3d583098b38821c862a5f06a159ea0ca73100d166a3505c48",
+          "producer_stage": "research_step_5",
+          "published_at": "2026-11-12T15:39:02.748632+00:00"
+        },
+        {
+          "artifact_uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_e6113a0627344daa899c14527c71d729/stages/stage_e3481441ba2342479b615a05185eae70-attempt-1/artifacts/audit/payload",
+          "hash": "sha256:98a528a49f8dd3c5c1b21d69f1cbf6364097e55336f5be018ba602e8dbd05988",
+          "producer_stage": "research_step_5",
+          "published_at": "2026-11-12T15:39:02.748632+00:00"
+        },
+        {
+          "artifact_uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_e6113a0627344daa899c14527c71d729/stages/stage_fbeff49102c4416f8fbd28936b47c194-attempt-1/artifacts/result/payload",
+          "hash": "sha256:2f54739a2a79bed59ffdeee2f2d067d75e8e61c03f4e59a16d7e143ce221c1ae",
+          "producer_stage": "research_step_4",
+          "published_at": "2026-11-12T08:10:27.686814+00:00"
+        },
+        {
+          "artifact_uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_e6113a0627344daa899c14527c71d729/stages/stage_fbeff49102c4416f8fbd28936b47c194-attempt-1/artifacts/audit/payload",
+          "hash": "sha256:3b2d04e2c9f3018e33d45e3a0e063819ba582a2a1d1f957c1f4cac822e5a06b9",
+          "producer_stage": "research_step_4",
+          "published_at": "2026-11-12T08:10:27.686814+00:00"
+        },
+        {
+          "artifact_uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_e6113a0627344daa899c14527c71d729/stages/stage_38c7be5def734b28b88c4c8984b3b7ff-attempt-1/artifacts/result/payload",
+          "hash": "sha256:e1ed8aceab436ff7181c5772f9b086d636e4160f15928b292db0a8c43fde0e09",
+          "producer_stage": "research_step_4",
+          "published_at": "2026-11-12T15:39:43.908765+00:00"
+        },
+        {
+          "artifact_uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_e6113a0627344daa899c14527c71d729/stages/stage_38c7be5def734b28b88c4c8984b3b7ff-attempt-1/artifacts/audit/payload",
+          "hash": "sha256:b4538bb7bd8d6a290ea3c2f252df4e949a86c9ad0918ca8243889b131c331253",
+          "producer_stage": "research_step_4",
+          "published_at": "2026-11-12T15:39:43.908765+00:00"
+        }
+      ]
+    },
+    {
+      "run_id": "run_c3875a754d88442fae53afcbe4165e0d",
+      "earliest_publication": "2026-11-12T08:04:59.544939+00:00",
+      "latest_publication": "2026-11-12T15:39:37.132860+00:00",
+      "publication_receipts": 4654,
+      "unique_work_keys": 4654,
+      "duplicate_work_keys": 0,
+      "duplicate_result_ids": 0,
+      "receipt_attempt_counts": {
+        "1": 4654
+      },
+      "stage_directory_attempt_counts": {
+        "1": 4654
+      },
+      "sampled_artifacts": [
+        {
+          "artifact_uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_c3875a754d88442fae53afcbe4165e0d/stages/stage_16dd34473eca4a50b19a6e311c8b94d8-attempt-1/artifacts/result/payload",
+          "hash": "sha256:fe187c2a157051c4a6c5e5f1534682b07a5d81e6bb24f3dee5086bf986341d5d",
+          "producer_stage": "research_step_4",
+          "published_at": "2026-11-12T08:05:02.154158+00:00"
+        },
+        {
+          "artifact_uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_c3875a754d88442fae53afcbe4165e0d/stages/stage_16dd34473eca4a50b19a6e311c8b94d8-attempt-1/artifacts/audit/payload",
+          "hash": "sha256:f68a9eb056e47002be0712b141e2b869b0b822c5a610e963e87de0cd313c1b54",
+          "producer_stage": "research_step_4",
+          "published_at": "2026-11-12T08:05:02.154158+00:00"
+        },
+        {
+          "artifact_uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_c3875a754d88442fae53afcbe4165e0d/stages/stage_bbd5affaa7ea415fa1af37a2f261503d-attempt-1/artifacts/result/payload",
+          "hash": "sha256:99e204b2db701d4cedfb58e2a673030bfac3839db476fc9c6a289b12276fc125",
+          "producer_stage": "research_step_4",
+          "published_at": "2026-11-12T15:39:28.860026+00:00"
+        },
+        {
+          "artifact_uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_c3875a754d88442fae53afcbe4165e0d/stages/stage_bbd5affaa7ea415fa1af37a2f261503d-attempt-1/artifacts/audit/payload",
+          "hash": "sha256:80cb47be8cd633d56f7ff37fa93d78bb03bea2bcff58fdfeda7c31d0dfb9804a",
+          "producer_stage": "research_step_4",
+          "published_at": "2026-11-12T15:39:28.860026+00:00"
+        },
+        {
+          "artifact_uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_c3875a754d88442fae53afcbe4165e0d/stages/stage_8afc057fd9444b34968ff77e87652f7d-attempt-1/artifacts/result/payload",
+          "hash": "sha256:f83174833ea38492522b0eeeb8c048c44baddaa34ffa84ea15b820e107a86adc",
+          "producer_stage": "research_step_3",
+          "published_at": "2026-11-12T08:04:59.544939+00:00"
+        },
+        {
+          "artifact_uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_c3875a754d88442fae53afcbe4165e0d/stages/stage_8afc057fd9444b34968ff77e87652f7d-attempt-1/artifacts/audit/payload",
+          "hash": "sha256:3089f63e98601f68a05bb6b53f234e732fc1eba82696076b014512f501adcd8a",
+          "producer_stage": "research_step_3",
+          "published_at": "2026-11-12T08:04:59.544939+00:00"
+        },
+        {
+          "artifact_uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_c3875a754d88442fae53afcbe4165e0d/stages/stage_4420a837de624bad8be6d538293619dc-attempt-1/artifacts/result/payload",
+          "hash": "sha256:5c8f1210229e8d1178536f9a6b8d4399312836598f915a8f91fc1af4f27e81ce",
+          "producer_stage": "research_step_3",
+          "published_at": "2026-11-12T15:39:28.458279+00:00"
+        },
+        {
+          "artifact_uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_c3875a754d88442fae53afcbe4165e0d/stages/stage_4420a837de624bad8be6d538293619dc-attempt-1/artifacts/audit/payload",
+          "hash": "sha256:fd33d937ac5e759215e283699af41e9b3d0d28c301d226d713ecf5db519d2b2c",
+          "producer_stage": "research_step_3",
+          "published_at": "2026-11-12T15:39:28.458279+00:00"
+        },
+        {
+          "artifact_uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_c3875a754d88442fae53afcbe4165e0d/stages/stage_2b00eb5f468641b79d40135cbf8bcf54-attempt-1/artifacts/result/payload",
+          "hash": "sha256:e18fae6788073936f9013e834338182449ae14e077f0c03a53f326608d9de64e",
+          "producer_stage": "research_step_5",
+          "published_at": "2026-11-12T08:05:05.218278+00:00"
+        },
+        {
+          "artifact_uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_c3875a754d88442fae53afcbe4165e0d/stages/stage_2b00eb5f468641b79d40135cbf8bcf54-attempt-1/artifacts/audit/payload",
+          "hash": "sha256:eb857c6886522fab91dd759b441ddd9a443c4244ef56012ebe149030994a64d0",
+          "producer_stage": "research_step_5",
+          "published_at": "2026-11-12T08:05:05.218278+00:00"
+        },
+        {
+          "artifact_uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_c3875a754d88442fae53afcbe4165e0d/stages/stage_7fd542f156aa47dc96787603e8a1cd7c-attempt-1/artifacts/result/payload",
+          "hash": "sha256:e33bd8614fef29fec02c6e857b469514d46a049edef77fb1040f9d538e818243",
+          "producer_stage": "research_step_5",
+          "published_at": "2026-11-12T15:39:37.132860+00:00"
+        },
+        {
+          "artifact_uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_c3875a754d88442fae53afcbe4165e0d/stages/stage_7fd542f156aa47dc96787603e8a1cd7c-attempt-1/artifacts/audit/payload",
+          "hash": "sha256:e94aad003593829ce60e1d34aefae0041d6945d66a771e4377d5bbc82cd75976",
+          "producer_stage": "research_step_5",
+          "published_at": "2026-11-12T15:39:37.132860+00:00"
+        }
+      ]
+    }
+  ],
+  "rerun_requested_in_this_audit": false,
+  "sample_recheck": {
+    "artifacts": 24,
+    "payload_and_manifest_unchanged": true,
+    "checked_at": "2026-11-12T15:40:23.978673+00:00"
+  },
+  "regression_tests": {
+    "command": "python -m pytest -q tests/test_research_execution.py -k 'published_receipt_recovers_once or database_commit_crash_is_idempotent or cache_reuses_actual_producer'",
+    "passed": 4,
+    "deselected": 15,
+    "elapsed_seconds": 1.31
+  },
+  "conclusion": {
+    "previous_execution_confirmed": true,
+    "duplicate_execute_acknowledged_existing_running_tasks": true,
+    "duplicate_publication_seen_in_scanned_receipts": false,
+    "sample_artifacts_match_hashes": true,
+    "full_numerical_rerun_compared": false,
+    "run_list_not_started_is_not_proof_of_no_execution": true
+  }
+}

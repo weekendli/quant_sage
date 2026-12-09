@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import errno
 import json
 import os
 import signal
@@ -24,6 +25,28 @@ RPC_SCHEMA = "research_rpc_v1"
 STUDY_ID = "planning_study"
 SOURCE_REF = "planning_source@1"
 FEATURE_SET_REF = "planning_features@1"
+
+
+@pytest.mark.parametrize("error_number", [errno.EPERM, errno.EACCES])
+def test_client_reports_socket_permission_denial(monkeypatch, tmp_path, error_number):
+    from quantsage_discovery.research.rpc import RpcError, rpc_call
+
+    class DeniedSocket:
+        def settimeout(self, timeout):
+            pass
+
+        def connect(self, path):
+            raise PermissionError(error_number, os.strerror(error_number))
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(socket, "socket", lambda *_args: DeniedSocket())
+    with pytest.raises(RpcError) as caught:
+        rpc_call(tmp_path / "registry.duckdb", "owner.status", {}, socket_path=tmp_path / "owner.sock")
+    assert caught.value.code == "OWNER_SOCKET_PERMISSION_DENIED"
+    assert caught.value.retryable is False
+    assert caught.value.details["errno"] == error_number
 
 
 def _envelope(value: Any) -> dict[str, Any]:

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status, hash %}
+{% block content %}
+<header class="detail-header">
+  <div>
+    <a class="back-link" href="/studies/{{ run.study_id }}?tab=runs">← Study Runs</a>
+    <span class="eyebrow">RESEARCH RUN</span>
+    <h1>{{ run.run_id }}</h1>
+    <p>Run 的 COMPLETE/FAILED/NO_WORK 是执行记录，不是研究结论。</p>
+  </div>
+  <div class="detail-status">
+    {{ status(run.status) }}
+    <a class="button secondary" href="/scheduler/tasks/{{ run.run_id }}">在 Scheduler 查看调度证据</a>
+  </div>
+</header>
+
+<section class="grid two">
+  <article class="panel">
+    <h2>上下文</h2>
+    <dl class="meta-grid">
+      <div><dt>Study</dt><dd><a href="/studies/{{ run.study_id }}">{{ run.study_id }}</a></dd></div>
+      <div><dt>Revision</dt><dd>{{ run.study_revision or '未知' }}</dd></div>
+      <div><dt>FeatureSet</dt><dd><a href="/feature-sets/{{ run.feature_set_ref }}"><code>{{ run.feature_set_ref }}</code></a></dd></div>
+      <div><dt>Scope</dt><dd>{{ run.scope|scope_label }}</dd></div>
+      <div><dt>Sources</dt><dd>{{ run.source_refs|join(', ') or '未知' }}</dd></div>
+      <div><dt>Created</dt><dd>{{ run.created_at|datetime(timezone) }}</dd></div>
+    </dl>
+  </article>
+  <article class="panel">
+    <h2>身份与血缘</h2>
+    <dl class="meta-grid">
+      <div><dt>Plan hash</dt><dd>{{ hash(run.plan_hash) }}</dd></div>
+      <div><dt>Config hash</dt><dd>{{ hash(run.config_hash) }}</dd></div>
+      <div><dt>Request key</dt><dd><code>{{ run.request_key or '未知' }}</code></dd></div>
+      <div><dt>Code revision</dt><dd><code>{{ run.code_revision }}</code></dd></div>
+      <div><dt>Parent Run</dt><dd><code>{{ run.parent_run_id or '无' }}</code></dd></div>
+      <div><dt>Split</dt><dd><code>{{ run.split_ref.split_id if run.split_ref else '未知' }}</code></dd></div>
+    </dl>
+  </article>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><div><span class="eyebrow">EXECUTION GRAPH</span><h2>Item executions</h2></div></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Item</th><th>Feature</th><th>Role</th><th>State</th><th>Attempt</th><th>Result refs</th></tr></thead>
+      <tbody>
+      {% for item in run.item_executions %}
+        <tr>
+          <td>{{ item.item_ids|join(', ') or '—' }}</td>
+          <td><code>{{ item.feature_ref or item.definition_ref or '未知' }}</code><small>{{ hash(item.definition_hash) }}</small></td>
+          <td>{{ item.role or '未知' }}</td>
+          <td>{{ status(item.state or item.status) }}{% if item.blocked_reason %}<small>{{ item.blocked_reason }}</small>{% endif %}</td>
+          <td>{{ item.attempt }}</td>
+          <td>{% for ref in item.result_refs or [] %}<a href="/results/{{ ref }}?study_id={{ run.study_id }}"><code>{{ ref }}</code></a>{% else %}<span class="muted">—</span>{% endfor %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<details class="panel">
+  <summary>查看冻结计划与摘要</summary>
+  <pre>{{ run.plan|prettyjson }}</pre>
+</details>
+{% endblock %}

@@ -16,7 +16,11 @@ import pyarrow.parquet as pq
 
 from quantsage_discovery.core.errors import ArtifactValidationError
 
-from .business_windows import BUSINESS_AUDIT_SCHEMA, BusinessOutput
+from .business_windows import (
+    BUSINESS_AUDIT_SCHEMA,
+    BUSINESS_AUDIT_SCHEMA_V2,
+    BusinessOutput,
+)
 from .errors import ResearchValidationError
 from .gap_policy import (
     GAP_POLICY_VERSION,
@@ -42,40 +46,69 @@ from .statistical_backends import (
 
 PROVIDER_ID = "quantsage_statistical_windows"
 PROVIDER_KEY = "builtin.statistical_windows"
-CATALOG_VERSION = "2.0.0"
-IMPLEMENTATION_VERSION = "statistical_windows_v4"
-FORMULA_REF = "quantsage_statistical_descriptions@2"
-INPUT_VIEW_POLICY = "step05_input_whitelist@2"
+CATALOG_VERSION = "3.0.0"
+IMPLEMENTATION_VERSION = "statistical_windows_v5"
+FORMULA_REF = "quantsage_statistical_descriptions@3"
+INPUT_VIEW_POLICY = "step05_input_whitelist@3"
 STATISTICAL_AUDIT_TYPE = "statistical_window_audit"
-STATISTICAL_AUDIT_SCHEMA_VERSION = "statistical_window_audit_v2"
-STATISTICAL_AUDIT_SCHEMA = BUSINESS_AUDIT_SCHEMA.append(pa.field("metric_id", pa.string()))
-for _field in (
-    pa.field("library_name", pa.string()),
-    pa.field("library_metric_name", pa.string()),
-    pa.field("library_version", pa.string()),
-    pa.field("source_revision", pa.string()),
-    pa.field("parameters_json", pa.string()),
-    pa.field("input_unit", pa.string()),
-    pa.field("output_unit", pa.string()),
-    pa.field("backend_kind", pa.string()),
-    pa.field("backend_elapsed_ms", pa.float64()),
-    pa.field("backend_warnings", pa.list_(pa.string()), nullable=False),
-    pa.field("n_unique", pa.int64(), nullable=False),
-):
-    STATISTICAL_AUDIT_SCHEMA = STATISTICAL_AUDIT_SCHEMA.append(_field)
+STATISTICAL_AUDIT_SCHEMA_VERSION = "statistical_window_audit_v3"
+STATISTICAL_AUDIT_SCHEMA_VERSION_V2 = "statistical_window_audit_v2"
+SUPPORTED_STATISTICAL_AUDIT_SCHEMA_VERSIONS = frozenset({
+    STATISTICAL_AUDIT_SCHEMA_VERSION_V2,
+    STATISTICAL_AUDIT_SCHEMA_VERSION,
+})
 
 
-def validate_statistical_audit_parquet(path: Any) -> None:
+def _statistical_audit_schema(base: pa.Schema) -> pa.Schema:
+    schema = base.append(pa.field("metric_id", pa.string()))
+    for field in (
+        pa.field("library_name", pa.string()),
+        pa.field("library_metric_name", pa.string()),
+        pa.field("library_version", pa.string()),
+        pa.field("source_revision", pa.string()),
+        pa.field("parameters_json", pa.string()),
+        pa.field("input_unit", pa.string()),
+        pa.field("output_unit", pa.string()),
+        pa.field("backend_kind", pa.string()),
+        pa.field("backend_elapsed_ms", pa.float64()),
+        pa.field("backend_warnings", pa.list_(pa.string()), nullable=False),
+        pa.field("n_unique", pa.int64(), nullable=False),
+    ):
+        schema = schema.append(field)
+    return schema
+
+
+STATISTICAL_AUDIT_SCHEMA_V2 = _statistical_audit_schema(BUSINESS_AUDIT_SCHEMA_V2)
+STATISTICAL_AUDIT_SCHEMA = _statistical_audit_schema(BUSINESS_AUDIT_SCHEMA)
+
+
+def _validate_statistical_audit_parquet(
+    path: Any,
+    schema: pa.Schema,
+    label: str,
+) -> None:
     try:
         parquet = pq.ParquetFile(path)
     except Exception as exc:
         raise ArtifactValidationError(
             f"cannot read statistical audit Parquet: {exc}"
         ) from exc
-    if not parquet.schema_arrow.equals(STATISTICAL_AUDIT_SCHEMA, check_metadata=False):
+    if not parquet.schema_arrow.equals(schema, check_metadata=False):
         raise ArtifactValidationError(
-            "statistical audit schema does not match statistical_window_audit_v2"
+            f"statistical audit schema does not match {label}"
         )
+
+
+def validate_statistical_audit_parquet(path: Any) -> None:
+    _validate_statistical_audit_parquet(
+        path, STATISTICAL_AUDIT_SCHEMA, STATISTICAL_AUDIT_SCHEMA_VERSION,
+    )
+
+
+def validate_statistical_audit_parquet_v2(path: Any) -> None:
+    _validate_statistical_audit_parquet(
+        path, STATISTICAL_AUDIT_SCHEMA_V2, STATISTICAL_AUDIT_SCHEMA_VERSION_V2,
+    )
 
 METRICS = {
     "mean": ("Arithmetic mean", "source_unit"),
@@ -215,13 +248,13 @@ INPUT_VIEW_WHITELIST = {
         "F09", "dimensionless", _profile_metrics(_SIGNED_DESCRIPTIONS, signed=True, arch=True),
     ),
     "business:volume_to_depth": (
-        "F10", "source_size_unit", _profile_metrics(_NONNEGATIVE_DESCRIPTIONS),
+        "F10", "dimensionless", _profile_metrics(_NONNEGATIVE_DESCRIPTIONS),
     ),
     "business:mid_move_ticks": (
         "F11", "ticks", _profile_metrics(_SIGNED_DESCRIPTIONS, signed=True, arch=True),
     ),
     "business:flow_impact_eff": (
-        "F12", "dimensionless", _profile_metrics(_SIGNED_DESCRIPTIONS, signed=True, arch=True),
+        "F12", "ticks", _profile_metrics(_SIGNED_DESCRIPTIONS, signed=True, arch=True),
     ),
 }
 
@@ -344,7 +377,7 @@ def metric_set_document() -> dict[str, Any]:
     return {
         "schema_version": "metric_set_v1",
         "metric_set_id": "basic_description",
-        "version": 3,
+        "version": 4,
         "metrics": [f"stat.{name}@{CATALOG_VERSION}" for name in METRICS],
     }
 
@@ -358,19 +391,19 @@ def shape_metric_set_documents() -> list[dict[str, Any]]:
         {
             "schema_version": "metric_set_v1",
             "metric_set_id": "catch22_classic_22",
-            "version": 1,
+            "version": 2,
             "metrics": catch22,
         },
         {
             "schema_version": "metric_set_v1",
             "metric_set_id": "tsfeatures_selected_8",
-            "version": 1,
+            "version": 2,
             "metrics": tsfeatures,
         },
         {
             "schema_version": "metric_set_v1",
             "metric_set_id": "catch22_plus_selected_tsfeatures_30",
-            "version": 1,
+            "version": 2,
             "metrics": catch22 + tsfeatures,
         },
     ]
@@ -436,6 +469,31 @@ def validate_statistical_input(
                 "admissible_metrics": sorted(admitted_metrics),
             },
         )
+
+
+class UnsupportedStatisticalImplementationError(ArtifactValidationError):
+    """A frozen statistical definition requires code that is not retained."""
+
+    code = "UNSUPPORTED_IMPLEMENTATION_VERSION"
+    retryable = False
+
+
+def ensure_dispatch_supported(feature: dict[str, Any]) -> None:
+    """Reject recomputation when the frozen statistical implementation is absent."""
+    implementation = feature.get("implementation", {})
+    version = (
+        implementation.get("metric_implementation_version")
+        or implementation.get("implementation_version")
+    )
+    if version == IMPLEMENTATION_VERSION:
+        return
+    raise UnsupportedStatisticalImplementationError(
+        "statistical implementation is not available for recomputation: "
+        f"{version!r}; current dispatch supports {IMPLEMENTATION_VERSION!r}. "
+        "Historical completed results remain queryable, but this old definition "
+        "must either have a verified cache result or be re-created with the current "
+        "catalog version. Reason: UNSUPPORTED_IMPLEMENTATION_VERSION."
+    )
 
 
 def compute_statistical_window(
@@ -517,7 +575,7 @@ def compute_statistical_window(
         reason = None
         max_age_seen = None
         valid_sample_count = 0
-        sample_gaps: tuple[dict[str, Any], ...] = ()
+        sample_gap_by_key: dict[tuple[str, ...], dict[str, Any]] = {}
         inherited_gap_event_ids: set[str] = set()
         inherited_evidence_ids: set[str] = set()
         sample_time = grid_time - window + interval
@@ -528,37 +586,69 @@ def compute_statistical_window(
                 reason = "INSUFFICIENT_HISTORY"
                 samples = []
                 break
+            matched_time = times[index]
             age = sample_time - times[index]
             max_age_seen = age if max_age_seen is None else max(max_age_seen, age)
-            sample_gaps = _sample_gaps(
-                context, partition, sample_time - interval, sample_time,
+            cell_gaps = _sample_gaps(
+                context,
+                partition,
+                sample_time - interval,
+                sample_time,
+                include_start=False,
             )
-            if sample_gaps:
+            bridge_gaps = _sample_gaps(
+                context,
+                partition,
+                matched_time,
+                sample_time,
+                include_start=True,
+            )
+            matched_gaps = _merge_sample_gaps(cell_gaps, bridge_gaps)
+            for event in matched_gaps:
+                key = (
+                    str(event.get("event_id") or ""),
+                    str(event.get("evidence_record_id") or ""),
+                    str(event.get("start_time") or ""),
+                    str(event.get("end_time") or ""),
+                    str(event.get("boundary") or ""),
+                )
+                sample_gap_by_key[key] = event
+
+            input_evidence = audit_by_time.get(matched_time, {})
+            parent_event_ids = input_evidence.get("source_gap_event_ids") or ()
+            parent_evidence_ids = (
+                input_evidence.get("source_gap_evidence_record_ids") or ()
+            )
+            parent_gap = (
+                input_evidence.get("invalid_reason") == KNOWN_SOURCE_GAP
+                or bool(parent_event_ids)
+                or bool(parent_evidence_ids)
+            )
+            inherited_gap_event_ids.update(parent_event_ids)
+            inherited_evidence_ids.update(parent_evidence_ids)
+            if matched_gaps or parent_gap:
                 reason = KNOWN_SOURCE_GAP
                 samples = []
-                break
+                sample_time += interval
+                continue
             if age > max_age:
-                reason = "STALE_DATA"
+                if reason is None:
+                    reason = "STALE_DATA"
                 samples = []
-                break
+                sample_time += interval
+                continue
             value = values[index]
             if value is None or not math.isfinite(value):
-                input_evidence = audit_by_time.get(times[index], {})
-                if input_evidence.get("invalid_reason") == KNOWN_SOURCE_GAP:
-                    reason = KNOWN_SOURCE_GAP
-                    inherited_gap_event_ids.update(
-                        input_evidence.get("source_gap_event_ids") or (),
-                    )
-                    inherited_evidence_ids.update(
-                        input_evidence.get("source_gap_evidence_record_ids") or (),
-                    )
-                else:
+                if reason is None:
                     reason = "WINDOW_NA"
                 samples = []
-                break
-            samples.append(float(value))
+                sample_time += interval
+                continue
+            if reason is None:
+                samples.append(float(value))
             valid_sample_count += 1
             sample_time += interval
+        sample_gaps = tuple(sample_gap_by_key[key] for key in sorted(sample_gap_by_key))
         if reason is None and len(samples) < min_samples:
             reason = "INSUFFICIENT_HISTORY"
         row = {
@@ -611,6 +701,7 @@ def compute_statistical_window(
                 context.gap_manifest_hash if context is not None else None
             ),
             "gap_policy_version": GAP_POLICY_VERSION,
+            "count_basis": "window_sample_slots",
         })
         if context is not None:
             audits[-1]["warning_flags"] = sorted({
@@ -624,45 +715,47 @@ def compute_statistical_window(
 
     backend_warning = None
     if metric_key.startswith("c22."):
-        try:
-            for row_index, samples in pending:
-                result = run_catch22_metric_detailed(metric_key, samples)
-                _assign_metric_result(
-                    output_rows[row_index], audits[row_index], result, reasons,
-                )
-        except BackendUnavailableError:
-            backend_warning = "BACKEND_UNAVAILABLE"
-            for row_index, _ in pending:
-                _assign_metric_result(
-                    output_rows[row_index], audits[row_index],
-                    BackendMetricResult(
-                        None, "NUMERICAL_FAILURE",
-                        ("BACKEND_UNAVAILABLE",), 0.0,
-                    ),
-                    reasons,
-                )
+        if pending:
+            try:
+                for row_index, samples in pending:
+                    result = run_catch22_metric_detailed(metric_key, samples)
+                    _assign_metric_result(
+                        output_rows[row_index], audits[row_index], result, reasons,
+                    )
+            except BackendUnavailableError:
+                backend_warning = "BACKEND_UNAVAILABLE"
+                for row_index, _ in pending:
+                    _assign_metric_result(
+                        output_rows[row_index], audits[row_index],
+                        BackendMetricResult(
+                            None, "NUMERICAL_FAILURE",
+                            ("BACKEND_UNAVAILABLE",), 0.0,
+                        ),
+                        reasons,
+                    )
     elif metric_key.startswith("tsf."):
-        try:
-            results = run_tsfeature_metrics_detailed(
-                metric_key, [samples for _, samples in pending],
-            )
-            for (row_index, _), result in zip(
-                pending, results, strict=True,
-            ):
-                _assign_metric_result(
-                    output_rows[row_index], audits[row_index], result, reasons,
+        if pending:
+            try:
+                results = run_tsfeature_metrics_detailed(
+                    metric_key, [samples for _, samples in pending],
                 )
-        except BackendUnavailableError:
-            backend_warning = "BACKEND_UNAVAILABLE"
-            for row_index, _ in pending:
-                _assign_metric_result(
-                    output_rows[row_index], audits[row_index],
-                    BackendMetricResult(
-                        None, "NUMERICAL_FAILURE",
-                        ("BACKEND_UNAVAILABLE",), 0.0,
-                    ),
-                    reasons,
-                )
+                for (row_index, _), result in zip(
+                    pending, results, strict=True,
+                ):
+                    _assign_metric_result(
+                        output_rows[row_index], audits[row_index], result, reasons,
+                    )
+            except BackendUnavailableError:
+                backend_warning = "BACKEND_UNAVAILABLE"
+                for row_index, _ in pending:
+                    _assign_metric_result(
+                        output_rows[row_index], audits[row_index],
+                        BackendMetricResult(
+                            None, "NUMERICAL_FAILURE",
+                            ("BACKEND_UNAVAILABLE",), 0.0,
+                        ),
+                        reasons,
+                    )
     else:
         for row_index, samples in pending:
             started = time.perf_counter()
@@ -732,6 +825,10 @@ def _audit_evidence(
         }
         backend_kind = "python"
         parameters = feature.get("parameters", {})
+    input_unit = (input_feature or {}).get("unit")
+    output_unit = feature.get("unit")
+    if output_unit == "source_unit":
+        output_unit = input_unit
     return {
         "metric_id": document["metric_id"],
         "library_name": document["library_name"],
@@ -739,8 +836,8 @@ def _audit_evidence(
         "library_version": document["library_version"],
         "source_revision": document["source_revision"],
         "parameters_json": json.dumps(parameters, sort_keys=True, separators=(",", ":")),
-        "input_unit": (input_feature or {}).get("unit"),
-        "output_unit": feature.get("unit"),
+        "input_unit": input_unit,
+        "output_unit": output_unit,
         "backend_kind": backend_kind,
     }
 
@@ -809,6 +906,8 @@ def _sample_gaps(
     partition: dict[str, Any],
     start: datetime,
     end: datetime,
+    *,
+    include_start: bool,
 ) -> tuple[dict[str, Any], ...]:
     if context is None:
         return ()
@@ -821,8 +920,25 @@ def _sample_gaps(
         session_id=partition["session_id"],
         start=start,
         end=end,
-        include_start=False,
+        include_start=include_start,
     )
+
+
+def _merge_sample_gaps(
+    *groups: tuple[dict[str, Any], ...],
+) -> tuple[dict[str, Any], ...]:
+    by_key = {}
+    for group in groups:
+        for event in group:
+            key = (
+                str(event.get("event_id") or ""),
+                str(event.get("evidence_record_id") or ""),
+                str(event.get("start_time") or ""),
+                str(event.get("end_time") or ""),
+                str(event.get("boundary") or ""),
+            )
+            by_key[key] = event
+    return tuple(by_key[key] for key in sorted(by_key))
 
 
 def _duration_ns(value: Any) -> int:

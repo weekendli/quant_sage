@@ -1,0 +1,13 @@
+{
+  "schema_version": "access_policy_v1",
+  "access_policy_id": "treasury_2025_q1_research",
+  "allowed_uses": [
+    "research"
+  ],
+  "split_refs": [
+    {
+      "uri": "file:///data/src/quant_sage/configs/research/treasury_2025_q1/split_all.json",
+      "content_hash": "sha256:18e899dcb2d986a73c8ad2217ebec22a231759403bdd60dd4a0af73064aba2b3"
+    }
+  ]
+}

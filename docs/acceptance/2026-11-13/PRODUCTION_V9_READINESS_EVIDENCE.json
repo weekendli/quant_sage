@@ -1,0 +1,126 @@
+{
+  "schema_version": "production_v9_readiness_evidence_v1",
+  "generated_at": "2026-11-13",
+  "status": "migration_passed_startup_gate_failed",
+  "production_write_performed": false,
+  "production_owner_touched": false,
+  "production_registry": {
+    "database": "/data/src/quant_sage/artifacts/research/registry.duckdb",
+    "database_bytes": 1782067200,
+    "wal_bytes": 7574957,
+    "database_mtime": "2026-11-12T19:07:58.751179651Z",
+    "wal_mtime": "2026-11-12T19:39:11.280017449Z",
+    "inspection_mode": "filesystem metadata only; active writer lock prevented a fresh read-only DuckDB connection"
+  },
+  "source_snapshot": {
+    "database": "/tmp/qs-registry-audit-20261112/registry.duckdb",
+    "database_bytes": 1693724672,
+    "database_sha256": "sha256:1db0d67fe066e32f6d46fe5e453efcb4d7f679f0174340e930037b9a481a8b46",
+    "wal_bytes": 5786431,
+    "wal_sha256": "sha256:6bd8e3b73fcf9aa84a6da51b6d4609a3a2e7386620b10669da875e8ae9142d04",
+    "schema_version": 8,
+    "rows": {
+      "runs": 33,
+      "stage_runs": 37338,
+      "feature_results": 35339,
+      "run_result_links": 35392,
+      "feature_result_health": 700,
+      "research_dispatch_queue": 33
+    }
+  },
+  "control_wal_replay": {
+    "database_copy": "/data/src/quant_sage/artifacts/benchmarks/qs-v9-control-20261113/registry.duckdb",
+    "raw_open_seconds": 0.331159,
+    "checkpoint_seconds": 3.19756,
+    "database_bytes_after": 1712599040,
+    "database_growth_bytes_from_original": 18874368,
+    "database_growth_mib_from_original": 18.0,
+    "wal_bytes_after": 0
+  },
+  "migration": {
+    "database_copy": "/data/src/quant_sage/artifacts/benchmarks/qs-v9-readiness-20261113/registry.duckdb",
+    "initialization_seconds_including_wal_replay_and_checkpoint": 2.821402,
+    "close_seconds": 0.065179,
+    "process_wall_seconds": 3.01,
+    "process_max_rss_kib": 861812,
+    "database_bytes_immediately_after": 1715220480,
+    "migration_specific_delta_vs_control_bytes": 2621440,
+    "migration_specific_delta_vs_control_mib": 2.5,
+    "wal_bytes_after": 0,
+    "schema_versions_after": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "queue_columns_after": [
+      "run_id",
+      "status",
+      "requested_at",
+      "updated_at",
+      "attempt",
+      "error_json",
+      "task_kind"
+    ],
+    "queue_rows_after": 33,
+    "queue_task_kinds_after": {
+      "feature": 33
+    },
+    "detector_run_requests_rows_after": 0,
+    "rows_after": {
+      "runs": 33,
+      "stage_runs": 37338,
+      "feature_results": 35339,
+      "run_result_links": 35392,
+      "feature_result_health": 700
+    },
+    "feature_results_remain_readable": true
+  },
+  "startup_benchmarks": [
+    {
+      "evidence": "artifacts/benchmarks/qs-v9-readiness-20261113/startup_baseline.json",
+      "receipt_tree_present": false,
+      "socket_ready_seconds": 86.22337816562504,
+      "recovery_complete_seconds": null,
+      "max_rss_kib": 1449264,
+      "valid_for_production_receipt_scan": false,
+      "reason": "The isolated database copy had no artifact/receipt tree."
+    },
+    {
+      "evidence": "artifacts/benchmarks/qs-v9-readiness-20261113/startup_with_receipts.json",
+      "receipt_tree_present": true,
+      "socket_ready_seconds": 248.4322682209313,
+      "recovery_complete_seconds": null,
+      "background_scan_complete_at_socket_ready": false,
+      "max_rss_kib": 1292912,
+      "valid_for_production_receipt_scan": false,
+      "reason": "DB-only isolation changed artifact path identity; receipts referencing production final bundles were quarantined."
+    },
+    {
+      "evidence": "artifacts/benchmarks/qs-v9-readiness-20261113/startup_full_recovery.json",
+      "receipt_tree_present": true,
+      "socket_ready_seconds": 58.520853692665696,
+      "recovery_complete_seconds": 484.441345166415,
+      "runs_recovered": 32,
+      "max_rss_kib": 1672556,
+      "child_user_cpu_seconds": 434.213274,
+      "valid_for_production_receipt_scan": false,
+      "reason": "The run completed against receipt paths that had already been quarantined by the DB-only isolation, and it still demonstrated repeated full-tree recovery work."
+    }
+  ],
+  "startup_findings": [
+    "Socket readiness alone is insufficient; background recovery can remain active for several minutes.",
+    "The recovery status must expose both socket_ready and recovery_complete.",
+    "The isolated DB-only copy cannot faithfully benchmark production receipts because final bundle URIs are absolute.",
+    "A faithful performance gate requires either a mount namespace that preserves the production artifact path or a complete isolated artifact-store copy with all persisted URIs consistently rewritten.",
+    "The complete receipt tree is 37,076 files / about 439 MiB; the artifact run tree is about 12 GiB.",
+    "Recovery repeatedly reconstructs and sorts the full receipt path inventory for every bounded page; this remains a likely full-recovery performance issue."
+  ],
+  "production_release_gate": {
+    "migration_ready": true,
+    "startup_ready": false,
+    "deployment_authorized": false,
+    "required_before_deploy": [
+      "Produce a faithful full-copy benchmark using preserved artifact path identity or a complete rewritten artifact-store fixture.",
+      "Confirm socket-ready and recovery-complete latency under an explicit production SLA.",
+      "Verify RUNNING candidates are reconciled and orphan receipts are still detected without blocking socket startup.",
+      "Run the v9 migration twice or restart an isolated owner to prove completed recovery state is not unnecessarily rescanned.",
+      "Take a quiesced DB+WAL backup of at least 1.8 GB before production migration."
+    ]
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "schema_version": "scheduler_real_acceptance_v1",
+  "observed_at": "2026-11-13T17:23:44Z",
+  "source_registry": "artifacts/research/registry.duckdb",
+  "source_sha256_before": "7c6d6876ef893b52a7502ef8d125d754b8a6b219d3a7141575bcb13581760c61",
+  "source_sha256_after": "7c6d6876ef893b52a7502ef8d125d754b8a6b219d3a7141575bcb13581760c61",
+  "source_mtime_epoch": 1794510478,
+  "source_size_bytes": 1782067200,
+  "temporary_copy": "/tmp/qs-scheduler-real-YEGp3B/registry.duckdb",
+  "temporary_owner_socket": "/tmp/qs-scheduler-real-YEGp3B/owner/owner.sock",
+  "mode": "Read-only GET acceptance against a CoW Registry copy. Temporary owner dispatcher and background recovery were paused. The source Registry was not opened by the copy owner.",
+  "live_owner_comparison": {
+    "services": {
+      "quantsage-research-owner.service": "active/enabled",
+      "quantsage-webui.service": "active/enabled",
+      "deployed_code_contains_scheduler": false
+    },
+    "owner_status": {
+      "active_runs": [],
+      "dispatch_counts": {
+        "done": 32,
+        "failed": 1
+      }
+    },
+    "scheduler_summary_probe": "scheduler.summary returned INVALID_REQUEST: method is not in the RPC allowlist; deployment was not changed.",
+    "runs_list_count": 33,
+    "same_run_live_summary": {
+      "run_id": "run_a079f09bf58a4e57bb014f400ecd3bab",
+      "study_id": "treasury_2025_3plus5_low_redundancy",
+      "study_revision": 2,
+      "feature_set_ref": "treasury_low_redundancy_v1@2",
+      "source_refs": [
+        "cffex_treasury_l2_20250106_20250115@1"
+      ],
+      "split_id": "treasury_2025_3plus5_all_v1",
+      "status": "COMPLETE",
+      "created_at": "2026-11-08T13:42:27.850605+00:00",
+      "updated_at": "2026-11-08T14:28:22.291397+00:00"
+    }
+  },
+  "snapshot_summary": {
+    "task_counts": {
+      "total": 33,
+      "not_queued": 0,
+      "unknown": 0,
+      "orphaned": 0
+    },
+    "kind_counts": {
+      "feature": 33,
+      "event": 0,
+      "composite": 0,
+      "phenomenon": 0,
+      "unknown": 0
+    },
+    "note": "The copy was taken from a file while the live owner was active and did not include later WAL state. Its dispatch counts are evidence for read-only projection only, not current live queue truth."
+  },
+  "detail_sample": {
+    "run_id": "run_a079f09bf58a4e57bb014f400ecd3bab",
+    "task_kind": "feature",
+    "study_id": "treasury_2025_3plus5_low_redundancy",
+    "study_revision": 2,
+    "feature_set_ref": "treasury_low_redundancy_v1@2",
+    "source_refs": [
+      "cffex_treasury_l2_20250106_20250115@1"
+    ],
+    "scope": {
+      "instruments": [
+        "T2503",
+        "TF2503",
+        "TL2503",
+        "TS2503"
+      ],
+      "start": "2025-01-06T01:30:00.000000+00:00",
+      "end": "2025-01-15T07:15:00.000000+00:00",
+      "session_count": 16
+    },
+    "split_ref": {
+      "split_id": "treasury_2025_3plus5_all_v1",
+      "content_hash": "sha256:fc9eaf75e485d32833acb06816f34b5205c22012da625faf04bae4101f605937"
+    },
+    "created_at": "2026-11-08T13:42:27.850605+00:00",
+    "run_status": "COMPLETE",
+    "dispatch_status": "DONE",
+    "dispatch_attempt": 1,
+    "dispatch_requested_at": "2026-11-08T13:42:37.303110+00:00",
+    "dispatch_updated_at": "2026-11-08T14:28:24.705144+00:00",
+    "started_at": null,
+    "finished_at": null,
+    "progress": {
+      "completed": 1664,
+      "total": 1664,
+      "unit": "work_items",
+      "percent": 1.0,
+      "phase": "SUCCEEDED",
+      "source": "stage_runs.aggregate",
+      "last_progress_at": null,
+      "metrics": {
+        "n_total": 11492,
+        "n_valid": 10819,
+        "processed_scope": "complete"
+      },
+      "warnings": []
+    },
+    "restrictions": {
+      "availability_mode": null,
+      "quality_flags": [],
+      "research_only": null,
+      "availability_unverified": null
+    },
+    "references": {
+      "stages_count": 1664,
+      "inputs_count": 1344,
+      "artifacts_count": 3328,
+      "artifacts_health": "unverified"
+    },
+    "stage_page": {
+      "matched_count": 1664,
+      "page_items": 5,
+      "truncated": true,
+      "first_stage_run_id": "stage_cfedc7e8a67842e1bdfa113881edf2c0",
+      "first_stage_name": "research_step_4",
+      "first_stage_status": "SUCCEEDED",
+      "first_stage_started_at": "2026-11-08T13:42:41.865715+00:00",
+      "first_stage_finished_at": "2026-11-08T13:42:43.092662+00:00"
+    },
+    "input_page": {
+      "matched_count": 1344,
+      "page_items": 5,
+      "truncated": true,
+      "sample_ref_id": "art_419e814efdb3fedf560d61d86c84b015db9bf492eb67b8450c93b04242b0f3d3",
+      "sample_content_hash": "sha256:419e814efdb3fedf560d61d86c84b015db9bf492eb67b8450c93b04242b0f3d3",
+      "health": "unverified"
+    },
+    "artifact_page": {
+      "matched_count": 3328,
+      "page_items": 5,
+      "truncated": true,
+      "sample_ref_id": "art_0d0a4816916c58ecbfcee38d09325d9dcd10d310db1c85cb7390b74b73353178",
+      "sample_content_hash": "sha256:0d0a4816916c58ecbfcee38d09325d9dcd10d310db1c85cb7390b74b73353178",
+      "health": "unverified"
+    }
+  },
+  "limitations": [
+    "The live Registry currently has no Event, Composite, or Phenomenon Runs in its feature Run listing; all four types and anomaly combinations are covered by isolated typed fixtures.",
+    "The live owner has no currently active Runs and no Scheduler RPC, so live queue-position acceptance was unavailable and is covered by fixtures.",
+    "The main research owner and WebUI were not restarted, fault-injected, or upgraded.",
+    "Artifacts were not copied or verified; the Scheduler reports unverified reference health by design."
+  ]
+}

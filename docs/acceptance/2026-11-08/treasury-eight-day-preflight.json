@@ -1,0 +1,883 @@
+{
+  "scope": "eight-day read-only data and metadata preflight; no feature computation",
+  "checked_at": "2026-11-08T12:08:41.965003+00:00",
+  "calibration_dates": [
+    "2025-01-06",
+    "2025-01-07",
+    "2025-01-08"
+  ],
+  "observation_dates": [
+    "2025-01-09",
+    "2025-01-10",
+    "2025-01-13",
+    "2025-01-14",
+    "2025-01-15"
+  ],
+  "frozen_calendar_consecutive_dates": "passed",
+  "instrument_date_partitions": 32,
+  "accepted_quote_rows_including_noncontinuous_phases": 696084,
+  "quote_rows_by_instrument": {
+    "TS2503": 131756,
+    "TF2503": 164284,
+    "T2503": 181317,
+    "TL2503": 218727
+  },
+  "positive_price_grid_check": {
+    "fields": [
+      "bid_price_1",
+      "bid_price_2",
+      "bid_price_3",
+      "bid_price_4",
+      "bid_price_5",
+      "ask_price_1",
+      "ask_price_2",
+      "ask_price_3",
+      "ask_price_4",
+      "ask_price_5"
+    ],
+    "tick_by_product": {
+      "T": "0.005",
+      "TF": "0.005",
+      "TS": "0.002",
+      "TL": "0.01"
+    },
+    "off_grid_positive_price_cells_by_instrument": {
+      "TS2503": 0,
+      "TF2503": 0,
+      "T2503": 0,
+      "TL2503": 0
+    },
+    "method": "DuckDB decimal modulo against user-supplied tick, scanning all selected accepted-quote partitions; nonpositive/null prices excluded from this sanity check",
+    "limitations": "Does not prove official historical rule validity, complete sessions, or source quantity semantics. No new full artifact rehash was performed."
+  },
+  "metadata_ref": {
+    "uri": "file:///data/src/quant_sage/configs/reference/cffex_market_metadata_20250106_20250115.scoped.json",
+    "content_hash": "sha256:a5a6ff7a9d692838731ce88ba6f1bdb50003d04b8a2032bb9736ddd1c91e29b5"
+  },
+  "metadata_schema_and_target_coverage": "passed",
+  "metadata_source_binding": "pending",
+  "feature_values_computed": false,
+  "registry_frozen": false,
+  "research_run_submitted": false,
+  "onboarding_entry_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/onboarding/onboard/snapshot_196d8ba3203cebdc50f94420a373638c4b0db6f98f4d7b2fe87b3a0220465fc2/1ea99d6d79592680e791512303d280e66ba1a9d83f00592ea79b218fa8610ea8/onboarding.json",
+  "frozen_calendar_ref": {
+    "artifact_id": "art_58e71cd522ee6fd82a450b8118ca83bebc740689ca6408eb525eb4635eca2f4d",
+    "artifact_type": "calendar",
+    "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+    "content_hash": "sha256:58e71cd522ee6fd82a450b8118ca83bebc740689ca6408eb525eb4635eca2f4d",
+    "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/calendar/manifest.json",
+    "partition_keys": {},
+    "row_count": 1594,
+    "run_id": "step02-full79-20261103-r1",
+    "schema_version": "1.0.0",
+    "stage_name": "onboard",
+    "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+    "stage_version": "1.0.0",
+    "time_max": null,
+    "time_min": null,
+    "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/calendar/calendar.parquet"
+  },
+  "selected_quote_refs": [
+    {
+      "instrument_id": "T2503",
+      "trade_date": "2025-01-06",
+      "artifact_ref": {
+        "artifact_id": "art_9a048526d0d8512bae8d1b8344cb43aa41c39534078c4c7a91efb70ad17d4181",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:9a048526d0d8512bae8d1b8344cb43aa41c39534078c4c7a91efb70ad17d4181",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0002/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "T2503",
+          "trade_date": "2025-01-06"
+        },
+        "row_count": 22367,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-06T07:14:59.700000+00:00",
+        "time_min": "2025-01-06T01:29:00.200000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0002/quotes/instrument_id%3DT2503/trade_date%3D2025-01-06/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "T2503",
+      "trade_date": "2025-01-07",
+      "artifact_ref": {
+        "artifact_id": "art_406c47d459fd2cf7582070b2b0103109234c2c84115cab31bb4d65b51999008e",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:406c47d459fd2cf7582070b2b0103109234c2c84115cab31bb4d65b51999008e",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0003/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "T2503",
+          "trade_date": "2025-01-07"
+        },
+        "row_count": 22153,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-07T07:14:59.800000+00:00",
+        "time_min": "2025-01-07T01:29:00.300000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0003/quotes/instrument_id%3DT2503/trade_date%3D2025-01-07/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "T2503",
+      "trade_date": "2025-01-08",
+      "artifact_ref": {
+        "artifact_id": "art_930bfb2c63940110968be3216d7807f87caec9962f88d4ca9c256e64754522eb",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:930bfb2c63940110968be3216d7807f87caec9962f88d4ca9c256e64754522eb",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0004/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "T2503",
+          "trade_date": "2025-01-08"
+        },
+        "row_count": 23093,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-08T07:14:59.600000+00:00",
+        "time_min": "2025-01-08T01:29:00.100000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0004/quotes/instrument_id%3DT2503/trade_date%3D2025-01-08/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "T2503",
+      "trade_date": "2025-01-09",
+      "artifact_ref": {
+        "artifact_id": "art_518c8142648ea788da02dface87b3520475409905b394d961fc9d881b3d2d8fe",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:518c8142648ea788da02dface87b3520475409905b394d961fc9d881b3d2d8fe",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0005/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "T2503",
+          "trade_date": "2025-01-09"
+        },
+        "row_count": 22399,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-09T07:14:59.700000+00:00",
+        "time_min": "2025-01-09T01:29:00.200000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0005/quotes/instrument_id%3DT2503/trade_date%3D2025-01-09/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "T2503",
+      "trade_date": "2025-01-10",
+      "artifact_ref": {
+        "artifact_id": "art_65ed2b889c4973eeea31ea19ae5e30e2dee0f42abc18ff57118f1c07385753bc",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:65ed2b889c4973eeea31ea19ae5e30e2dee0f42abc18ff57118f1c07385753bc",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0006/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "T2503",
+          "trade_date": "2025-01-10"
+        },
+        "row_count": 23848,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-10T07:14:59.900000+00:00",
+        "time_min": "2025-01-10T01:29:00.400000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0006/quotes/instrument_id%3DT2503/trade_date%3D2025-01-10/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "T2503",
+      "trade_date": "2025-01-13",
+      "artifact_ref": {
+        "artifact_id": "art_b08147349307b2e26a607e84bfe98e9a740022cfc4ea0e54d8fc7a2818493898",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:b08147349307b2e26a607e84bfe98e9a740022cfc4ea0e54d8fc7a2818493898",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0007/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "T2503",
+          "trade_date": "2025-01-13"
+        },
+        "row_count": 23413,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-13T07:14:59.300000+00:00",
+        "time_min": "2025-01-13T01:29:00.300000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0007/quotes/instrument_id%3DT2503/trade_date%3D2025-01-13/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "T2503",
+      "trade_date": "2025-01-14",
+      "artifact_ref": {
+        "artifact_id": "art_6fa274a2202860040243ef69bead4039e4b2c0af52ed0caac01ad7575f5fdb55",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:6fa274a2202860040243ef69bead4039e4b2c0af52ed0caac01ad7575f5fdb55",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0008/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "T2503",
+          "trade_date": "2025-01-14"
+        },
+        "row_count": 23389,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-14T07:14:59.600000+00:00",
+        "time_min": "2025-01-14T01:29:00.100000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0008/quotes/instrument_id%3DT2503/trade_date%3D2025-01-14/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "T2503",
+      "trade_date": "2025-01-15",
+      "artifact_ref": {
+        "artifact_id": "art_fa0e26054486f47354ee7569a011dc9757dc90a4de3796d757a53d3ef193436f",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:fa0e26054486f47354ee7569a011dc9757dc90a4de3796d757a53d3ef193436f",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0009/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "T2503",
+          "trade_date": "2025-01-15"
+        },
+        "row_count": 20655,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-15T07:14:59.200000+00:00",
+        "time_min": "2025-01-15T01:29:00.200000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0009/quotes/instrument_id%3DT2503/trade_date%3D2025-01-15/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "TF2503",
+      "trade_date": "2025-01-06",
+      "artifact_ref": {
+        "artifact_id": "art_e322644b87cc721aa49b99ca2b4640f5b0681dbf3288e9e02106118c1bc7fb44",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:e322644b87cc721aa49b99ca2b4640f5b0681dbf3288e9e02106118c1bc7fb44",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0056/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "TF2503",
+          "trade_date": "2025-01-06"
+        },
+        "row_count": 20299,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-06T07:14:59.700000+00:00",
+        "time_min": "2025-01-06T01:29:00.200000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0056/quotes/instrument_id%3DTF2503/trade_date%3D2025-01-06/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "TF2503",
+      "trade_date": "2025-01-07",
+      "artifact_ref": {
+        "artifact_id": "art_42d875eb051f3845ffeda376babdd9d1803dde2c271e41e8ef4dd380523022dc",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:42d875eb051f3845ffeda376babdd9d1803dde2c271e41e8ef4dd380523022dc",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0057/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "TF2503",
+          "trade_date": "2025-01-07"
+        },
+        "row_count": 19435,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-07T07:14:59.800000+00:00",
+        "time_min": "2025-01-07T01:29:00.300000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0057/quotes/instrument_id%3DTF2503/trade_date%3D2025-01-07/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "TF2503",
+      "trade_date": "2025-01-08",
+      "artifact_ref": {
+        "artifact_id": "art_548ff414136325135c9d0c1747a9d6e675c7571580fc4010a1c21e9dec2e3761",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:548ff414136325135c9d0c1747a9d6e675c7571580fc4010a1c21e9dec2e3761",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0058/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "TF2503",
+          "trade_date": "2025-01-08"
+        },
+        "row_count": 20016,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-08T07:14:59.600000+00:00",
+        "time_min": "2025-01-08T01:29:00.100000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0058/quotes/instrument_id%3DTF2503/trade_date%3D2025-01-08/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "TF2503",
+      "trade_date": "2025-01-09",
+      "artifact_ref": {
+        "artifact_id": "art_7932aa576ea830dd6856d6e57586c798be149c502ea3266c995d4b78afc1679c",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:7932aa576ea830dd6856d6e57586c798be149c502ea3266c995d4b78afc1679c",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0059/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "TF2503",
+          "trade_date": "2025-01-09"
+        },
+        "row_count": 20278,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-09T07:14:59.700000+00:00",
+        "time_min": "2025-01-09T01:29:00.200000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0059/quotes/instrument_id%3DTF2503/trade_date%3D2025-01-09/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "TF2503",
+      "trade_date": "2025-01-10",
+      "artifact_ref": {
+        "artifact_id": "art_73e789628e2148a505fd8be6a975d33f447be00d7e2f83ee4dc5dad81a7ed35f",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:73e789628e2148a505fd8be6a975d33f447be00d7e2f83ee4dc5dad81a7ed35f",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0060/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "TF2503",
+          "trade_date": "2025-01-10"
+        },
+        "row_count": 21424,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-10T07:14:59.900000+00:00",
+        "time_min": "2025-01-10T01:29:00.400000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0060/quotes/instrument_id%3DTF2503/trade_date%3D2025-01-10/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "TF2503",
+      "trade_date": "2025-01-13",
+      "artifact_ref": {
+        "artifact_id": "art_562e3a5e92bbd787970a384a40d51eb502fb142a8e5b04d59bbdabcb6e084cdb",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:562e3a5e92bbd787970a384a40d51eb502fb142a8e5b04d59bbdabcb6e084cdb",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0061/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "TF2503",
+          "trade_date": "2025-01-13"
+        },
+        "row_count": 21634,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-13T07:14:59.800000+00:00",
+        "time_min": "2025-01-13T01:29:00.300000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0061/quotes/instrument_id%3DTF2503/trade_date%3D2025-01-13/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "TF2503",
+      "trade_date": "2025-01-14",
+      "artifact_ref": {
+        "artifact_id": "art_b78bcc181ddaed193e9c47a2c96a7430edd26e45eff103afeabea632575e4ecc",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:b78bcc181ddaed193e9c47a2c96a7430edd26e45eff103afeabea632575e4ecc",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0062/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "TF2503",
+          "trade_date": "2025-01-14"
+        },
+        "row_count": 22398,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-14T07:14:59.100000+00:00",
+        "time_min": "2025-01-14T01:29:00.100000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0062/quotes/instrument_id%3DTF2503/trade_date%3D2025-01-14/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "TF2503",
+      "trade_date": "2025-01-15",
+      "artifact_ref": {
+        "artifact_id": "art_f85bcbc1060d50467d4b9c216ad606ea3473a8de7e2ef470d9025ec8853605f8",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:f85bcbc1060d50467d4b9c216ad606ea3473a8de7e2ef470d9025ec8853605f8",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0063/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "TF2503",
+          "trade_date": "2025-01-15"
+        },
+        "row_count": 18800,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-15T07:14:59.700000+00:00",
+        "time_min": "2025-01-15T01:29:00.200000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0063/quotes/instrument_id%3DTF2503/trade_date%3D2025-01-15/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "TL2503",
+      "trade_date": "2025-01-06",
+      "artifact_ref": {
+        "artifact_id": "art_b67d2b1680ccaf956f1819cdb38cb0dc6bf4a0bf08e9c8d7b71762f9089a7661",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:b67d2b1680ccaf956f1819cdb38cb0dc6bf4a0bf08e9c8d7b71762f9089a7661",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0110/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "TL2503",
+          "trade_date": "2025-01-06"
+        },
+        "row_count": 27792,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-06T07:14:59.700000+00:00",
+        "time_min": "2025-01-06T01:29:00.200000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0110/quotes/instrument_id%3DTL2503/trade_date%3D2025-01-06/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "TL2503",
+      "trade_date": "2025-01-07",
+      "artifact_ref": {
+        "artifact_id": "art_9d7bb38b0e351ad2c1c19293c479cb613a7f2cde4ea401e77e7b1d0ffc1c035a",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:9d7bb38b0e351ad2c1c19293c479cb613a7f2cde4ea401e77e7b1d0ffc1c035a",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0111/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "TL2503",
+          "trade_date": "2025-01-07"
+        },
+        "row_count": 27567,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-07T07:14:59.800000+00:00",
+        "time_min": "2025-01-07T01:29:00.300000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0111/quotes/instrument_id%3DTL2503/trade_date%3D2025-01-07/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "TL2503",
+      "trade_date": "2025-01-08",
+      "artifact_ref": {
+        "artifact_id": "art_fdf9bdc1ac5cb79297e0970e6da0bfda976b42f91eb972f1b990dbf049696fd7",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:fdf9bdc1ac5cb79297e0970e6da0bfda976b42f91eb972f1b990dbf049696fd7",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0112/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "TL2503",
+          "trade_date": "2025-01-08"
+        },
+        "row_count": 27350,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-08T07:14:59.600000+00:00",
+        "time_min": "2025-01-08T01:29:00.100000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0112/quotes/instrument_id%3DTL2503/trade_date%3D2025-01-08/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "TL2503",
+      "trade_date": "2025-01-09",
+      "artifact_ref": {
+        "artifact_id": "art_32ee6d59523d0197b869d2b770c52948728da61fc479145ffeb56d8690c85d84",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:32ee6d59523d0197b869d2b770c52948728da61fc479145ffeb56d8690c85d84",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0113/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "TL2503",
+          "trade_date": "2025-01-09"
+        },
+        "row_count": 27535,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-09T07:14:59.700000+00:00",
+        "time_min": "2025-01-09T01:29:00.200000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0113/quotes/instrument_id%3DTL2503/trade_date%3D2025-01-09/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "TL2503",
+      "trade_date": "2025-01-10",
+      "artifact_ref": {
+        "artifact_id": "art_d24214661edeec7ea11b2078b119024d8fc9d94a3fc59ac40aa45d255d47d5c9",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:d24214661edeec7ea11b2078b119024d8fc9d94a3fc59ac40aa45d255d47d5c9",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0114/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "TL2503",
+          "trade_date": "2025-01-10"
+        },
+        "row_count": 27344,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-10T07:14:59.900000+00:00",
+        "time_min": "2025-01-10T01:29:00.400000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0114/quotes/instrument_id%3DTL2503/trade_date%3D2025-01-10/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "TL2503",
+      "trade_date": "2025-01-13",
+      "artifact_ref": {
+        "artifact_id": "art_50e9e2bdb85451d20073314ede1c5ff9f8e6099d6ddd9189b7622317bb6ca140",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:50e9e2bdb85451d20073314ede1c5ff9f8e6099d6ddd9189b7622317bb6ca140",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0115/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "TL2503",
+          "trade_date": "2025-01-13"
+        },
+        "row_count": 26948,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-13T07:14:59.800000+00:00",
+        "time_min": "2025-01-13T01:29:00.300000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0115/quotes/instrument_id%3DTL2503/trade_date%3D2025-01-13/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "TL2503",
+      "trade_date": "2025-01-14",
+      "artifact_ref": {
+        "artifact_id": "art_304754d10bb77f5c64cca6119fb739b45f2898a6a6f490f44cecd58631f65af8",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:304754d10bb77f5c64cca6119fb739b45f2898a6a6f490f44cecd58631f65af8",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0116/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "TL2503",
+          "trade_date": "2025-01-14"
+        },
+        "row_count": 28025,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-14T07:14:59.600000+00:00",
+        "time_min": "2025-01-14T01:29:00.100000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0116/quotes/instrument_id%3DTL2503/trade_date%3D2025-01-14/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "TL2503",
+      "trade_date": "2025-01-15",
+      "artifact_ref": {
+        "artifact_id": "art_0d05f4b3482775df22cfc7aad69892cba81eb3a0752493ebc5f6c32da034d4c6",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:0d05f4b3482775df22cfc7aad69892cba81eb3a0752493ebc5f6c32da034d4c6",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0117/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "TL2503",
+          "trade_date": "2025-01-15"
+        },
+        "row_count": 26166,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-15T07:14:59.700000+00:00",
+        "time_min": "2025-01-15T01:29:00.200000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0117/quotes/instrument_id%3DTL2503/trade_date%3D2025-01-15/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "TS2503",
+      "trade_date": "2025-01-06",
+      "artifact_ref": {
+        "artifact_id": "art_0323d57095998ff9bc12162289d8904fb1886f604a48e439f9f6dc2c9092447a",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:0323d57095998ff9bc12162289d8904fb1886f604a48e439f9f6dc2c9092447a",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0164/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "TS2503",
+          "trade_date": "2025-01-06"
+        },
+        "row_count": 16564,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-06T07:14:59.700000+00:00",
+        "time_min": "2025-01-06T01:29:00.200000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0164/quotes/instrument_id%3DTS2503/trade_date%3D2025-01-06/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "TS2503",
+      "trade_date": "2025-01-07",
+      "artifact_ref": {
+        "artifact_id": "art_3cd3117cf082ac19462088d9bbd95b351b515b060661fa3d74783bf1f53bd9ed",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:3cd3117cf082ac19462088d9bbd95b351b515b060661fa3d74783bf1f53bd9ed",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0165/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "TS2503",
+          "trade_date": "2025-01-07"
+        },
+        "row_count": 14409,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-07T07:14:59.800000+00:00",
+        "time_min": "2025-01-07T01:29:00.300000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0165/quotes/instrument_id%3DTS2503/trade_date%3D2025-01-07/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "TS2503",
+      "trade_date": "2025-01-08",
+      "artifact_ref": {
+        "artifact_id": "art_2a461d3350d0cb5d0464e50b7383feed0dbd37db69785d93a67335dfc0cd8e15",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:2a461d3350d0cb5d0464e50b7383feed0dbd37db69785d93a67335dfc0cd8e15",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0166/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "TS2503",
+          "trade_date": "2025-01-08"
+        },
+        "row_count": 15341,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-08T07:14:59.600000+00:00",
+        "time_min": "2025-01-08T01:29:00.100000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0166/quotes/instrument_id%3DTS2503/trade_date%3D2025-01-08/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "TS2503",
+      "trade_date": "2025-01-09",
+      "artifact_ref": {
+        "artifact_id": "art_e1c663be51048fc6a3e2cfcdb7b3bf83af334d202096e9620c0c81950a83583c",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:e1c663be51048fc6a3e2cfcdb7b3bf83af334d202096e9620c0c81950a83583c",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0167/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "TS2503",
+          "trade_date": "2025-01-09"
+        },
+        "row_count": 17440,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-09T07:14:59.700000+00:00",
+        "time_min": "2025-01-09T01:29:00.200000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0167/quotes/instrument_id%3DTS2503/trade_date%3D2025-01-09/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "TS2503",
+      "trade_date": "2025-01-10",
+      "artifact_ref": {
+        "artifact_id": "art_ca3625005529638ff335d452d2f482f0e2bf8de0a3ab405d17a03872b63c33a4",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:ca3625005529638ff335d452d2f482f0e2bf8de0a3ab405d17a03872b63c33a4",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0168/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "TS2503",
+          "trade_date": "2025-01-10"
+        },
+        "row_count": 17156,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-10T07:14:59.900000+00:00",
+        "time_min": "2025-01-10T01:29:00.400000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0168/quotes/instrument_id%3DTS2503/trade_date%3D2025-01-10/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "TS2503",
+      "trade_date": "2025-01-13",
+      "artifact_ref": {
+        "artifact_id": "art_1a6f3267eeab55d900357e4f4a348d19ec48728693652bdce2e56d64f9e09dd5",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:1a6f3267eeab55d900357e4f4a348d19ec48728693652bdce2e56d64f9e09dd5",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0169/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "TS2503",
+          "trade_date": "2025-01-13"
+        },
+        "row_count": 16783,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-13T07:14:59.800000+00:00",
+        "time_min": "2025-01-13T01:29:00.300000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0169/quotes/instrument_id%3DTS2503/trade_date%3D2025-01-13/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "TS2503",
+      "trade_date": "2025-01-14",
+      "artifact_ref": {
+        "artifact_id": "art_43ddbceb1ced0a98b2de7defa100b6e2c5703f198935a888ed330a31c648b671",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:43ddbceb1ced0a98b2de7defa100b6e2c5703f198935a888ed330a31c648b671",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0170/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "TS2503",
+          "trade_date": "2025-01-14"
+        },
+        "row_count": 18121,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-14T07:14:59.600000+00:00",
+        "time_min": "2025-01-14T01:29:00.100000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0170/quotes/instrument_id%3DTS2503/trade_date%3D2025-01-14/part-0.parquet"
+      }
+    },
+    {
+      "instrument_id": "TS2503",
+      "trade_date": "2025-01-15",
+      "artifact_ref": {
+        "artifact_id": "art_13aa26c0a1721605dd96be2b659f2fcd6e937f24f7753f48d1f8995f0d9d37e9",
+        "artifact_type": "quotes",
+        "cache_key": "sha256:5c75f20d32792f7f136e02a139954fc9943f9fbf7faaab1a8ae20678aef74a70",
+        "content_hash": "sha256:13aa26c0a1721605dd96be2b659f2fcd6e937f24f7753f48d1f8995f0d9d37e9",
+        "manifest_uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0171/manifest.json",
+        "partition_keys": {
+          "exchange": "CFFEX",
+          "instrument_id": "TS2503",
+          "trade_date": "2025-01-15"
+        },
+        "row_count": 15942,
+        "run_id": "step02-full79-20261103-r1",
+        "schema_version": "1.0.0",
+        "stage_name": "onboard",
+        "stage_run_id": "stage_run_421b1736b6ef423499fab02b35375b16",
+        "stage_version": "1.0.0",
+        "time_max": "2025-01-15T07:14:59.700000+00:00",
+        "time_min": "2025-01-15T01:29:00.200000+00:00",
+        "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quote_0060_0171/quotes/instrument_id%3DTS2503/trade_date%3D2025-01-15/part-0.parquet"
+      }
+    }
+  ],
+  "quote_grid_check_sql_template": "SELECT count(*), SUM(CASE WHEN {price_column}>0 AND {price_column}%CAST(? AS DECIMAL(9,3))<>0 THEN 1 ELSE 0 END) AS off_grid FROM read_parquet(?, hive_partitioning=false); repeated for all bid/ask price levels 1..5 and each contract with its user-supplied tick"
+}

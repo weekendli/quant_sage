@@ -1,0 +1,153 @@
+{
+  "schema_version": "feature_operator_remediation_verification_v1",
+  "scope": "Independent synthetic formula/boundary verification; no real market Run and no five-day FeatureSet submission.",
+  "source_sha256": {
+    "quantsage_discovery/research/l2_primitives.py": "b02ab45a958d320e74d6d0f066630bd5dd7e374aabfbe700c0210a6a02ad81d9",
+    "quantsage_discovery/research/business_windows.py": "baf9a4687a45fa58ae42802374d202d31eb9156d31fa636f4bc8bd5ef310f6c0",
+    "quantsage_discovery/research/statistical_windows.py": "7b027e7375f99d5529216bcb7b81cb11996b3c56cdeff13a36e998e5fd10475c",
+    "quantsage_discovery/research/statistical_backends.py": "b3f4887a174674739677a5ae41151db75338bd76a7c94a66c8995e68ce3cc5c7",
+    "quantsage_discovery/research/catalog.py": "334e9cc577443c67a8029785dabad78afcb38c3db7c994bf6c4f5f0d2feadb98",
+    "quantsage_discovery/research/execution.py": "3e53da1b73a7fd882645eb65d7959504699f6d5a8ef0b71a8beafcbae531d6cf"
+  },
+  "normal_formula_oracle": {
+    "passed": true,
+    "snapshot_definitions": 50,
+    "snapshot_value_comparisons": 700,
+    "business_definitions": 384,
+    "business_value_comparisons": 5376,
+    "pending_business_definitions": 48
+  },
+  "findings": {
+    "A1": {
+      "status": "fixed",
+      "f11": {
+        "blocked": null,
+        "control": 200.0
+      },
+      "f09": {
+        "control": 0.6,
+        "blocked": null
+      },
+      "f12": {
+        "control": 10.666666666666666,
+        "blocked": null
+      },
+      "lineage_preserved": true
+    },
+    "A2": {
+      "status": "fixed",
+      "control_mean": 7.4,
+      "bridge_gap_mean": null,
+      "invalid_reason": "KNOWN_SOURCE_GAP",
+      "parent_and_sampling_lineage_union": true,
+      "audit_count_basis": "window_sample_slots"
+    },
+    "A3": {
+      "status": "fixed",
+      "F10_unit": "dimensionless"
+    },
+    "A4": {
+      "status": "fixed",
+      "F12_unit": "ticks",
+      "epsilon_unit": "dimensionless"
+    },
+    "A5": {
+      "status": "fixed",
+      "required_roles": [
+        "buy",
+        "buy_reset",
+        "depth",
+        "mid",
+        "sell",
+        "sell_reset",
+        "tick"
+      ],
+      "volume_absent_missing_valid_values": [
+        16.0,
+        16.0,
+        16.0
+      ],
+      "audit_n_total": 2,
+      "audit_n_valid": 2,
+      "audit_count_basis": "window_depth_observations"
+    }
+  },
+  "catalog_and_versions": {
+    "business_catalog_count": 432,
+    "family_counts": {
+      "F01": 8,
+      "F02": 40,
+      "F03": 40,
+      "F04": 120,
+      "F05": 120,
+      "F06": 24,
+      "F07": 24,
+      "F08": 24,
+      "F09": 8,
+      "F10": 8,
+      "F11": 8,
+      "F12": 8
+    },
+    "pending_business": 48,
+    "snapshot_catalog_count": 50,
+    "statistical_target_count": 128,
+    "feature_set_target_total": 610,
+    "versions": {
+      "business_catalog": "3.0.0",
+      "business_implementation": "business_windows_v3",
+      "business_formula": "gov_bond_l2_business_windows@3",
+      "business_audit": "business_window_audit_v3",
+      "statistical_catalog": "3.0.0",
+      "statistical_implementation": "statistical_windows_v5",
+      "statistical_formula": "quantsage_statistical_descriptions@3",
+      "statistical_input_policy": "step05_input_whitelist@3",
+      "statistical_audit": "statistical_window_audit_v3"
+    }
+  },
+  "integration_and_history": {
+    "test_file": "tests/test_feature_operator_remediation_step05.py",
+    "synthetic_f12_statistical_run": "covered by pytest",
+    "v5_exact_cache_reuse": "covered by pytest",
+    "v2_audit_historical_read": "covered by pytest",
+    "v4_missing_cache_recompute": "BLOCKED/UNSUPPORTED_IMPLEMENTATION_VERSION"
+  },
+  "test_evidence": {
+    "full_suite": {
+      "result": "PASS",
+      "passed": 408,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "duration_seconds": 105.49,
+      "basetemp": "/tmp/qsfull",
+      "note": "The final suite required non-sandboxed local Unix-socket access. A prior long basetemp produced seven AF_UNIX path-length failures and was superseded by the short-path run."
+    },
+    "remediation_targeted": {
+      "result": "PASS",
+      "passed": 152,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 37.1
+    },
+    "real_ts2606_single_partition": {
+      "result": "PASS",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "cache_recovery_selected": {
+      "result": "PASS",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "ruff": "PASS"
+  },
+  "unresolved_limits": [
+    "A1-A5 remediation does not make Steps 04/05 fully complete.",
+    "F07/F08 aggregation semantics remain pending.",
+    "Verified user tick metadata is absent; no real F11/F12 value claim.",
+    "No 2025-01-06 through 2025-01-10 research Run was submitted.",
+    "This verification does not replace user confirmation of the FeatureSet."
+  ]
+}

@@ -1,0 +1,52 @@
+# Bounded real composite run over a frozen T2503 morning session.
+composite_engine:
+  schema_version: composite_engine_v1
+  enabled: true
+  rules_ref:
+    uri: file:///data/src/quant_sage/configs/research/treasury_2025_q1/events/composite_rules.v2.uncalibrated.json
+    content_hash: sha256:c0839d8a151274a17d28c23ffbacb314613ccbf481aa700d74d1cd0f67812db5
+  confirmation_ref:
+    uri: file:///data/src/quant_sage/configs/research/treasury_2025_q1/events/composite_rules.v2.confirmation.json
+    content_hash: sha256:19905ea938cafa61ed3bb2a1496c1a470c570374fa434b9112d72809e29927ec
+  profile: holding_1h
+  feature_set_ref: treasury_low_redundancy_v1@2
+  feature_run_refs:
+    - run_bfdc7761e66c46c7aeed22b68c5a5fc0
+  base_detector_run_refs:
+    - run_event_4e285a82e123cbff77b59b6ace478922
+    - run_event_46ae8a7a115d1da13e8aec5ee84e7dee
+    - run_event_722d6661df1e08da4aec578a4b0a645e
+  item_outputs: {}
+  split_ref:
+    uri: file:///data/src/quant_sage/configs/research/treasury_2025_q1/split_all.json
+    content_hash: sha256:18e899dcb2d986a73c8ad2217ebec22a231759403bdd60dd4a0af73064aba2b3
+    split_id: treasury_2025_q1_research_v1
+  scope:
+    instruments:
+      - T2503
+    start: '2025-01-02T01:30:00Z'
+    end: '2025-01-02T03:30:00Z'
+    session_filter:
+      - CN_STOCK:2025-01-02:continuous_morning
+  enabled_rule_types:
+    - directional_pressure
+    - liquidity_contraction
+    - price_impact
+    - pressure_price_divergence_proxy
+    - visible_liquidity_recovery_proxy
+    - activity_change
+    - cross_scale_divergence
+  availability_mode: research_only
+  unknown_availability_policy: event_time_replay
+  missing_dependencies: error
+  resource_budget:
+    max_batch_rows: 4096
+    max_grids_per_partition: 10000
+    max_input_rows_per_partition: 5000000
+    max_evidence_members: 64
+    max_temporary_bytes: 2147483648
+  step7_annotation:
+    enabled: false
+    regime_run_refs: []
+    max_state_age: null
+    state_mapping: null

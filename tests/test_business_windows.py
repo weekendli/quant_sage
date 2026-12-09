@@ -550,6 +550,26 @@ def test_flow_volume_depth_and_mid_windows_are_invariant_to_output_start() -> No
     ]
 
 
+def test_mid_return_pct_preserves_sign_and_rejects_stale_or_zero_base() -> None:
+    output = compute_business_window(
+        _feature("mid_return_pct", lookback="10s", max_age="1s"),
+        {"mid": {"table": _table([(0, 100), (10, 102), (20, 100), (30, 0), (40, 100),
+                                  (54, 101)])}},
+        _partition(0, 55),
+        context=_context(session_start=0, authorized_start=0,
+                         dependency_fields={"mid": OBI_FIELDS}),
+    )
+    values = output.values["value"].to_pylist()
+    assert values[1:3] == pytest.approx([2.0, -200 / 102])
+    assert values[0] is None and values[3:] == [None, None, None]
+    assert output.audit["invalid_reason"].to_pylist() == [
+        "HISTORY_INSUFFICIENT", None, None, "NO_VALID_OBSERVATIONS",
+        "ZERO_DENOMINATOR", "ENDPOINT_AGE_EXCEEDED",
+    ]
+    assert output.audit["matched_mid_time"][2].as_py() == START + timedelta(seconds=10)
+    assert output.values["available_time"].null_count == len(values)
+
+
 def test_f11_and_f12_nonzero_values_follow_independent_hand_calculation() -> None:
     mid = _table([(0, 99.5), (10, 100), (20, 102)])
     tick = _table([(0, 0.25), (10, 0.25), (20, 0.25)])

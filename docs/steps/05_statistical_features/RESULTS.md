@@ -135,3 +135,54 @@ Next increment: **E2E A/B/C**.
 - Reused/expanded A/B/C Runs retained exact cache reuse; full suite 344 passed and Ruff passed.
 
 See [remediation verification](../../acceptance/2026-11-08/REMEDIATION_VERIFICATION.md).
+
+## T05: A2 sampling-path and version/unit remediation — 2026-11-08
+
+**Status: COMPLETE for Step 05's A2/version/unit scope and independently verified
+in V. Step 05 remains PARTIAL only at the retrospective segment-summary boundary.**
+
+- Published `quantsage_statistical_windows@3.0.0` /
+  `statistical_windows_v5`, `quantsage_statistical_descriptions@3`,
+  `step05_input_whitelist@3` and `statistical_window_audit_v3`.
+- Each sample point now checks both its original `(u-Δ,u]` cell and the actual
+  matched-record bridge `(m,u]`. Relevant evidence from all sampling slots is
+  unioned, deduplicated and retained with gap event/record IDs. A finite value
+  conflicting with same-time parent gap evidence fails conservatively.
+- Parent business audit gap lineage is collected independently of child sampling
+  gaps, so neither source replaces the other. Known-gap evidence remains
+  higher-priority than stale/NA while preserving `max_feature_age`.
+- The 1s grid origin, profile W, evaluation stride, full-window and
+  `min_samples` semantics are unchanged. A no-gap A2 control remains mean
+  `7.4`; the bridge-gap case is NA + `KNOWN_SOURCE_GAP`, then recovers.
+- mean/std/quantile share the same prevalidated grid. catch22/tsfeatures/their
+  metric sets do not invoke a backend when no window passes prevalidation.
+- `source_unit` descriptions resolve to the bound input's concrete unit at
+  freezes. The whitelist now accepts F10 `dimensionless` and F12 `ticks`, and
+  rejects the old units.
+- v2 statistical audit bytes remain readable for historical query. The v4
+  executable is not retained: a missing-cache v4 recomputation is blocked with
+  `UNSUPPORTED_IMPLEMENTATION_VERSION`. v5 does not reuse v4 cache entries and a
+  repeated v5 request reuses its exact v5 result.
+
+Verification:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 /data/src/research/.venv/bin/python -B -m pytest -q \
+  -p no:cacheprovider --basetemp=/tmp/qs-feature-operator-remediation-step05-targeted \
+  tests/test_statistical_windows.py tests/test_statistical_backends.py \
+  tests/test_feature_operator_remediation_step05.py tests/test_business_windows.py \
+  tests/test_feature_operator_remediation_step04.py tests/test_acceptance_remediation.py \
+  tests/test_feature_sets.py tests/test_run_planner.py \
+  tests/test_research_execution.py tests/test_research_queries.py
+# 152 passed in 36.97s
+```
+
+The synthetic integration freezes F12 v3 plus a trailing statistical mean,
+executes both artifacts, verifies concrete `ticks` input/output audit units and
+the hand-calculated value `400/9`, then verifies exact v5 cache reuse. No real
+five-day research Run was submitted.
+
+Limits remain: retrospective segment-summary is still pending; F07/F08 business
+aggregation and verified tick metadata remain blocked; user confirmation of the
+FeatureSet is still required; independent final remediation verification has not
+yet been run.

@@ -148,6 +148,28 @@ def build_parser() -> argparse.ArgumentParser:
         help="validate a versioned market_metadata_v1 document",
     )
     validate_metadata.add_argument("--input", required=True, type=Path)
+
+    detector = subparsers.add_parser(
+        "detector",
+        help="run explicitly requested event/regime detection over persisted FeatureResults",
+    )
+    detector_actions = detector.add_subparsers(dest="detector_action", required=True)
+    event_run = detector_actions.add_parser(
+        "event",
+        help="execute event_engine_v1 and publish immutable detector artifacts",
+    )
+    event_run.add_argument("--database", required=True, type=Path)
+    event_run.add_argument("--input", required=True, type=Path)
+    event_run.add_argument("--code-revision", default="event_engine_v1")
+    event_run.add_argument("--score-batch-rows", type=int, default=4096)
+    regime_run = detector_actions.add_parser(
+        "regime",
+        help="execute regime_engine_v1 Gaussian-HMM detection",
+    )
+    regime_run.add_argument("--database", required=True, type=Path)
+    regime_run.add_argument("--input", required=True, type=Path)
+    regime_run.add_argument("--code-revision", default="regime_engine_v1")
+    regime_run.add_argument("--state-batch-rows", type=int, default=2048)
     add_research_parser(subparsers)
     return parser
 
@@ -333,6 +355,56 @@ def _validate_market_metadata(args: argparse.Namespace) -> int:
     return 0
 
 
+def _run_event_detector_cli(args: argparse.Namespace) -> int:
+    import yaml
+
+    from .research.detectors.runtime import run_event_detector
+
+    try:
+        document = yaml.safe_load(args.input.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError) as exc:
+        raise WorkflowError(f"cannot read event detector config: {exc}") from exc
+    if not isinstance(document, dict):
+        raise WorkflowError("event detector config must be a YAML/JSON object")
+    registry = Registry(args.database.expanduser().resolve())
+    try:
+        result = run_event_detector(
+            registry,
+            document,
+            code_revision=args.code_revision,
+            score_batch_rows=args.score_batch_rows,
+        )
+    finally:
+        registry.close()
+    _json(result)
+    return 0
+
+
+def _run_regime_detector_cli(args: argparse.Namespace) -> int:
+    import yaml
+
+    from .research.detectors.regime_runtime import run_regime_detector
+
+    try:
+        document = yaml.safe_load(args.input.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError) as exc:
+        raise WorkflowError(f"cannot read regime detector config: {exc}") from exc
+    if not isinstance(document, dict):
+        raise WorkflowError("regime detector config must be a YAML/JSON object")
+    registry = Registry(args.database.expanduser().resolve())
+    try:
+        result = run_regime_detector(
+            registry,
+            document,
+            code_revision=args.code_revision,
+            state_batch_rows=args.state_batch_rows,
+        )
+    finally:
+        registry.close()
+    _json(result)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -343,6 +415,12 @@ def main(argv: list[str] | None = None) -> int:
             return _adapt_onboarding_source(args)
         if args.command == "validate-market-metadata":
             return _validate_market_metadata(args)
+        if args.command == "detector":
+            if args.detector_action == "event":
+                return _run_event_detector_cli(args)
+            if args.detector_action == "regime":
+                return _run_regime_detector_cli(args)
+            raise WorkflowError(f"unsupported detector action: {args.detector_action}")
         if args.command in {"validate", "plan"}:
             return _validate_or_plan(args, args.command == "plan")
         if args.command == "run":

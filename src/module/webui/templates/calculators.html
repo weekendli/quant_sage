@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status, pagination, empty, page_header, hash %}
+{% block head_styles %}
+  <link rel="stylesheet" href="{{ url_for('static', path='/katex/katex.min.css') }}">
+{% endblock %}
+{% block head_scripts %}
+  <script src="{{ url_for('static', path='/katex/katex.min.js') }}" defer></script>
+  <script src="{{ url_for('static', path='/katex/auto-render.min.js') }}" defer></script>
+  <script src="{{ url_for('static', path='/formula-render.js') }}" defer></script>
+{% endblock %}
+{% block content %}
+{{ page_header('STATISTICAL CATALOG', 'Statistical calculators',
+  '实现支持、本库登记和运行环境检查分列展示；unknown 不会被改写成 ready。',
+  page|count_hint) }}
+
+<form class="filter-bar" method="get" action="/calculators" data-loading-form>
+  <label>搜索<input name="q" value="{{ request.query_params.get('q', '') }}" placeholder="c22 / tsf / stat" maxlength="128"></label>
+  <label>Family
+    <select name="kind">
+      <option value="">全部</option>
+      {% for option in ['descriptive', 'catch22', 'tsfeatures', 'other'] %}
+        <option value="{{ option }}" {{ 'selected' if request.query_params.get('kind') == option else '' }}>{{ option }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>来源
+    <select name="origin">
+      <option value="">内置 + 登记</option>
+      <option value="builtin" {{ 'selected' if request.query_params.get('origin') == 'builtin' else '' }}>内置</option>
+      <option value="registered" {{ 'selected' if request.query_params.get('origin') == 'registered' else '' }}>登记</option>
+    </select>
+  </label>
+  <button class="button primary" type="submit">应用筛选</button>
+</form>
+
+{% if page["items"] %}
+<div class="calculator-grid">
+  {% for item in page["items"] %}
+    {% set resource = item|capability_document %}
+    {% set guide = item|metric_guide %}
+    <article class="calculator-card">
+      <div class="calculator-top">
+        <span class="family-tag">{{ item.kind }}</span>
+        {{ status(item.backend_status.status) }}
+      </div>
+      <h2>{{ item.name or item.ref }}</h2>
+      <code>{{ item.ref }}</code>
+      <dl class="mini-meta">
+        <div><dt>实现</dt><dd>{{ status(item.implementation_status) }}</dd></div>
+        <div><dt>登记</dt><dd>{{ status(item.registration_status) }}</dd></div>
+        <div><dt>单位</dt><dd>{{ resource.unit or '未知' }}</dd></div>
+        <div><dt>后端版本</dt><dd>{{ item.backend_status.version or '未知' }}</dd></div>
+      </dl>
+      <p class="calculator-meaning">{{ guide.meaning or guide.explanation }}</p>
+      <details class="formula-details">
+        <summary>{{ '查看 LaTeX 公式' if guide.available else '公式未提供' }}</summary>
+        {% if guide.available %}
+          <div class="math-block" data-latex="{{ guide.formula_latex }}">
+            \[{{ guide.formula_latex }}\]
+          </div>
+          {% if guide.variables %}<p class="formula-note">{{ guide.variables }}</p>{% endif %}
+          {% if guide.reading %}<p class="formula-note"><strong>阅读方式：</strong>{{ guide.reading }}</p>{% endif %}
+          {% if guide.caveat %}<p class="formula-caveat">{{ guide.caveat }}</p>{% endif %}
+          <p class="formula-source">依据：<code>{{ guide.source_ref }}</code></p>
+        {% endif %}
+      </details>
+      <details>
+        <summary>参数、输入条件与来源</summary>
+        <div><strong>Origin</strong><code>{{ item.origin_ref }}</code></div>
+        <dl class="mini-meta">
+          <div><dt>最低样本</dt><dd>{{ resource.validity.min_samples if resource.validity else '未知' }}</dd></div>
+          <div><dt>Definition hash</dt><dd>{{ hash(item.definition_hash) }}</dd></div>
+        </dl>
+        <pre>{{ resource|prettyjson }}</pre>
+      </details>
+    </article>
+  {% endfor %}
+</div>
+{{ pagination(page, request) }}
+{% else %}
+  {{ empty(empty_title, empty_hint) }}
+{% endif %}
+{% endblock %}

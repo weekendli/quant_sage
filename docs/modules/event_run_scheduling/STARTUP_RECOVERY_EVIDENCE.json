@@ -1,0 +1,69 @@
+{
+  "schema_version": "owner_startup_recovery_evidence_v1",
+  "status": "socket_ready_validated_background_pass_incomplete",
+  "main_registry_modified": false,
+  "main_owner_touched": false,
+  "source_snapshot": {
+    "registry": "/tmp/qs-registry-audit-20261112/registry.duckdb",
+    "schema_version_before": 8,
+    "scope": {
+      "runs": 33,
+      "stage_runs": 37338,
+      "feature_results": 35339,
+      "research_receipts": 37076,
+      "research_receipt_bytes": 446461375
+    }
+  },
+  "baseline": {
+    "database_copy": "/tmp/qs-registry-audit-20261112/registry.duckdb",
+    "owner_socket_ready_within_seconds": 180,
+    "owner_socket_ready": false
+  },
+  "optimized": {
+    "database_copy": "/tmp/qs-recovery-bench-9WFHqN/research.duckdb",
+    "schema_version_after": 9,
+    "owner_socket_ready_seconds": 11.102,
+    "duckdb_migration_elapsed_seconds": 9.46,
+    "candidate_runs": 1,
+    "candidate_recovery_complete_at_socket_ready": true,
+    "background_recovery_phase_after_5_seconds": "HISTORICAL_RECOVERY",
+    "background_runs_recovered_after_5_seconds": 3,
+    "background_complete_at_observation_end": false,
+    "persisted_cursor_after_stop": {
+      "schema_version": "research_historical_recovery_v1",
+      "last_run_id": "run_1e79f059d5744a9e86ba35cb74891319",
+      "processed_this_pass": 4,
+      "total_at_pass_start": 33
+    }
+  },
+  "behavior": {
+    "fast_path": [
+      "query only RUNNING/IN_PROGRESS Runs or Runs with a RUNNING stage",
+      "mark interrupted RUNNING stages as FAILED with INTERRUPTED evidence",
+      "bind the owner socket before historical receipt reconstruction"
+    ],
+    "background_path": [
+      "recover one research Run per durable cursor page",
+      "scan only the receipt directory of the current Run",
+      "resume historical Run recovery after restart",
+      "scan unregistered receipt directories in pages of 512",
+      "expose phase, progress, cursor completion and errors through owner.status"
+    ],
+    "dispatch_recovery_preserved": true,
+    "registered_only_runs_are_not_executed": true,
+    "publication_receipts_remain_recoverable": true
+  },
+  "tests": {
+    "startup_recovery_file": "tests/test_research_startup_recovery.py",
+    "startup_recovery_passed": 4,
+    "final_joint_regression_passed": 195,
+    "ruff": "passed",
+    "git_diff_check": "passed",
+    "skipped": 0
+  },
+  "limitations": [
+    "The full background historical pass was not run to completion in this benchmark.",
+    "The benchmark used a temporary v8 Registry and copied research receipts; no production data was migrated.",
+    "Owner shutdown while a particularly large historical Run page is being reconstructed still waits for that page to finish."
+  ]
+}

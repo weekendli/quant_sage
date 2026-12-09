@@ -1,0 +1,442 @@
+{
+  "adapter_evidence": {
+    "increment_reconciliation": {
+      "content_hash": "sha256:e48599fc1b40e349d42b88792d8638955f5b9799025f374bb0802b26b326220b",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/adapters/step02-02a-20261107-r3/cffex_treasury_l2-v2/increment_reconciliation.json"
+    },
+    "session_policy": {
+      "uri": "file:///data/src/quant_sage/configs/research/treasury_2025_q1/session_policy.json",
+      "content_hash": "sha256:84cf9edb98cd6f1f21d13e699a765e3e62b48ea50236ee5d4bdd1199a264f3b3"
+    },
+    "source_index": {
+      "uri": "file:///data/src/quant_sage/configs/research/treasury_2025_q1/source_index.json",
+      "content_hash": "sha256:d1d7794502ca3a3602d42a80db11bfc34026fd3d5c479e3f9ce6e3c55c046f08"
+    },
+    "scope_provenance": {
+      "uri": "file:///data/src/quant_sage/configs/research/treasury_2025_q1/scope_provenance.json",
+      "content_hash": "sha256:0c106ad39952b09d9533df8f728d761f0a68e49618c364e6c024e516dc1f8017"
+    }
+  },
+  "events_ref": {
+    "content_hash": "sha256:4165e12129f7c563c61358aa26e8485d8c76de30101fa6a47a14fb9b118c88ca",
+    "uri": "file:///data/src/quant_sage/artifacts/step02/adapters/step02-02a-20261107-r3/cffex_treasury_l2-v2/gap_events.parquet"
+  },
+  "events_schema_version": "gap_events_v1",
+  "generated_from": [
+    {
+      "content_hash": "sha256:3c801280b563ac650df23d2345cbc1a811ea60708bec474a2a3ba8d317c6bb3f",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/onboarding/onboard/snapshot_196d8ba3203cebdc50f94420a373638c4b0db6f98f4d7b2fe87b3a0220465fc2/1ea99d6d79592680e791512303d280e66ba1a9d83f00592ea79b218fa8610ea8/onboarding.json"
+    },
+    {
+      "content_hash": "sha256:aacdcc4caffd69acd39ef7641368d3c0bceea0fd77c647f647a7f5ce211fef51",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/onboarding/manifest.json"
+    },
+    {
+      "content_hash": "sha256:58e71cd522ee6fd82a450b8118ca83bebc740689ca6408eb525eb4635eca2f4d",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/calendar/calendar.parquet"
+    },
+    {
+      "content_hash": "sha256:6b58b58751316b67dc735f1624579a00215d1c9888df8b8ef9450feb2800068c",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/session_rules/session_rules.json"
+    },
+    {
+      "content_hash": "sha256:b0617ce6485675514afb641ceb43656b69670dab094c5ba3caf9ac058d891c4c",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0000/quarantine/part-0000.parquet"
+    },
+    {
+      "content_hash": "sha256:ad7eb6d0c7568b4d92564ab4a76714de13716f33e2f42014adbc2b61e938edad",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0001/quarantine/part-0001.parquet"
+    },
+    {
+      "content_hash": "sha256:a4da5fe8c3990ba6bea5e3494e3d92c7407ea0cf074b10d58f6b31a55557cd3b",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0002/quarantine/part-0002.parquet"
+    },
+    {
+      "content_hash": "sha256:6c46242639ca9b086a2db2241d6b4a26f28c8b8cb6815a425e484ec64071ee2a",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0003/quarantine/part-0003.parquet"
+    },
+    {
+      "content_hash": "sha256:507ef2697939fc727b27347a2d4090e477fee5a00a57904adc0295912c56db75",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0004/quarantine/part-0004.parquet"
+    },
+    {
+      "content_hash": "sha256:c0917ca51b6d9285bfd0893a439647b873083d2a1fc53e82aaae973e0fd03003",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0005/quarantine/part-0005.parquet"
+    },
+    {
+      "content_hash": "sha256:3a707e16287349a64e5b721e372cdcbe5554ebf08638d73246d49cc63088649d",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0006/quarantine/part-0006.parquet"
+    },
+    {
+      "content_hash": "sha256:bb29cb830453fad7f429ffdd89a2f34c124e4e53f58daff15371cbdfa301438c",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0007/quarantine/part-0007.parquet"
+    },
+    {
+      "content_hash": "sha256:d18abacb76dd73749c98ff2e4446461beef82d4384818983febff97d77caf543",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0008/quarantine/part-0008.parquet"
+    },
+    {
+      "content_hash": "sha256:58d026016ef838dd79d83e6658cf8df9c94ce904fb2f13f9faf94794a8e759a8",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0009/quarantine/part-0009.parquet"
+    },
+    {
+      "content_hash": "sha256:e4dc4efc4053d790af79d329d2cc1f4afcf85603d52b2a15f7b95302d7803554",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0010/quarantine/part-0010.parquet"
+    },
+    {
+      "content_hash": "sha256:296877f2f82aebc7f412b577d3795e6030244f054ce7485ea29b47338db46185",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0011/quarantine/part-0011.parquet"
+    },
+    {
+      "content_hash": "sha256:f3569e4f7481ab6c4627d5abc136b8fe3d7ebe015b9ca0b29707da7d3e9e18e1",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0012/quarantine/part-0012.parquet"
+    },
+    {
+      "content_hash": "sha256:8b9849e0495cff720fe1f5a04ec9be4e3bff6d25333924693ab95132488c0ac1",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0013/quarantine/part-0013.parquet"
+    },
+    {
+      "content_hash": "sha256:b6c72536e557c9fc4d88df6d76365a36ce43d153945235224ff3abb3af281303",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0014/quarantine/part-0014.parquet"
+    },
+    {
+      "content_hash": "sha256:d8652e5e31020f6a141132daae535ae6337f2df6b88713235eb2585bc5229a53",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0015/quarantine/part-0015.parquet"
+    },
+    {
+      "content_hash": "sha256:b6317942efeb5bb3db9bd28900ffb726e21a3fb477436604175f1d2b6c347eca",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0016/quarantine/part-0016.parquet"
+    },
+    {
+      "content_hash": "sha256:28189d1ffd9a1e848da429def726c20900f84264118b82c747ee734c29fdf2f5",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0017/quarantine/part-0017.parquet"
+    },
+    {
+      "content_hash": "sha256:be5c889f407fd0ccbdc2d4671659e6f4efc44f88dee8ffa3e5d4e42dc263a049",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0018/quarantine/part-0018.parquet"
+    },
+    {
+      "content_hash": "sha256:a63b664647eeba57707d0fd19fa3a751113698be51192d25c880a3b4e5f3124a",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0019/quarantine/part-0019.parquet"
+    },
+    {
+      "content_hash": "sha256:e94f87ab0658bee505bf017b1a8e27c3ee23f6dddd7228b8636cbc2517479dd9",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0020/quarantine/part-0020.parquet"
+    },
+    {
+      "content_hash": "sha256:1527e455d54c32becb6c0d90c6fd3fb7e64b711cba4cc6c69195f956577e3183",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0021/quarantine/part-0021.parquet"
+    },
+    {
+      "content_hash": "sha256:0ad1b55a93dc233c8a77676f6efbd56fa75167825c759fd8ba30cecf72ed02f6",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0022/quarantine/part-0022.parquet"
+    },
+    {
+      "content_hash": "sha256:fd0b2f1b000ea6dfe9087d1cdea2c3a78059e01f55cd4cbb432360f8cddf53d0",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0023/quarantine/part-0023.parquet"
+    },
+    {
+      "content_hash": "sha256:8f3e9b9518d77d3034d7188844692046aca1faf079ada6f8f415c4cea5e71a37",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0024/quarantine/part-0024.parquet"
+    },
+    {
+      "content_hash": "sha256:955bccdfdbe5df18aa40ed3c6ccd2ba2e4f31fe3b9ddf06ef0c56a453624b19e",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0025/quarantine/part-0025.parquet"
+    },
+    {
+      "content_hash": "sha256:9bd7351d16b5f52bc2402eee34dc9c2027d38cca0dcd2bce964c2e60237ef709",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0026/quarantine/part-0026.parquet"
+    },
+    {
+      "content_hash": "sha256:9fede73223b909abc7162423de96bbecdab1e3a4b7cfa4aeab3ec439ef5538da",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0027/quarantine/part-0027.parquet"
+    },
+    {
+      "content_hash": "sha256:03d43c9bea37ca7b2ac2f5a51d9cb15f49663227df3392070f5e218b79ed7f6e",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0028/quarantine/part-0028.parquet"
+    },
+    {
+      "content_hash": "sha256:68f74e1bd62ab7cf454bb6087582c7c0f1fa33f619e5ab3b39a60cf293b85561",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0029/quarantine/part-0029.parquet"
+    },
+    {
+      "content_hash": "sha256:9154f17654f3b32c5a29239545c4dcfc6937587e6b840f59d681697f2d649476",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0030/quarantine/part-0030.parquet"
+    },
+    {
+      "content_hash": "sha256:b2d27c60c227aa25d6f4727d31fb971653ac555f45fc8b7ac9a70e7344e8738c",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0031/quarantine/part-0031.parquet"
+    },
+    {
+      "content_hash": "sha256:768543c013ef6814af6ec1288b7eb97cd8d28a05665241e610691139a021d686",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0032/quarantine/part-0032.parquet"
+    },
+    {
+      "content_hash": "sha256:8348ab1ec004e9f073c549f06a856eb5dc5737ba0bd92dcf055832ac8e41e8b4",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0033/quarantine/part-0033.parquet"
+    },
+    {
+      "content_hash": "sha256:e8a22b5891dd4a551a87bdf27ada058380df3288dd52fa0c3f1acd5beab03966",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0034/quarantine/part-0034.parquet"
+    },
+    {
+      "content_hash": "sha256:4967afd610978f71dc5a103ad22cef0e46628a2f11b7d79deb19024550bd1a39",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0035/quarantine/part-0035.parquet"
+    },
+    {
+      "content_hash": "sha256:0ac5cf8fa505a5fe46b68dfc7fb9f6295daadde881f2a669fc664d4c2f28494e",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0036/quarantine/part-0036.parquet"
+    },
+    {
+      "content_hash": "sha256:9230ab14b96792c379aef29b4facfea7b82bf08a763aa1a44edbcee8488f0cb4",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0037/quarantine/part-0037.parquet"
+    },
+    {
+      "content_hash": "sha256:35d7ae1c7ebf60b7e37c36f1c4ebb77e2c7229b5b9276b3b02b6246c557697fc",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0038/quarantine/part-0038.parquet"
+    },
+    {
+      "content_hash": "sha256:e7d68d9d5f6d835340a22016f786fca36dac6f46984eb98cc020bc7e6b5023cd",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0039/quarantine/part-0039.parquet"
+    },
+    {
+      "content_hash": "sha256:ad6b4441c3456d8c1012f2f79223942dbd1480e344998d0295d2a21cb0d2d929",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0040/quarantine/part-0040.parquet"
+    },
+    {
+      "content_hash": "sha256:156138cde675cf7acb7e8ea4eda63f04bff03e48450d9e0705545d8bbc092c0f",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0041/quarantine/part-0041.parquet"
+    },
+    {
+      "content_hash": "sha256:c9812f2507d192539c8752bc5d78059702f8755578562b1ed13b6df0fdab6567",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0042/quarantine/part-0042.parquet"
+    },
+    {
+      "content_hash": "sha256:266d962d7b798544f5f6176c95fc9cb51b1cacbcd93e086d6fb98ec8ecd6a383",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0043/quarantine/part-0043.parquet"
+    },
+    {
+      "content_hash": "sha256:b74b8a8d6547483ba240257ecf16f80eea19b5279547bdd08004b83b1147dce4",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0044/quarantine/part-0044.parquet"
+    },
+    {
+      "content_hash": "sha256:3f28b147791e562a5c363ac1d69d2e18d6be4ea28d69ed0d2adcb7892e5c12f1",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0045/quarantine/part-0045.parquet"
+    },
+    {
+      "content_hash": "sha256:bb54da05ac5b106cd9f04bb0c02e67af96aba5133e5b8a788e1410c67cae1ddb",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0046/quarantine/part-0046.parquet"
+    },
+    {
+      "content_hash": "sha256:913921dc510c044c8cb67a5c3885311fb6c3b3f22f03b9be5c07e7d45f712894",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0047/quarantine/part-0047.parquet"
+    },
+    {
+      "content_hash": "sha256:6e3c6c3e76a2ac08ef5f096e448272acca731c051a62e90aaef377c973afbf11",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0048/quarantine/part-0048.parquet"
+    },
+    {
+      "content_hash": "sha256:4e1a0ecf1e68d8341826561b9d56bad173a493579c5bd09c9c7706bf95b3fde5",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0049/quarantine/part-0049.parquet"
+    },
+    {
+      "content_hash": "sha256:d4786cb2bfb4f17734e56e1bfcb96076f9b8124653ba9f4eda354f1aa6422b13",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0050/quarantine/part-0050.parquet"
+    },
+    {
+      "content_hash": "sha256:06d759ad7dd7423b4561098af9a7a54cdb821a2fbe0767f65a672d9081606472",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0051/quarantine/part-0051.parquet"
+    },
+    {
+      "content_hash": "sha256:c0e87a3f93b5a41aca7cfdd1812ad0b022704cdae9f59b69880c7e76017092c7",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0052/quarantine/part-0052.parquet"
+    },
+    {
+      "content_hash": "sha256:8c7af35cc6ff497c463baf0c27e9f995963664e1eff1738c4cfb0738473642f4",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0053/quarantine/part-0053.parquet"
+    },
+    {
+      "content_hash": "sha256:815f58b8b8b1ad34187d21a27fe8850690cc2de2a26954f12edf5c4afaf369c5",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0054/quarantine/part-0054.parquet"
+    },
+    {
+      "content_hash": "sha256:2a79aae26df89dcbcc96a8bcda9758ae23b45a55bfde9ad12f0653f48d585731",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0055/quarantine/part-0055.parquet"
+    },
+    {
+      "content_hash": "sha256:4f88407e1d1e226965ba0537d0291547f4635aac24761f7cf0e558dca32aafda",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0056/quarantine/part-0056.parquet"
+    },
+    {
+      "content_hash": "sha256:60b5d9c6b4d2e14058ede629ff9d84bf82c4a600fe4acc1034fc915c1eb866ba",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0057/quarantine/part-0057.parquet"
+    },
+    {
+      "content_hash": "sha256:c9da54a433f1b433ad3ba280aab141fc72fcbede4cc8d786f21d4ae6bacb32dc",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0058/quarantine/part-0058.parquet"
+    },
+    {
+      "content_hash": "sha256:d5875f454974786cc3619733617195338f9b1fd2ace2b6b8e5178ddcfbd37bab",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0059/quarantine/part-0059.parquet"
+    },
+    {
+      "content_hash": "sha256:780a2e5b7ab68e7869bffae1ba299217caa9cffd85d8cdb9e3a70b14a1aa93bf",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0060/quarantine/part-0060.parquet"
+    },
+    {
+      "content_hash": "sha256:7d6cfd47431eba182855b3d8a80cec91b161a30c832d0b517f4210cad4c1d07a",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0061/quarantine/part-0061.parquet"
+    },
+    {
+      "content_hash": "sha256:10da9df749d11846223bb30ffc96e4c36cc13a86b342a91d328475c795a0034d",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0062/quarantine/part-0062.parquet"
+    },
+    {
+      "content_hash": "sha256:3e5216daa6822d107604bb1147e30501f4d38f1ae72b219879b0884bee736959",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0063/quarantine/part-0063.parquet"
+    },
+    {
+      "content_hash": "sha256:73f5fc3055491c0566d93fdb8f25fd3868f1a932649090cda0001308dd31b06f",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0064/quarantine/part-0064.parquet"
+    },
+    {
+      "content_hash": "sha256:08baa0e87dc450190a60611d700d33b6120893512544045255a136f2b4dcfc02",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0065/quarantine/part-0065.parquet"
+    },
+    {
+      "content_hash": "sha256:33ab0c38bfc4803b1c02e9842a6d2f3e550ba9c93d195803d1419c39f70956d9",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0066/quarantine/part-0066.parquet"
+    },
+    {
+      "content_hash": "sha256:91dd9cedceff180c31e6a4e28d711d705b4e7655041c3dd97377d162bcdb64bc",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0067/quarantine/part-0067.parquet"
+    },
+    {
+      "content_hash": "sha256:43d315c83dacc99892ee053946ddc43ca6a8d54a12912a57ff214fa939222089",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0068/quarantine/part-0068.parquet"
+    },
+    {
+      "content_hash": "sha256:044e6235c05a5c951594cafb5532462062f7e896ba9e1d3834941ce86d43aff3",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0069/quarantine/part-0069.parquet"
+    },
+    {
+      "content_hash": "sha256:78c5b7ec8673cb05b14b504ebbb7fd6c464bb3962ed3e0e31073516b94ca34a1",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0070/quarantine/part-0070.parquet"
+    },
+    {
+      "content_hash": "sha256:e4029271e4cde36e47196049c3e337c6d866e1e71f5f107033bd1ac4333c424b",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0071/quarantine/part-0071.parquet"
+    },
+    {
+      "content_hash": "sha256:483e9f9c8b226915e7fbb711744edadf0a1b12794e5b0031d5145626f69ed371",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0072/quarantine/part-0072.parquet"
+    },
+    {
+      "content_hash": "sha256:774ba401b0295521a1c38970746c34a31e3d7e2c8e5aa83d1918c9a1bd027468",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0073/quarantine/part-0073.parquet"
+    },
+    {
+      "content_hash": "sha256:fbc239ce1b665593829f68ff693a5811707f07dc2edab98d120b040d9bb7244c",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0074/quarantine/part-0074.parquet"
+    },
+    {
+      "content_hash": "sha256:e32ffd11fef88ed6e90b629d959bbdfd47a8404bcbd28f19ad109e94adbc6aac",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0075/quarantine/part-0075.parquet"
+    },
+    {
+      "content_hash": "sha256:039ccf97d85cffed6853a4188fae29840c89f20a654b4eaee8490e64e0c4747d",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0076/quarantine/part-0076.parquet"
+    },
+    {
+      "content_hash": "sha256:725acffc0b1a38c83a7dea0acad978da08f75a1408b26b81b76b67793e4f10a7",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0077/quarantine/part-0077.parquet"
+    },
+    {
+      "content_hash": "sha256:bc784ff146e3f2bf3b903ccad516c3f3d14198e17ea4e79c05d6455bf74366fa",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/quarantine_0078/quarantine/part-0078.parquet"
+    }
+  ],
+  "policy_version": "gap_policy_v1",
+  "raw_interval_semantics": {
+    "differencing": "forbidden",
+    "start_status": "unknown",
+    "turnover_field": "TRADEAMOUNT",
+    "unknown_start_policy": "Do not use a previous accepted quote as the native interval start.",
+    "volume_field": "TRADEVOLUME",
+    "warning_only": true
+  },
+  "schema_version": "gap_manifest_v1",
+  "source": {
+    "data_snapshot_id": "snapshot_196d8ba3203cebdc50f94420a373638c4b0db6f98f4d7b2fe87b3a0220465fc2",
+    "onboarding_entry": {
+      "content_hash": "sha256:3c801280b563ac650df23d2345cbc1a811ea60708bec474a2a3ba8d317c6bb3f",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/onboarding/onboard/snapshot_196d8ba3203cebdc50f94420a373638c4b0db6f98f4d7b2fe87b3a0220465fc2/1ea99d6d79592680e791512303d280e66ba1a9d83f00592ea79b218fa8610ea8/onboarding.json"
+    },
+    "onboarding_manifest": {
+      "content_hash": "sha256:aacdcc4caffd69acd39ef7641368d3c0bceea0fd77c647f647a7f5ce211fef51",
+      "uri": "file:///data/src/quant_sage/artifacts/step02/runs/step02-full79-20261103-r1/stages/stage_run_421b1736b6ef423499fab02b35375b16/artifacts/onboarding/manifest.json"
+    },
+    "split_id": "split_dac2ce9652419c9ca8b4c8955d89b718f8b53274be543b7a7d3a630036b9588f"
+  },
+  "source_date_gaps": [
+    {
+      "certainty": "CONFIRMED_SOURCE_ABSENCE",
+      "exchange": "CFFEX",
+      "reason": "SOURCE_DATE_MISSING",
+      "trade_date": "2021-01-08"
+    },
+    {
+      "certainty": "CONFIRMED_SOURCE_ABSENCE",
+      "exchange": "CFFEX",
+      "reason": "SOURCE_DATE_MISSING",
+      "trade_date": "2021-01-11"
+    },
+    {
+      "certainty": "CONFIRMED_SOURCE_ABSENCE",
+      "exchange": "CFFEX",
+      "reason": "SOURCE_DATE_MISSING",
+      "trade_date": "2021-04-07"
+    },
+    {
+      "certainty": "CONFIRMED_SOURCE_ABSENCE",
+      "exchange": "CFFEX",
+      "reason": "SOURCE_DATE_MISSING",
+      "trade_date": "2021-05-06"
+    },
+    {
+      "certainty": "CONFIRMED_SOURCE_ABSENCE",
+      "exchange": "CFFEX",
+      "reason": "SOURCE_DATE_MISSING",
+      "trade_date": "2021-05-07"
+    },
+    {
+      "certainty": "CONFIRMED_SOURCE_ABSENCE",
+      "exchange": "CFFEX",
+      "reason": "SOURCE_DATE_MISSING",
+      "trade_date": "2021-06-03"
+    },
+    {
+      "certainty": "CONFIRMED_SOURCE_ABSENCE",
+      "exchange": "CFFEX",
+      "reason": "SOURCE_DATE_MISSING",
+      "trade_date": "2021-06-17"
+    }
+  ],
+  "summary": {
+    "accepted_rows": 257069701,
+    "combined_increment_mismatch_rows": 47536,
+    "cumulative_reset_rows": 0,
+    "input_rows": 257407377,
+    "quarantine_event_count": 337676,
+    "quarantined_rows": 337676,
+    "source_date_gap_count": 7,
+    "source_interval_start_unknown_count": 16636,
+    "turnover_increment_mismatch_rows": 23768,
+    "volume_increment_mismatch_rows": 23768
+  },
+  "warning_semantics": {
+    "calendar_closures": "Not a gap when represented by the frozen calendar/session rules.",
+    "no_update": "Unknown; absence of an update is not evidence of packet loss or zero volume.",
+    "volume_reconciliation": "Unverified native volume/increment reconciliation is warning-only and does not independently block or invalidate values."
+  }
+}

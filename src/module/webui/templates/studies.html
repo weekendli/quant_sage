@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status, pagination, empty, page_header %}
+{% block content %}
+{{ page_header('RESEARCH LEDGER', 'Studies',
+  '列表始终对应当前 revision；历史 revision 可从详情追踪。执行状态不等于研究结论。',
+  page|count_hint) }}
+
+<form class="filter-bar" method="get" action="/studies" data-loading-form>
+  <label>搜索<input name="q" value="{{ request.query_params.get('q', '') }}" placeholder="Study ID / name" maxlength="128"></label>
+  <label>状态
+    <select name="status">
+      <option value="">全部</option>
+      {% for option in ['active', 'paused', 'closed'] %}
+        <option value="{{ option }}" {{ 'selected' if request.query_params.get('status') == option else '' }}>{{ option }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>DataSource ref<input name="source_ref" value="{{ request.query_params.get('source_ref', '') }}" placeholder="source@version"></label>
+  <button class="button primary" type="submit">应用筛选</button>
+</form>
+
+{% if page["items"] %}
+<div class="study-grid">
+  {% for item in page["items"] %}
+    <a class="study-card" href="/studies/{{ item.study_id }}">
+      <div class="study-top">
+        <span class="eyebrow">{{ item.study_id }}</span>
+        {{ status(item.status) }}
+      </div>
+      <h2>{{ item.name or item.study_id }}</h2>
+      <p>{{ item.objective or '目标未提供。' }}</p>
+      <div class="study-meta">
+        <span>revision <strong>{{ item.revision }}</strong></span>
+        <span><strong>{{ item.feature_set_refs|length }}</strong> FeatureSets</span>
+        <span><strong>{{ item.source_refs|length }}</strong> sources</span>
+      </div>
+    </a>
+  {% endfor %}
+</div>
+{{ pagination(page, request) }}
+{% else %}
+  {{ empty(empty_title, empty_hint) }}
+{% endif %}
+{% endblock %}

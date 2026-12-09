@@ -5,6 +5,7 @@ from __future__ import annotations
 import bisect
 import math
 from collections import Counter
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Any
@@ -26,12 +27,19 @@ from .providers import FEATURE_VALUES_SCHEMA, make_feature_values_table
 
 PROVIDER_ID = "quantsage_business_windows"
 PROVIDER_KEY = "builtin.business_windows"
-CATALOG_VERSION = "2.0.0"
-IMPLEMENTATION_VERSION = "business_windows_v2"
-FORMULA_REF = "gov_bond_l2_business_windows@2"
+CATALOG_VERSION = "3.0.0"
+IMPLEMENTATION_VERSION = "business_windows_v3"
+FORMULA_REF = "gov_bond_l2_business_windows@3"
 BUSINESS_AUDIT_TYPE = "business_window_audit"
-BUSINESS_AUDIT_SCHEMA_VERSION = "business_window_audit_v2"
-BUSINESS_AUDIT_SCHEMA = pa.schema([
+BUSINESS_AUDIT_SCHEMA_VERSION = "business_window_audit_v3"
+BUSINESS_AUDIT_SCHEMA_VERSION_V2 = "business_window_audit_v2"
+SUPPORTED_BUSINESS_AUDIT_SCHEMA_VERSIONS = frozenset({
+    BUSINESS_AUDIT_SCHEMA_VERSION_V2,
+    BUSINESS_AUDIT_SCHEMA_VERSION,
+})
+# The v2 physical schema is retained solely so completed historical results can
+# still be read and verified. It is not dispatched by the current implementation.
+BUSINESS_AUDIT_SCHEMA_V2 = pa.schema([
     pa.field("event_time", pa.timestamp("us", tz="UTC"), nullable=False),
     pa.field("instrument_id", pa.string(), nullable=False),
     pa.field("trade_date", pa.string(), nullable=False),
@@ -53,6 +61,10 @@ BUSINESS_AUDIT_SCHEMA = pa.schema([
     pa.field("gap_manifest_hash", pa.string()),
     pa.field("gap_policy_version", pa.string(), nullable=False),
 ])
+BUSINESS_AUDIT_SCHEMA = pa.schema([
+    *BUSINESS_AUDIT_SCHEMA_V2,
+    pa.field("count_basis", pa.string(), nullable=False),
+])
 LOOKBACKS = ("1s", "3s", "1m", "5m", "10m", "15m", "30m", "60m")
 SPACES = ("d0", "d1", "d2", "d3", "d5")
 SIZES = ("q25", "q50", "q100")
@@ -69,8 +81,9 @@ _TEMPLATES = {
     "active_flow_imb": ("F09", {}, ("buy", "sell", "buy_reset", "sell_reset"), False),
     "volume_to_depth": ("F10", {}, ("volume", "depth"), False),
     "mid_move_ticks": ("F11", {}, ("mid", "tick"), False),
+    "mid_return_pct": ("F11", {}, ("mid",), False),
     "flow_impact_eff": (
-        "F12", {}, ("buy", "sell", "buy_reset", "sell_reset", "volume", "depth", "mid", "tick"),
+        "F12", {}, ("buy", "sell", "buy_reset", "sell_reset", "depth", "mid", "tick"),
         False,
     ),
 }
@@ -85,15 +98,34 @@ class BusinessOutput:
     quality_flags: list[str]
 
 
-def validate_business_audit_parquet(path: Any) -> None:
+class UnsupportedBusinessImplementationError(ArtifactValidationError):
+    """A frozen definition requires business code that is not retained."""
+
+    code = "UNSUPPORTED_IMPLEMENTATION_VERSION"
+    retryable = False
+
+
+def _validate_business_audit_parquet(path: Any, schema: pa.Schema, label: str) -> None:
     try:
         parquet = pq.ParquetFile(path)
     except Exception as exc:
         raise ArtifactValidationError(f"cannot read business audit Parquet: {exc}") from exc
-    if not parquet.schema_arrow.equals(BUSINESS_AUDIT_SCHEMA, check_metadata=False):
+    if not parquet.schema_arrow.equals(schema, check_metadata=False):
         raise ArtifactValidationError(
-            "business audit schema does not match business_window_audit_v2"
+            f"business audit schema does not match {label}"
         )
+
+
+def validate_business_audit_parquet(path: Any) -> None:
+    _validate_business_audit_parquet(
+        path, BUSINESS_AUDIT_SCHEMA, BUSINESS_AUDIT_SCHEMA_VERSION,
+    )
+
+
+def validate_business_audit_parquet_v2(path: Any) -> None:
+    _validate_business_audit_parquet(
+        path, BUSINESS_AUDIT_SCHEMA_V2, BUSINESS_AUDIT_SCHEMA_VERSION_V2,
+    )
 
 
 def provider_document() -> dict[str, Any]:
@@ -117,24 +149,40 @@ def business_template_documents() -> list[dict[str, Any]]:
         defaults: dict[str, Any] = {}
         if family_id == "flow_impact_eff":
             properties["epsilon"] = {
-                "type": "decimal", "unit": "normalized_flow_per_tick", "minimum": 0,
+                "type": "decimal", "unit": "dimensionless", "minimum": 0,
             }
             defaults["epsilon"] = "0.000000000001"
         requirements: dict[str, Any] = {"requires_max_endpoint_age": family in {"F09", "F11", "F12"}}
         if roles:
             requirements["input_roles"] = list(roles)
-            requirements["input_units"] = {
+            all_units = {
                 "buy": "source_size_unit", "sell": "source_size_unit",
                 "buy_reset": "boolean", "sell_reset": "boolean",
                 "volume": "source_size_unit", "depth": "source_size_unit",
                 "mid": "quoted_price_unit", "tick": "quoted_price_unit",
             }
+            requirements["input_units"] = {
+                role: all_units[role] for role in roles
+            }
+        description = f"Fixed {family} business-window definition."
+        if family_id == "flow_impact_eff":
+            description = (
+                "Tick displacement per unit of normalized-flow, "
+                "using cumulative active flow, mean depth, mid and tick."
+            )
+        if family_id == "mid_return_pct":
+            description = "Signed simple mid return in percent over the configured lookback."
+        unit = "dimensionless"
+        if family_id in {"spread_ticks", "mid_move_ticks", "size_spread", "flow_impact_eff"}:
+            unit = "ticks"
+        elif family_id == "mid_return_pct":
+            unit = "percent"
         document = {
             "schema_version": "feature_template_v1",
             "template_id": f"business_{family_id}",
             "version": CATALOG_VERSION,
             "name": f"{family} {family_id}",
-            "description": f"Fixed {family} business-window definition.",
+            "description": description,
             "formula_ref": FORMULA_REF,
             "provider_ref": f"{PROVIDER_ID}@{CATALOG_VERSION}",
             "parameters_schema": {
@@ -145,10 +193,7 @@ def business_template_documents() -> list[dict[str, Any]]:
             },
             "defaults": defaults,
             "output_schema": {"value": "float64"},
-            "unit": (
-                "ticks" if family_id in {"spread_ticks", "mid_move_ticks", "size_spread"}
-                else ("source_size_unit" if family_id == "volume_to_depth" else "dimensionless")
-            ),
+            "unit": unit,
             "status": "pending_semantics" if pending else "ready",
             "step": 4,
             "kind": "business",
@@ -239,6 +284,21 @@ def register_business_catalog(service: Any) -> dict[str, Any]:
             "catalog_size": len(business_catalog_entries())}
 
 
+def ensure_dispatch_supported(feature: dict[str, Any]) -> None:
+    """Reject recomputation of a business definition whose code was not retained."""
+    implementation = feature.get("implementation", {})
+    version = implementation.get("implementation_version")
+    if version == IMPLEMENTATION_VERSION:
+        return
+    raise UnsupportedBusinessImplementationError(
+        "business implementation is not available for recomputation: "
+        f"{version!r}; current dispatch supports {IMPLEMENTATION_VERSION!r}. "
+        "Historical completed results remain queryable, but this old definition "
+        "must either have a verified cache result or be re-created with the current "
+        "catalog version. Reason: UNSUPPORTED_IMPLEMENTATION_VERSION."
+    )
+
+
 def compute_business_window(
     feature: dict[str, Any],
     inputs: dict[str, dict[str, Any]],
@@ -268,10 +328,11 @@ def compute_business_window(
         return _volume_depth_window(
             prepared, partition, lookback, window_context, ("volume", "depth"),
         )
-    if family_id == "mid_move_ticks":
+    if family_id in {"mid_move_ticks", "mid_return_pct"}:
         max_age = _max_age(feature)
         return _mid_move_window(
-            prepared, partition, lookback, max_age, window_context, ("mid", "tick"),
+            prepared, partition, lookback, max_age, window_context,
+            ("mid",) if family_id == "mid_return_pct" else ("mid", "tick"),
         )
     raise ArtifactValidationError(f"unsupported business family: {family_id}")
 
@@ -314,6 +375,42 @@ def _window_gaps(
         start=start,
         end=end,
         include_start=include_start,
+    )
+
+
+def _merge_gap_events(
+    *groups: tuple[Mapping[str, Any], ...] | list[Mapping[str, Any]],
+) -> tuple[Mapping[str, Any], ...]:
+    by_key: dict[tuple[str, ...], Mapping[str, Any]] = {}
+    for group in groups:
+        for event in group:
+            key = (
+                str(event.get("event_id") or ""),
+                str(event.get("evidence_record_id") or ""),
+                str(event.get("start_time") or ""),
+                str(event.get("end_time") or ""),
+                str(event.get("boundary") or ""),
+            )
+            by_key[key] = event
+    return tuple(by_key[key] for key in sorted(by_key))
+
+
+def _endpoint_gaps(
+    context: WindowGapContext,
+    partition: dict[str, Any],
+    roles: tuple[str, ...],
+    matched: tuple[Any, datetime, timedelta] | None,
+    nominal_start: datetime,
+) -> tuple[Mapping[str, Any], ...]:
+    if matched is None:
+        return ()
+    return _window_gaps(
+        context,
+        partition,
+        roles,
+        matched[1],
+        nominal_start,
+        include_start=True,
     )
 
 
@@ -366,6 +463,7 @@ def _rolling_mean(feature, data, partition, lookback, context, roles) -> Busines
             warning_flags=_warning_flags(context, roles, row),
             gap_events=gap_events,
             gap_context=context,
+            count_basis="window_input_observations",
         ))
     return _output(values, audits, reasons, feature)
 
@@ -391,17 +489,32 @@ def _flow_windows(
         audit_total = 1
         audit_valid = 0
         mid_match = mid_now = tick_now = None
-        roles = (
-            ("buy", "sell", "buy_reset", "sell_reset")
-            if family_id == "active_flow_imb"
-            else (
-                "buy", "sell", "buy_reset", "sell_reset", "volume", "depth",
-                "mid", "tick",
-            )
-        )
-        gap_events = _window_gaps(
+        if family_id == "active_flow_imb":
+            roles = ("buy", "sell", "buy_reset", "sell_reset")
+            count_basis = "required_endpoint_components"
+        else:
+            roles = ("buy", "sell", "buy_reset", "sell_reset", "depth", "mid", "tick")
+            count_basis = "window_depth_observations"
+            mid_match = _endpoint(tables["mid"], window_start, max_age)
+        nominal_gaps = _window_gaps(
             context, partition, roles, window_start, t, include_start=True,
         )
+        bridge_gaps = (
+            *_endpoint_gaps(
+                context, partition, ("buy", "buy_reset"), b_match, window_start,
+            ),
+            *_endpoint_gaps(
+                context, partition, ("sell", "sell_reset"), s_match, window_start,
+            ),
+        )
+        if family_id == "flow_impact_eff":
+            bridge_gaps = (
+                *bridge_gaps,
+                *_endpoint_gaps(
+                    context, partition, ("mid",), mid_match, window_start,
+                ),
+            )
+        gap_events = _merge_gap_events(nominal_gaps, bridge_gaps)
         if context.history_is_insufficient(window_start):
             reason = "HISTORY_INSUFFICIENT"
         elif gap_events:
@@ -410,8 +523,8 @@ def _flow_windows(
             reason = "ENDPOINT_MISSING"
         elif b_match[2] > max_age or s_match[2] > max_age:
             reason = "ENDPOINT_AGE_EXCEEDED"
-        elif _has_reset(tables["buy_reset"], window_start, t) or \
-                _has_reset(tables["sell_reset"], window_start, t):
+        elif _has_reset(tables["buy_reset"], b_match[1], t) or \
+                _has_reset(tables["sell_reset"], s_match[1], t):
             reason = "WINDOW_RESET"
         if reason is None:
             b_delta = current_b[0] - b_match[0]
@@ -422,32 +535,34 @@ def _flow_windows(
                 value = None if denominator == 0 else result / denominator
                 if denominator == 0:
                     reason = "ZERO_DENOMINATOR"
+                audit_valid = int(value is not None)
             else:
-                volume = tables["volume"]
                 depth = tables["depth"]
-                low = bisect.bisect_right(volume["times"], window_start)
-                high = bisect.bisect_right(volume["times"], t)
+                low = bisect.bisect_right(depth["times"], window_start)
+                high = bisect.bisect_right(depth["times"], t)
                 n_total = high - low
-                valid_volume = [
-                    float(value) for value in volume["values"][low:high]
+                valid_depth = [
+                    float(value) for value in depth["values"][low:high]
                     if value is not None and math.isfinite(value)
                 ]
-                n_valid = len(valid_volume)
+                n_valid = len(valid_depth)
                 audit_total = n_total
                 audit_valid = n_valid
-                depth_avg = _window_mean(depth, window_start, t)
-                mid_match = _endpoint(tables["mid"], window_start, max_age)
                 mid_now = _current(tables["mid"], t)
                 tick_now = _current(tables["tick"], t)
-                if n_total == 0 or n_valid != n_total or depth_avg is None:
+                if n_valid == 0:
                     reason = "NO_VALID_OBSERVATIONS"
                 elif mid_match is None or mid_now is None or tick_now is None:
                     reason = "ENDPOINT_MISSING"
                 elif mid_match[2] > max_age:
                     reason = "ENDPOINT_AGE_EXCEEDED"
-                elif result == 0 or depth_avg == 0 or tick_now[0] == 0:
-                    reason = "ZERO_DENOMINATOR"
                 else:
+                    depth_avg = math.fsum(valid_depth) / n_valid
+                if reason is None and (
+                    result == 0 or depth_avg == 0 or tick_now[0] == 0
+                ):
+                    reason = "ZERO_DENOMINATOR"
+                elif reason is None:
                     signed_move = (1 if result > 0 else -1) * (
                         mid_now[0] - mid_match[0]
                     ) / tick_now[0]
@@ -455,7 +570,6 @@ def _flow_windows(
                         "epsilon", "0.000000000001",
                     ))
                     value = signed_move / (abs(result) / depth_avg + epsilon)
-                audit_valid = int(value is not None)
         if reason:
             reasons[reason] += 1
         values.append(_value_row(row, value, None))
@@ -468,6 +582,7 @@ def _flow_windows(
             warning_flags=_warning_flags(context, roles, row),
             gap_events=gap_events,
             gap_context=context,
+            count_basis=count_basis,
         ))
     return _output(values, audits, reasons, feature)
 
@@ -520,12 +635,13 @@ def _volume_depth_window(tables, partition, lookback, context, roles) -> Busines
             warning_flags=_warning_flags(context, roles, row),
             gap_events=gap_events,
             gap_context=context,
+            count_basis="window_volume_observations",
         ))
     return _output(values, audits, reasons, None)
 
 
 def _mid_move_window(tables, partition, lookback, max_age, context, roles) -> BusinessOutput:
-    mid, tick = tables["mid"], tables["tick"]
+    mid, tick = tables["mid"], tables.get("tick")
     start, end = _as_utc(partition["start"]), _as_utc(partition["end"])
     values, audits = [], []
     reasons: Counter[str] = Counter()
@@ -536,19 +652,32 @@ def _mid_move_window(tables, partition, lookback, max_age, context, roles) -> Bu
         ws = t - lookback
         match = _endpoint(mid, ws, max_age)
         current = _current(mid, t)
-        current_tick = _current(tick, t)
+        current_tick = _current(tick, t) if tick is not None else None
         reason = value = None
-        gap_events = _window_gaps(
+        nominal_gaps = _window_gaps(
             context, partition, roles, ws, t, include_start=True,
+        )
+        gap_events = _merge_gap_events(
+            nominal_gaps,
+            _endpoint_gaps(context, partition, ("mid",), match, ws),
         )
         if context.history_is_insufficient(ws):
             reason = "HISTORY_INSUFFICIENT"
         elif gap_events:
             reason = KNOWN_SOURCE_GAP
-        elif match is None or current is None or current_tick is None:
+        elif match is None or current is None or (tick is not None and current_tick is None):
             reason = "ENDPOINT_MISSING"
         elif match[2] > max_age:
             reason = "ENDPOINT_AGE_EXCEEDED"
+        elif tick is None:
+            if match[0] == 0:
+                reason = "ZERO_DENOMINATOR"
+            elif not all(math.isfinite(price) and price > 0 for price in (current[0], match[0])):
+                reason = "NO_VALID_OBSERVATIONS"
+            else:
+                value = 100.0 * ((current[0] - match[0]) / match[0])
+                if not math.isfinite(value):
+                    value, reason = None, "NO_VALID_OBSERVATIONS"
         elif current_tick[0] == 0:
             reason = "ZERO_DENOMINATOR"
         else:
@@ -562,6 +691,7 @@ def _mid_move_window(tables, partition, lookback, max_age, context, roles) -> Bu
             warning_flags=_warning_flags(context, roles, row),
             gap_events=gap_events,
             gap_context=context,
+            count_basis="required_endpoint_components",
         ))
     return _output(values, audits, reasons, None)
 
@@ -613,7 +743,8 @@ def _value_row(row, value, available):
 
 def _audit_row(row, window_start, n_total, n_valid, reason, *, matched_buy=None,
                matched_sell=None, matched_mid=None, matched_tick=None,
-               warning_flags=None, gap_events=(), gap_context=None) -> dict[str, Any]:
+               warning_flags=None, gap_events=(), gap_context=None,
+               count_basis="required_component_rows") -> dict[str, Any]:
     max_age = max(
         ((item[2] if len(item) > 2 else timedelta(0)).total_seconds()
          for item in (matched_buy, matched_sell, matched_mid, matched_tick)
@@ -645,6 +776,7 @@ def _audit_row(row, window_start, n_total, n_valid, reason, *, matched_buy=None,
             gap_context.gap_manifest_hash if gap_context is not None else None
         ),
         "gap_policy_version": GAP_POLICY_VERSION,
+        "count_basis": count_basis,
     }
 
 

@@ -1,0 +1,73 @@
+{
+  "schema_version": "regime_real_integration_evidence_v1",
+  "run_id": "run_regime_58c264ceda0c3af72ad95172ee65d985",
+  "stage_run_id": "stage_regime_58c264ceda0c3af72ad95172ee65d985",
+  "status": "COMPLETE",
+  "model_status": "MODEL_UNAVAILABLE",
+  "model_unavailable_reason": "INSUFFICIENT_HISTORY",
+  "config_hash": "sha256:1bf5b745b2399870a145fbc7b3a9f5246bf856984559c443012b905b5f4e74d1",
+  "identity_hash": "sha256:122a2cba851ad186ea0711d72d7ca30026edce3e36e38034a992c22b3c3ba099",
+  "schedule_anchor_trade_date": "2020-01-02",
+  "workspace": "/tmp/quantsage-step07-real-20261110",
+  "input_results": [
+    {
+      "result_id": "result_53604bb678f50fb2e292d705821bfe2d",
+      "feature_ref": "feature_7d5820782df4f43302263c57@1",
+      "definition_hash": "sha256:7d5820782df4f43302263c574468f00b302bf41aa527a7ccf8a8d6f4337a6c6b",
+      "value_hash": "sha256:b4e0f14bd9592f79600485fc6c48b5cc1a84cb66befdd9c6b9f0ce7a6b756330",
+      "audit_hash": "sha256:405872cb554b850bd2ec4c587000d7fc54c82254fd6216bc47c73694218b481f",
+      "n_total": 12255,
+      "n_valid": 12195
+    },
+    {
+      "result_id": "result_9194ecb76f398d2611455030857d2539",
+      "feature_ref": "feature_d7df17d890419708aee03702@1",
+      "definition_hash": "sha256:d7df17d890419708aee037021f49586bee5532db0d611ad26670f00f0efdb036",
+      "value_hash": "sha256:0536e1e866039c74ef3e752180431796e2d9cd6bb5ebcef00c7d689bd3746108",
+      "audit_hash": "sha256:89888565815115ce051d3c4519bb8ea0c03b69ff9ba59c1105abef6d5257d920",
+      "n_total": 12255,
+      "n_valid": 12136
+    }
+  ],
+  "counts": {
+    "states": 2400,
+    "transitions": 0,
+    "episodes": 0,
+    "models_available": 0,
+    "models_unavailable": 2
+  },
+  "models": {
+    "2025-12-31": {
+      "status": "UNAVAILABLE",
+      "reason": "INSUFFICIENT_HISTORY",
+      "valid_training_trading_days": 0,
+      "minimum_history_trading_days": 20
+    },
+    "2026-01-05": {
+      "status": "UNAVAILABLE",
+      "reason": "INSUFFICIENT_HISTORY",
+      "valid_training_trading_days": 0,
+      "minimum_history_trading_days": 20
+    }
+  },
+  "artifacts": {
+    "states": "sha256:5728a82e4d6d464c0b8662ecf9f5842692acb50ae1d41e7184d52a73fdf1831c",
+    "transitions": "sha256:dfec22f45d4ca15a19ba4d2890676fe8fdb4ffe109d11f00dc1e3f91b39f41ef",
+    "episodes": "sha256:881c25f1757912ddad67cb2f7d79fb5bba1b61cde7f973bbb0d03a5e832f0da4",
+    "quality": "sha256:88f657d7924c3d6c31e37e1269f6b01df1bccff877d0840c49fc9b858de91992",
+    "checkpoint": "sha256:39216f54cdb206461a321deafc55d2e9c831cb29f5042a3106b9a80006fb289d",
+    "manifest": "sha256:99074a2bad73d6f7fd68253cc35a364adb927374d28dbe7563ea2799dcb94dd6"
+  },
+  "quality_flags": [
+    "availability_unverified",
+    "event_time_assumed_replay",
+    "research_only"
+  ],
+  "resource": {
+    "wall_seconds": 1.16,
+    "user_cpu_seconds": 2.0,
+    "system_cpu_seconds": 0.24,
+    "max_rss_kib": 291356,
+    "swaps": 0
+  }
+}

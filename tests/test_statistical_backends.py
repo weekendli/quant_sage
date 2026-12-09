@@ -263,11 +263,11 @@ def test_shape_metric_sets_require_256_samples_and_label_baselines(tmp_path):
 
         with pytest.raises(ResearchValidationError, match="min_samples >= 256"):
             _freeze_profile(
-                service, "too_short", metric_set_ref="catch22_classic_22@1", min_samples=1,
+                service, "too_short", metric_set_ref="catch22_classic_22@2", min_samples=1,
             )
 
         frozen = _freeze_profile(
-            service, "catch22_baseline", metric_set_ref="catch22_classic_22@1",
+            service, "catch22_baseline", metric_set_ref="catch22_classic_22@2",
         )
         assert len(_profile_outputs(frozen)) == 22
         baseline_output = _profile_outputs(frozen)[0]

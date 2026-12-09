@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status, hash %}
+{% from "scheduler/_macros.html" import dispatch_status, run_status, time_field, progress_bar %}
+{% block head_scripts %}
+  <script src="{{ url_for('static', path='/scheduler.js') }}" defer></script>
+{% endblock %}
+{% block content %}
+{% set summary = detail.summary %}
+{% set context = detail.context %}
+{% set configuration = detail.configuration %}
+{% set execution = detail.execution %}
+{% set progress = detail.progress %}
+{% set references = detail.references %}
+{% set restrictions = configuration.restrictions %}
+<div id="scheduler-live-root" data-scheduler-page="detail"
+     data-scheduler-run-id="{{ summary.run_id }}"
+     data-scheduler-timezone="{{ timezone }}"
+     data-initial-run-status="{{ summary.run_status or '' }}"
+     data-initial-dispatch-status="{{ summary.dispatch_status or '' }}">
+<header id="scheduler-detail-header" class="detail-header scheduler-detail-header"
+        data-scheduler-detail data-scheduler-detail-header>
+  <div>
+    <a class="back-link" href="{{ back_url }}">← 返回 Scheduler 列表</a>
+    <span class="eyebrow">SCHEDULER TASK · {{ detail.task_kind|task_kind_label }}</span>
+    <h1 class="long-id">{{ summary.run_id }}</h1>
+    <p>Run 身份与最新持久化 dispatch 分开显示；浏览本页不会重验产物、哈希或运行计算。</p>
+  </div>
+  <div class="detail-status">
+    <div><span class="status-badge {{ summary.run_status|run_tone }}"
+               data-detail-run-badge>{{ summary.run_status or '未知' }}</span></div>
+    <div><span class="status-badge {{ summary.dispatch_status|dispatch_tone }}"
+               data-detail-dispatch-badge>{{ summary.dispatch_status }}</span></div>
+    <div class="scheduler-live-controls">
+      <a class="button secondary" href="{{ request.url }}" data-scheduler-refresh>立即刷新</a>
+      <button class="button secondary" type="button" data-scheduler-pause
+              aria-pressed="false" hidden>暂停自动刷新</button>
+    </div>
+    <span class="scheduler-live-status" data-scheduler-live-status aria-live="polite">本地脚本未运行；可手动刷新</span>
+    <span>最后成功：<span data-scheduler-last-success>{{ detail.queried_at|datetime(timezone) }}</span></span>
+    <span>Detail 采样：<span data-scheduler-detail-queried>{{ detail.queried_at|datetime(timezone) }}</span></span>
+    <div class="scheduler-live-error" data-scheduler-live-error hidden></div>
+    <span class="stale-badge" data-scheduler-detail-stale hidden>STALE · 保留上次成功 header</span>
+    {% if run_url %}<a class="button secondary" href="{{ run_url }}">打开原 Run 页</a>{% endif %}
+  </div>
+  <div class="detail-live-grid" data-scheduler-detail-live>
+    <div><span>Run</span><strong data-detail-run-status>{{ summary.run_status or '未知' }}</strong></div>
+    <div><span>Dispatch</span><strong data-detail-dispatch-status>{{ summary.dispatch_status }}</strong></div>
+    <div><span>Dispatch attempt</span><strong data-detail-dispatch-attempt>{{ summary.dispatch_attempt if summary.dispatch_attempt is not none else '无' }}</strong></div>
+    <div><span>Owner active</span><strong data-detail-owner-active>{{ '是' if execution.active_in_owner is true else ('否' if execution.active_in_owner is false else '未知') }}</strong></div>
+    <div><span>Current stage</span><strong data-detail-current-stage>{{ execution.current_stage.name if execution.current_stage else '未提供' }}</strong></div>
+    <div><span>Progress</span><strong data-detail-progress-count>{{ progress|progress_count }}</strong></div>
+    <div><span>Progress sample</span><strong data-detail-progress-sample>{{ progress.sampled_at|datetime(timezone) }}</strong></div>
+  </div>
+</header>
+
+{% if detail.warnings %}
+  <div class="notice warn">
+    <strong>解释性 warning</strong>
+    <ul>
+      {% for item in detail.warnings %}<li><code>{{ item.code }}</code> {{ item.message }}</li>{% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+<section class="grid two">
+  <article class="panel scheduler-detail-panel">
+    <div class="panel-head"><div><span class="eyebrow">IDENTITY &amp; EVIDENCE</span><h2>身份与活动证据</h2></div></div>
+    <p class="muted">本区是页面首载采样；顶部 live header 随后续轮询更新，手动刷新可同步全文。</p>
+    <dl class="meta-grid">
+      <div><dt>Task kind</dt><dd>{{ detail.task_kind|task_kind_label }}{% if summary.raw_task_kind and summary.raw_task_kind != detail.task_kind %}<small>raw {{ summary.raw_task_kind }}</small>{% endif %}</dd></div>
+      <div><dt>Dispatch attempt</dt><dd>{{ summary.dispatch_attempt if summary.dispatch_attempt is not none else '无 dispatch' }}</dd></div>
+      <div><dt>Owner active</dt><dd>{{ '是' if execution.active_in_owner is true else ('否' if execution.active_in_owner is false else '未知') }}<small>{{ execution.owner_sampled_at|datetime(timezone) }}</small></dd></div>
+      <div><dt>Current stage</dt><dd>{{ execution.current_stage.name or '未提供' if execution.current_stage else '未提供' }}{% if execution.current_stage %}<small>attempt {{ execution.stage_attempt }}</small>{% endif %}</dd></div>
+      <div><dt>Stage count</dt><dd>{{ references.stages_count if references.stages_count is not none else '未知' }}</dd></div>
+      <div><dt>Artifact health</dt><dd><span class="status-badge warn">{{ references.artifacts_health }}</span></dd></div>
+    </dl>
+  </article>
+
+  <article class="panel scheduler-detail-panel">
+    <div class="panel-head"><div><span class="eyebrow">TIME SOURCES</span><h2>时间证据</h2></div></div>
+    <dl class="meta-grid time-grid">
+      <div><dt>创建</dt><dd>{{ time_field(times.created_at, timezone) }}</dd></div>
+      <div><dt>最近入队</dt><dd>{{ time_field(times.dispatch_requested_at, timezone) }}</dd></div>
+      <div><dt>Dispatch 更新</dt><dd>{{ time_field(times.dispatch_updated_at, timezone) }}</dd></div>
+      <div><dt>开始</dt><dd>{{ time_field(times.started_at, timezone) }}</dd></div>
+      <div><dt>结束</dt><dd>{{ time_field(times.finished_at, timezone) }}</dd></div>
+      <div><dt>进度时间</dt><dd>{% if progress.last_progress_at %}{{ progress.last_progress_at|datetime(timezone) }}{% else %}<span class="null-value">未知</span>{% endif %}</dd></div>
+    </dl>
+    <p class="muted">Dispatch 更新时间只说明调度记录变化，不代表数值进度或实际开始/结束。</p>
+  </article>
+</section>
+
+<section class="panel scheduler-progress-panel" data-scheduler-progress>
+  <div class="panel-head">
+    <div><span class="eyebrow">PROGRESS</span><h2>阶段与进度</h2></div>
+    <span class="muted">首载采样 · 来源：<code>{{ progress.source or 'unknown' }}</code></span>
+  </div>
+  <div class="progress-summary">
+    <div><span>已完成 / 总量</span><strong>{{ progress|progress_count }}</strong></div>
+    <div><span>百分比</span><strong>{{ progress.percent|progress_percent }}</strong></div>
+    <div><span>Phase</span><strong>{{ progress.phase or '未知' }}</strong></div>
+    <div><span>采集时间</span><strong>{{ progress.sampled_at|datetime(timezone) }}</strong></div>
+  </div>
+  {{ progress_bar(progress) }}
+  {% if progress.zero_work %}<div class="notice"><strong>无工作项</strong><p>该任务已完成，但总量为 0；不计算 0 / 0 百分比。</p></div>{% endif %}
+  {% if progress.metrics %}
+    <details>
+      <summary>查看受控进度 metrics</summary>
+      <div class="flag-list metric-flags">
+        {% for key, value in progress.metrics.items() %}<span class="flag"><code>{{ key }}</code>={{ value }}</span>{% endfor %}
+      </div>
+    </details>
+  {% endif %}
+  {% if progress.warnings %}
+    <div class="flag-list">{% for warning in progress.warnings %}<span class="flag">{{ warning }}</span>{% endfor %}</div>
+  {% endif %}
+</section>
+
+<section class="grid two">
+  <article class="panel">
+    <div class="panel-head"><div><span class="eyebrow">CONTEXT</span><h2>研究上下文</h2></div></div>
+    <dl class="meta-grid">
+      <div><dt>Study</dt><dd>{% if study_url %}<a href="{{ study_url }}"><code>{{ context.study_id.value }}</code></a>{% elif context.study_id %}<code>{{ context.study_id.value }}</code>{% else %}<span class="null-value">未关联</span>{% endif %}</dd></div>
+      <div><dt>Study revision</dt><dd>{{ context.study_revision.value if context.study_revision else '未知' }}</dd></div>
+      <div><dt>FeatureSet</dt><dd>{% if feature_set_url %}<a href="{{ feature_set_url }}"><code>{{ context.feature_set_ref.value }}</code></a>{% elif context.feature_set_ref %}<code>{{ context.feature_set_ref.value }}</code>{% else %}<span class="null-value">未提供</span>{% endif %}</dd></div>
+      <div><dt>Scope</dt><dd>{{ context.scope.value|scope_label }}<small>来源 <code>{{ context.scope.source }}</code></small></dd></div>
+      <div><dt>Split</dt><dd>{% if context.split_ref.value %}<code>{{ context.split_ref.value.split_id or 'id 未知' }}</code><small>{{ hash(context.split_ref.value.content_hash) }}</small>{% else %}<span class="null-value">未提供</span>{% endif %}</dd></div>
+      <div><dt>Sources</dt><dd>{{ context.source_refs["count"] }} 项{% if context.source_refs.truncated %}（列表截断）{% endif %}</dd></div>
+    </dl>
+    <div class="reference-list">
+      {% for ref in context.source_refs["items"] %}
+        <div><span>SOURCE</span><a href="{{ ref|scheduler_dataset_url }}"><code>{{ ref }}</code></a></div>
+      {% else %}<p class="muted">没有可靠来源引用。</p>{% endfor %}
+    </div>
+  </article>
+
+  <article class="panel">
+    <div class="panel-head"><div><span class="eyebrow">FROZEN IDENTITY</span><h2>配置摘要与 Hash</h2></div></div>
+    <dl class="meta-grid">
+      {% for key, value in configuration.hashes.items() %}
+        <div><dt>{{ key }}</dt><dd>{{ hash(value) }}</dd></div>
+      {% else %}<div><dt>Hash</dt><dd class="null-value">未提供</dd></div>{% endfor %}
+      {% for key, value in configuration.summary.items() %}
+        <div><dt>{{ key }}</dt><dd>{{ value }}</dd></div>
+      {% endfor %}
+    </dl>
+    {% if configuration.schema_versions %}<p class="muted">Schema：{% for item in configuration.schema_versions %}<code>{{ item }}</code>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+    {% if configuration.refs %}
+      <div class="reference-list">
+        {% for ref in configuration.refs %}<div><span>{{ ref.alias or 'ref' }}</span><code>{{ ref.content_hash }}</code></div>{% endfor %}
+      </div>
+    {% endif %}
+    {% if restrictions %}
+      <div class="restriction-list">
+        {% if restrictions.availability_mode %}<span class="flag">availability: {{ restrictions.availability_mode }}</span>{% endif %}
+        {% if restrictions.research_only and 'research_only' not in restrictions.quality_flags %}<span class="flag">research_only</span>{% endif %}
+        {% if restrictions.availability_unverified and 'availability_unverified' not in restrictions.quality_flags %}<span class="flag">availability_unverified</span>{% endif %}
+        {% for flag in restrictions.quality_flags %}<span class="flag">{{ flag }}</span>{% endfor %}
+      </div>
+    {% endif %}
+  </article>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><div><span class="eyebrow">ERRORS</span><h2>当前错误证据</h2></div></div>
+  {% if errors.dispatch or errors.run or errors.stage %}
+    <div class="error-grid">
+      {% for source_name, item in [('dispatch', errors.dispatch), ('run', errors.run), ('stage', errors.stage)] %}
+        {% if item %}
+          <article class="error-card">
+            <span class="eyebrow">{{ source_name }}</span>
+            <strong><code>{{ item.code or 'NO_CODE' }}</code></strong>
+            <p>{{ item.message or '没有可用摘要' }}</p>
+            {% if item.truncated %}<small>消息已截断</small>{% endif %}
+            {% if item.observed_at %}<small>observed {{ item.observed_at|datetime(timezone) }}</small>{% endif %}
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% else %}<p class="muted">当前记录没有可投影的 dispatch、Run 或 stage 错误；这不代表历史从未失败。</p>{% endif %}
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div><span class="eyebrow">REGISTERED REFERENCES</span><h2>输入与产物</h2></div>
+    <span class="muted">{{ references.inputs_count }} inputs · {{ references.artifacts_count }} artifacts · 未验证</span>
+  </div>
+  <nav class="tabs compact-tabs" aria-label="任务详情分区">
+    {% for key, label in [('stages','阶段'),('inputs','输入引用'),('artifacts','产物引用')] %}
+      <a class="{{ 'active' if section == key else '' }}" href="{{ section_url(key) }}">{{ label }}</a>
+    {% endfor %}
+  </nav>
+  {% if section_page %}
+    <div class="section-meta">
+      <span>匹配 {{ section_page.matched_count }} 项 · 本页 {{ section_page["items"]|length }} 项</span>
+      <span class="muted">采样 {{ section_page.queried_at|datetime(timezone) }}</span>
+    </div>
+    {% if section == 'stages' %}
+      {% if section_page["items"] %}
+        <div class="table-wrap">
+          <table class="scheduler-section-table">
+            <thead><tr><th>Stage</th><th>状态</th><th>Attempt</th><th>Work</th><th>时间</th><th>Metrics / Error</th></tr></thead>
+            <tbody>
+              {% for item in section_page["items"] %}
+                <tr>
+                  <td><strong>{{ item.name or '未命名' }}</strong><code>{{ item.stage_run_id }}</code><small>{{ item.role or 'role 未提供' }}</small></td>
+                  <td>{{ status(item.status) }}</td>
+                  <td>{{ item.attempt }}</td>
+                  <td><code>{{ item.work_key or '—' }}</code></td>
+                  <td>
+                    {{ item.started_at|datetime(timezone) if item.started_at else '开始未知' }}
+                    <small>{{ item.finished_at|datetime(timezone) if item.finished_at else '结束未知' }}</small>
+                  </td>
+                  <td>
+                    {% if item.metrics %}<div class="flag-list">{% for key, value in item.metrics.items() %}<span class="flag"><code>{{ key }}</code>={{ value }}</span>{% endfor %}</div>{% endif %}
+                    {% if item.error %}<div class="error-inline"><code>{{ item.error.code or 'ERROR' }}</code> {{ item.error.message or '' }}</div>{% endif %}
+                    {% for warning in item.warnings %}<span class="flag">{{ warning }}</span>{% endfor %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}<p class="muted">该任务没有已登记 stage。</p>{% endif %}
+    {% else %}
+      {% if section_page.warnings %}<div class="notice warn">{{ section_page.warnings|join(', ') }}</div>{% endif %}
+      {% if section_page["items"] %}
+        <div class="table-wrap">
+          <table class="scheduler-section-table refs-table">
+            <thead><tr><th>Role / alias</th><th>Ref</th><th>类型 / schema</th><th>Hash</th><th>Stage</th><th>健康证据</th></tr></thead>
+            <tbody>
+              {% for item in section_page["items"] %}
+                <tr>
+                  <td><strong>{{ item.role }}</strong><code>{{ item.alias }}</code></td>
+                  <td><code>{{ item.ref_id or 'ref id 未登记' }}</code></td>
+                  <td>{{ item.artifact_type or '未知' }}<small>{{ item.schema_version or 'schema 未知' }}</small></td>
+                  <td>{{ hash(item.content_hash) }}</td>
+                  <td><code>{{ item.stage_name or item.stage_run_id }}</code><small>attempt {{ item.stage_attempt }}</small></td>
+                  <td><span class="status-badge warn">{{ item.health.status }}</span><small>{{ item.health.checked_at|datetime(timezone) if item.health.checked_at else '未校验' }}</small></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}<p class="muted">该分区没有已登记引用；不生成猜测路径或下载链接。</p>{% endif %}
+    {% endif %}
+    <div class="pagination">
+      <a class="button secondary" href="{{ section_links.first }}">第一页</a>
+      {% if section_links.next %}<a class="button secondary" href="{{ section_links.next }}">下一页 →</a>{% else %}<span class="muted">本分区已到末尾</span>{% endif %}
+    </div>
+  {% else %}
+    <p class="muted">选择一个分区后，owner 只读取该分区的一页；首屏不加载完整执行图或引用列表。</p>
+  {% endif %}
+</section>
+</div>
+{% endblock %}

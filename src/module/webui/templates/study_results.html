@@ -1,0 +1,194 @@
+{% from "_macros.html" import status, hash %}
+<section class="panel result-context">
+  <div class="panel-head">
+    <div>
+      <span class="eyebrow">RESULT CONTEXT</span>
+      <h2>指定 Study revision、集合、数据源与范围</h2>
+      <p class="muted">结果视图不继承“全历史”默认值；区间始终为 [start, end)。</p>
+    </div>
+    <a class="button secondary"
+       href="/studies/{{ study.study_id }}/compare?revision={{ study.revision }}&source={{ results_context.form.source|urlencode }}&instrument={{ results_context.form.instrument|urlencode }}&start={{ results_context.form.start|urlencode }}&end={{ results_context.form.end|urlencode }}&session={{ results_context.form.session|urlencode }}&tz={{ timezone_key }}">
+      集合对照
+    </a>
+  </div>
+  <form method="get" action="/studies/{{ study.study_id }}" class="filter-grid" data-loading-form>
+    <input type="hidden" name="tab" value="results">
+    <input type="hidden" name="revision" value="{{ study.revision }}">
+    <input type="hidden" name="tz" value="{{ timezone_key }}">
+    <label>
+      <span>DataSource</span>
+      <select name="source">
+        <option value="">请选择</option>
+        {% for ref in results_context.source_refs %}
+          <option value="{{ ref }}" {{ 'selected' if ref == results_context.source_ref else '' }}>{{ ref }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      <span>FeatureSet 精确版本</span>
+      <select name="feature_set">
+        <option value="">请选择</option>
+        {% for ref in results_context.feature_set_refs %}
+          <option value="{{ ref }}" {{ 'selected' if ref == results_context.feature_set_ref else '' }}>{{ ref }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      <span>真实合约</span>
+      <input name="instrument" value="{{ results_context.form.instrument }}" placeholder="T2603" required>
+    </label>
+    <label>
+      <span>Start（带时区）</span>
+      <input name="start" value="{{ results_context.form.start }}" placeholder="2026-01-05T09:00:00+08:00" required>
+    </label>
+    <label>
+      <span>End（不含）</span>
+      <input name="end" value="{{ results_context.form.end }}" placeholder="2026-01-05T11:30:00+08:00" required>
+    </label>
+    <label>
+      <span>交易日（逗号分隔，可选）</span>
+      <input name="trade_date" value="{{ results_context.form.trade_date }}" placeholder="2026-01-05">
+    </label>
+    <label>
+      <span>Session（逗号分隔，可选）</span>
+      <input name="session" value="{{ results_context.form.session }}" placeholder="morning">
+    </label>
+    <label class="checkbox-field">
+      <input type="checkbox" name="verify" value="1" {{ 'checked' if results_context.verify else '' }}>
+      <span>显式校验文件并记录健康审计</span>
+    </label>
+    <div class="form-actions">
+      <button class="button" type="submit">应用筛选</button>
+      <a class="button secondary" href="/studies/{{ study.study_id }}?tab=results&revision={{ study.revision }}&tz={{ timezone_key }}">清空筛选</a>
+    </div>
+  </form>
+</section>
+
+{% if results_context.selection_reasons %}
+  <section class="notice warn">
+    <strong>需要补充结果上下文</strong>
+    <ul>
+      {% for reason in results_context.selection_reasons %}<li>{{ reason }}</li>{% endfor %}
+    </ul>
+  </section>
+{% endif %}
+
+{% if results_context.coverage %}
+  {% set summary = results_context.coverage.summary %}
+  <section class="metric-grid" aria-label="覆盖摘要">
+    <article class="metric-card"><span>上下文</span><strong>{{ results_context.feature_set_ref }}</strong><small>{{ results_context.scope|scope_label }}</small></article>
+    <article class="metric-card"><span>Targets</span><strong>{{ summary.target_count }}</strong><small>{{ summary.available_results }} 个可用结果引用</small></article>
+    <article class="metric-card"><span>Intervals</span><strong>{{ summary.processed_intervals }} / {{ summary.requested_intervals }}</strong><small>已处理 / 请求</small></article>
+    <article class="metric-card"><span>Valid points</span><strong>{{ summary.valid_points if results_context.coverage.health_verification == 'verified' else '未校验' }}</strong><small>不把当前页行数当作总数</small></article>
+    <article class="metric-card"><span>Source gaps</span><strong>{{ summary.source_gaps }}</strong><small>{{ summary.needs_repair }} 个 target 需修复</small></article>
+  </section>
+
+  <div class="notice {{ 'warn' if results_context.coverage.health_verification != 'verified' else '' }}">
+    <strong>健康验证：{{ results_context.coverage.health_verification }}</strong>
+    {% if results_context.coverage.health_unverified_since_check %}
+      <span>本次未校验文件；历史 checked_at 提升为“当前健康”。</span>
+    {% endif %}
+    <span>已处理覆盖、文件健康、数值有效性分列展示。</span>
+    <small>查询时间 {{ results_context.coverage.queried_at|datetime(timezone) if results_context.coverage.queried_at else (results_context.coverage.checked_at|datetime(timezone) if results_context.coverage.checked_at else '未知') }}
+      · revision {{ results_context.coverage.revision }}</small>
+  </div>
+
+  {% if results_context.coverage_groups|length > 1 or results_context.coverage_groups|selectattr('split_mixed')|list %}
+    <div class="notice warn">
+      <strong>Source / split 分组</strong>
+      <span>不同 split 不合并为一个可复用结果；MIXED SPLITS 需要先拆分查询范围。</span>
+      {% for group in results_context.coverage_groups %}
+        <small><code>{{ group.source_ref }}</code> · split {{ group.split_label }} · {{ group.status_counts|tojson }}</small>
+      {% endfor %}
+    </div>
+  {% endif %}
+  {% if results_context.result_metadata_truncated %}
+    <div class="notice warn">
+      <strong>Split 元数据已截断</strong>
+      <span>当前 target 超过 100 个唯一 result refs；未返回元数据的项保持 unknown，不推断 split。</span>
+    </div>
+  {% endif %}
+
+  <div class="table-wrap card-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Item / alias</th><th>Feature / hash</th><th>状态</th>
+          <th>覆盖</th><th>质量</th><th>Result / producer</th><th>诊断</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in results_context.rows %}
+          <tr>
+            <td>
+              <strong>{{ row.item_id }}</strong>
+              <small>{{ row.alias }}{% if row.output_id %} · output {{ row.output_id }}{% endif %}</small>
+              <small><code>{{ row.source_ref }}</code></small>
+              <small>split <code>{{ row.split_label or 'unknown' }}</code></small>
+            </td>
+            <td>
+              <a href="/features/{{ row.feature_ref }}"><code>{{ row.feature_ref or '未冻结' }}</code></a>
+              <small>{{ hash(row.definition_hash) }}</small>
+            </td>
+            <td>
+              {{ status(row.status) }}
+              {% if row.execution_status and row.execution_status != row.status %}
+                <small>execution {{ row.execution_status }}</small>
+              {% endif %}
+              {% if row.needs_repair %}<small class="danger-text">NEEDS_REPAIR</small>{% endif %}
+            </td>
+            <td>
+              <strong>{{ row.processed_intervals|length }} / {{ row.requested_intervals|length }}</strong>
+              <small>{{ row.unprocessed_intervals|length }} unprocessed · {{ row.source_gaps|length }} source gap</small>
+              {% if row.processed_intervals %}
+                <details>
+                  <summary>区间</summary>
+                  {% for interval in row.processed_intervals %}
+                    <small><code>[{{ interval.start }}, {{ interval.end }})</code> {{ interval.trade_date or '' }} {{ interval.session_id or '' }}</small>
+                  {% endfor %}
+                </details>
+              {% endif %}
+            </td>
+            <td>
+              <strong>{{ row.observed_points if row.observed_points is not none else '未知' }}</strong>
+              <small>valid {{ row.valid_points if row.valid_points is not none else '未知' }} · NA {{ row.na_points if row.na_points is not none else '未知' }}</small>
+              {% if row.counts_unverified %}<small>numbers unverified</small>{% endif %}
+              <small>health {{ row.health_verification.status if row.health_verification else 'unverified' }}</small>
+            </td>
+            <td>
+              {% if row.result_refs %}
+                {% for ref in row.result_refs[:3] %}
+                  <a href="/results/{{ ref }}?study_id={{ study.study_id|urlencode }}&tz={{ timezone_key }}"><code>{{ ref }}</code></a>
+                {% endfor %}
+                {% if row.result_refs|length > 3 %}<small>+{{ row.result_refs|length - 3 }} refs</small>{% endif %}
+              {% else %}
+                <span class="muted">无结果</span>
+              {% endif %}
+              <small>
+                producer:
+                {% for run_id in row.producer_run_ids[:2] %}<a href="/runs/{{ run_id }}">{{ run_id }}</a>{% else %}未提供{% endfor %}
+              </small>
+            </td>
+            <td>
+              {% if row.backlog_state %}<small>backlog {{ row.backlog_state }}</small>{% endif %}
+              {% for diagnostic in row.diagnostics or [] %}<small><code>{{ diagnostic }}</code></small>{% endfor %}
+              {% if row.unprocessed_intervals %}
+                <details>
+                  <summary>未处理区间</summary>
+                  {% for interval in row.unprocessed_intervals %}
+                    <small><code>[{{ interval.start }}, {{ interval.end }})</code></small>
+                  {% endfor %}
+                </details>
+              {% endif %}
+              {% if row.suggested_work %}
+                <details><summary>建议工作</summary><pre>{{ row.suggested_work|prettyjson }}</pre></details>
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7"><span class="muted">当前集合没有解析到可展示的 item/output。</span></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}

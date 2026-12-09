@@ -310,12 +310,26 @@ class FeatureCatalog:
         return json.loads(row["document_json"])
 
     def list_features(self, filters: Mapping[str, Any] | None = None) -> list[dict[str, Any]]:
-        allowed = {"kind", "step", "status"}
+        allowed = {"q", "kind", "step", "status"}
         filters = dict(filters or {})
         unknown = set(filters) - allowed
         if unknown:
             raise ResearchValidationError(f"unknown Feature filters: {', '.join(sorted(unknown))}")
         clauses, params = [], []
+        if "q" in filters:
+            query_text = filters["q"]
+            if (not isinstance(query_text, str) or not query_text
+                    or query_text != query_text.strip() or len(query_text) > 128):
+                raise ResearchValidationError(
+                    "q must be a non-empty trimmed string of at most 128 characters"
+                )
+            query_text = query_text.casefold()
+            clauses.append(
+                "(position(lower(?) in lower(feature_id))>0 OR "
+                "position(lower(?) in lower(coalesce(json_extract_string(document_json, "
+                "'$.name'), '')))>0)"
+            )
+            params.extend([query_text, query_text])
         if "kind" in filters:
             if filters["kind"] not in {"primitive", "business", "statistical"}:
                 raise ResearchValidationError("kind filter must be primitive, business, or statistical")
@@ -341,13 +355,21 @@ class FeatureCatalog:
     def list_feature_page(self, filters: Mapping[str, Any] | None = None, *, limit: int = 100,
                           cursor: str | None = None) -> dict[str, Any]:
         """Page immutable Feature identities in a stable keyset order."""
-        allowed = {"kind", "step", "status"}
+        allowed = {"q", "kind", "step", "status"}
         normalized = dict(filters or {})
         unknown = set(normalized) - allowed
         if unknown:
             raise ResearchValidationError(
                 f"unknown Feature filters: {', '.join(sorted(unknown))}"
             )
+        if "q" in normalized:
+            query_text = normalized["q"]
+            if (not isinstance(query_text, str) or not query_text
+                    or query_text != query_text.strip() or len(query_text) > 128):
+                raise ResearchValidationError(
+                    "q must be a non-empty trimmed string of at most 128 characters"
+                )
+            normalized["q"] = query_text.casefold()
         if "kind" in normalized and normalized["kind"] not in {
             "primitive", "business", "statistical",
         }:
@@ -385,6 +407,13 @@ class FeatureCatalog:
             if field in normalized:
                 clauses.append(f"{field}=?")
                 params.append(normalized[field])
+        if "q" in normalized:
+            clauses.append(
+                "(position(lower(?) in lower(feature_id))>0 OR "
+                "position(lower(?) in lower(coalesce(json_extract_string(document_json, "
+                "'$.name'), '')))>0)"
+            )
+            params.extend([normalized["q"], normalized["q"]])
         if last is not None:
             clauses.append("(feature_id>? OR (feature_id=? AND version>?))")
             params.extend([last[0], last[0], last[1]])
@@ -699,6 +728,24 @@ def _resolve_recipe(connection: duckdb.DuckDBPyConnection, feature_set: dict[str
 
         output_schema = metric["output_schema"] if metric else template["output_schema"]
         unit = metric["unit"] if metric else template["unit"]
+        if unit == "source_unit":
+            if len(input_refs) != 1:
+                raise ResearchValidationError(
+                    "source_unit output requires exactly one bound input Feature"
+                )
+            dependency = (
+                feature_documents[input_refs[0]]
+                if input_refs[0] in feature_documents
+                else _load_feature(connection, input_refs[0])
+            )
+            bound_unit = dependency.get("unit")
+            if not isinstance(bound_unit, str) or not bound_unit \
+                    or bound_unit == "source_unit":
+                raise ResearchValidationError(
+                    "source_unit output cannot resolve its bound input unit",
+                    details={"input_feature_ref": input_refs[0]},
+                )
+            unit = bound_unit
         name = metric["name"] if metric else template["name"]
         description = metric["description"] if metric else template["description"]
         status_reasons = []

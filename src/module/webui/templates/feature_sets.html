@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status, pagination, empty, page_header, hash %}
+{% block content %}
+{{ page_header('VERSIONED CONFIGURATION', 'FeatureSets',
+  '集合版本、draft/frozen、parent 与解析 outputs 分开展示；集合本身没有全局“已跑完”状态。',
+  page|count_hint) }}
+
+<form class="filter-bar" method="get" action="/feature-sets" data-loading-form>
+  <label>搜索<input name="q" value="{{ request.query_params.get('q', '') }}" placeholder="set ID / name" maxlength="128"></label>
+  <label>Study ID<input name="study_id" value="{{ request.query_params.get('study_id', '') }}"></label>
+  <label>状态
+    <select name="status">
+      <option value="">全部</option>
+      <option value="draft" {{ 'selected' if request.query_params.get('status') == 'draft' else '' }}>draft</option>
+      <option value="frozen" {{ 'selected' if request.query_params.get('status') == 'frozen' else '' }}>frozen</option>
+    </select>
+  </label>
+  <button class="button primary" type="submit">应用筛选</button>
+</form>
+
+{% if page["items"] %}
+<div class="table-wrap card-table">
+  <table>
+    <thead><tr><th>FeatureSet</th><th>状态</th><th>Items</th><th>Outputs</th><th>Parent</th><th>Config hash</th></tr></thead>
+    <tbody>
+    {% for item in page["items"] %}
+      <tr>
+        <td><a href="/feature-sets/{{ item.feature_set_ref }}"><strong>{{ item.name or item.feature_set_id }}</strong><small><code>{{ item.feature_set_ref }}</code></small></a></td>
+        <td>{{ status(item.status) }}<small>draft rev {{ item.draft_revision }}</small></td>
+        <td>{{ item.item_count }}</td>
+        <td>{{ item.resolved_output_count if item.resolved_output_count is not none else '未冻结' }}</td>
+        <td><code>{{ item.parent_ref or '—' }}</code></td>
+        <td>{{ hash(item.config_hash) }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{{ pagination(page, request) }}
+{% else %}
+  {{ empty(empty_title, empty_hint) }}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "treasury_feature_configuration_v1",
+  "status": "configuration_only_not_registered_planned_submitted_or_executed",
+  "period": {
+    "start_inclusive": "2025-01-01",
+    "end_exclusive": "2025-04-01",
+    "timezone": "Asia/Shanghai"
+  },
+  "feature_set_ref": "treasury_low_redundancy_v1@2",
+  "feature_set_document": {
+    "uri": "file:///data/src/quant_sage/docs/examples/treasury_low_redundancy_v1.feature_set.json",
+    "content_hash": "sha256:87e977b334ab1497c888c368e9e5610e422f01777c365682800761f1972a7986"
+  },
+  "source_document": {
+    "uri": "file:///data/src/quant_sage/configs/research/treasury_2025_q1/source.json",
+    "content_hash": "sha256:f538f6dc480efe9bd8e6933acfb47d22ae2553c068bc4e17ad0dee351cf94cb6"
+  },
+  "study_document": {
+    "uri": "file:///data/src/quant_sage/configs/research/treasury_2025_q1/study.configuration.json",
+    "content_hash": "sha256:7e15c3f6571679d06242b2654fa6f23ece48b07b7b10847198d596e94c45a1a9"
+  },
+  "selection_document": {
+    "uri": "file:///data/src/quant_sage/configs/research/treasury_2025_q1/selection.json",
+    "content_hash": "sha256:5c3aad64e2337bdafb4be5cc9a470f3412113139953c66371ed4b2fdd6998444"
+  },
+  "run_request_document": {
+    "uri": "file:///data/src/quant_sage/configs/research/treasury_2025_q1/run_request.all.json",
+    "content_hash": "sha256:359ec32f2068a78ebb5b611ada1c0e571d5cfe30d8a30bbfba10fbae31fdcc5a"
+  },
+  "summary": {
+    "trading_dates": 57,
+    "contracts": 16,
+    "instrument_date_partitions": 682,
+    "continuous_session_scopes": 1362,
+    "target_items": 16,
+    "dependency_items": 10,
+    "estimated_work_units_upper_bound": 35412
+  },
+  "execution_authorized": false,
+  "registration_required_before_submission": true,
+  "audit_storage_policy": "exceptions_v1 (runtime writer policy, not a RunRequest field)",
+  "note": "Existing frozen FeatureSet recipes are unchanged. New source and study documents must be registered before a later, separately authorized Run. No plan or computation was performed.",
+  "validation": {
+    "json_and_document_schemas": "passed",
+    "configuration_reference_hashes": "passed",
+    "tick_rule_coverage_partitions": 682,
+    "request_and_study_scope_consistency": "passed",
+    "quote_data_scan": "not_performed",
+    "registry_registration": "not_performed",
+    "planning": "not_performed",
+    "run_submission": "not_performed",
+    "feature_computation": "not_performed"
+  }
+}

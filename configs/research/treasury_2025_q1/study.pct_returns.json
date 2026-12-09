@@ -1,0 +1,329 @@
+{
+  "schema_version": "study_v1",
+  "study_id": "treasury_2025_q1_low_redundancy",
+  "name": "国债期货低冗余特征：2025年第一季度完整配置",
+  "objective": "Configure the existing 16 target indicators and their dependencies for every observed actual contract across 2025 Q1. Feature generation only; no empirical selection, model fitting or detector execution.",
+  "status": "active",
+  "source_refs": [
+    "cffex_treasury_l2_2025_q1@1"
+  ],
+  "feature_set_refs": [
+    "treasury_low_redundancy_v1@2",
+    "treasury_q1_low_redundancy_pct_return_v1@1"
+  ],
+  "default_feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+  "backlog": [
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "spread_now",
+      "priority": 1,
+      "state": "active",
+      "reason": "Research target; structural priority order, empirical correlation not measured."
+    },
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "obi_touch_now",
+      "priority": 2,
+      "state": "active",
+      "reason": "Research target; structural priority order, empirical correlation not measured."
+    },
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "depth_level_now",
+      "priority": 3,
+      "state": "active",
+      "reason": "Research target; structural priority order, empirical correlation not measured."
+    },
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "quote_interval_now",
+      "priority": 4,
+      "state": "active",
+      "reason": "Research target; structural priority order, empirical correlation not measured."
+    },
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "price_move_fast",
+      "priority": 5,
+      "state": "active",
+      "reason": "Research target; structural priority order, empirical correlation not measured."
+    },
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "flow_fast",
+      "priority": 6,
+      "state": "active",
+      "reason": "Research target; structural priority order, empirical correlation not measured."
+    },
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "volume_pressure",
+      "priority": 7,
+      "state": "active",
+      "reason": "Research target; structural priority order, empirical correlation not measured."
+    },
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "price_dispersion",
+      "priority": 8,
+      "state": "active",
+      "reason": "Research target; structural priority order, empirical correlation not measured."
+    },
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "coverage_stress",
+      "priority": 9,
+      "state": "active",
+      "reason": "Research target; structural priority order, empirical correlation not measured."
+    },
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "obi_broad",
+      "priority": 10,
+      "state": "active",
+      "reason": "Research target; structural priority order, empirical correlation not measured."
+    },
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "price_move_slow",
+      "priority": 11,
+      "state": "active",
+      "reason": "Research target; structural priority order, empirical correlation not measured."
+    },
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "flow_slow",
+      "priority": 12,
+      "state": "active",
+      "reason": "Research target; structural priority order, empirical correlation not measured."
+    },
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "size_cost",
+      "priority": 13,
+      "state": "active",
+      "reason": "Research target; structural priority order, empirical correlation not measured."
+    },
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "obi_memory",
+      "priority": 14,
+      "state": "active",
+      "reason": "Research target; structural priority order, empirical correlation not measured."
+    },
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "depth_instability",
+      "priority": 15,
+      "state": "active",
+      "reason": "Research target; structural priority order, empirical correlation not measured."
+    },
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "activity_structure",
+      "priority": 16,
+      "state": "active",
+      "reason": "Research target; structural priority order, empirical correlation not measured."
+    },
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "dep_obi_d5",
+      "priority": 17,
+      "state": "parked",
+      "reason": "Dependency only; compute as required, exclude from search matrix."
+    },
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "dep_coverage_d2_q50",
+      "priority": 18,
+      "state": "parked",
+      "reason": "Dependency only; compute as required, exclude from search matrix."
+    },
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "dep_size_cost_q50",
+      "priority": 19,
+      "state": "parked",
+      "reason": "Dependency only; compute as required, exclude from search matrix."
+    },
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "dep_buy",
+      "priority": 20,
+      "state": "parked",
+      "reason": "Dependency only; compute as required, exclude from search matrix."
+    },
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "dep_sell",
+      "priority": 21,
+      "state": "parked",
+      "reason": "Dependency only; compute as required, exclude from search matrix."
+    },
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "dep_buy_reset",
+      "priority": 22,
+      "state": "parked",
+      "reason": "Dependency only; compute as required, exclude from search matrix."
+    },
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "dep_sell_reset",
+      "priority": 23,
+      "state": "parked",
+      "reason": "Dependency only; compute as required, exclude from search matrix."
+    },
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "dep_volume",
+      "priority": 24,
+      "state": "parked",
+      "reason": "Dependency only; compute as required, exclude from search matrix."
+    },
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "dep_mid",
+      "priority": 25,
+      "state": "parked",
+      "reason": "Dependency only; compute as required, exclude from search matrix."
+    },
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "dep_tick",
+      "priority": 26,
+      "state": "parked",
+      "reason": "Dependency only; compute as required, exclude from search matrix."
+    },
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "mid_return_pct_15m",
+      "priority": 27,
+      "state": "active",
+      "reason": "Signed percent price change for trend research."
+    },
+    {
+      "feature_set_ref": "treasury_q1_low_redundancy_pct_return_v1@1",
+      "item_id": "mid_return_pct_30m",
+      "priority": 28,
+      "state": "active",
+      "reason": "Signed percent price change for trend research."
+    }
+  ],
+  "limits": {
+    "allowed_steps": [
+      3,
+      4,
+      5
+    ],
+    "allowed_scope": [
+      {
+        "instruments": [
+          "T2506",
+          "T2509",
+          "TF2506",
+          "TF2509",
+          "TL2506",
+          "TL2509",
+          "TS2506",
+          "TS2509"
+        ],
+        "start": "2025-01-02T00:00:00+08:00",
+        "end": "2025-04-01T00:00:00+08:00"
+      },
+      {
+        "instruments": [
+          "T2503",
+          "TL2503"
+        ],
+        "start": "2025-01-02T00:00:00+08:00",
+        "end": "2025-03-14T00:00:00+08:00"
+      },
+      {
+        "instruments": [
+          "TF2503",
+          "TS2503"
+        ],
+        "start": "2025-01-02T00:00:00+08:00",
+        "end": "2025-03-15T00:00:00+08:00"
+      },
+      {
+        "instruments": [
+          "T2512",
+          "TF2512",
+          "TL2512",
+          "TS2512"
+        ],
+        "start": "2025-03-17T00:00:00+08:00",
+        "end": "2025-04-01T00:00:00+08:00"
+      }
+    ],
+    "budget": {
+      "max_work_units": 40000,
+      "max_partitions": 800,
+      "max_concurrent_jobs": 1
+    }
+  },
+  "created_by": {
+    "kind": "agent",
+    "id": "codex"
+  },
+  "change_reason": "Versioned local proposal for adding signed mid percent returns to the Q1 study.",
+  "evaluation_guide": {
+    "target_item_ids": [
+      "spread_now",
+      "obi_touch_now",
+      "depth_level_now",
+      "quote_interval_now",
+      "price_move_fast",
+      "flow_fast",
+      "volume_pressure",
+      "price_dispersion",
+      "coverage_stress",
+      "obi_broad",
+      "price_move_slow",
+      "flow_slow",
+      "size_cost",
+      "obi_memory",
+      "depth_instability",
+      "activity_structure",
+      "mid_return_pct_15m",
+      "mid_return_pct_30m"
+    ],
+    "dependency_item_ids": [
+      "dep_obi_d5",
+      "dep_coverage_d2_q50",
+      "dep_size_cost_q50",
+      "dep_buy",
+      "dep_sell",
+      "dep_buy_reset",
+      "dep_sell_reset",
+      "dep_volume",
+      "dep_mid",
+      "dep_tick"
+    ],
+    "screening_rule": {
+      "status": "not_scheduled",
+      "details": "Signed percent returns are additional configured candidates. Compare with existing tick measures before selecting a model."
+    },
+    "split_refs": {
+      "all": {
+        "uri": "file:///data/src/quant_sage/configs/research/treasury_2025_q1/split_all.json",
+        "content_hash": "sha256:18e899dcb2d986a73c8ad2217ebec22a231759403bdd60dd4a0af73064aba2b3"
+      }
+    },
+    "source_selection_ref": {
+      "uri": "file:///data/src/quant_sage/configs/research/treasury_2025_q1/selection.json",
+      "content_hash": "sha256:5c3aad64e2337bdafb4be5cc9a470f3412113139953c66371ed4b2fdd6998444"
+    },
+    "availability_mode": "research_only"
+  },
+  "notes": "Local study revision candidate. Original frozen FeatureSet and historical requests retain their identities.",
+  "tags": [
+    "treasury_futures",
+    "l2",
+    "low_redundancy",
+    "research_only",
+    "2025_q1"
+  ]
+}

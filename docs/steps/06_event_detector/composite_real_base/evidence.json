@@ -1,0 +1,113 @@
+{
+  "schema_version": "composite_real_integration_evidence_v1",
+  "status": "synthetic-and-real-software-validation",
+  "does_not_claim": [
+    "threshold calibration",
+    "predictive validity",
+    "tradability",
+    "production deployment",
+    "valid Step7 as-of annotation"
+  ],
+  "source": {
+    "database_copy": "/tmp/qs-composite-real-pJjBUx/research.duckdb",
+    "main_registry_modified": false,
+    "feature_set_ref": "treasury_low_redundancy_v1@2",
+    "feature_set_hash": "sha256:aa4c4f121a1f031cb5dbf4ec1cd6c77f365bc702d89ed5b96ee84f03baa51b68",
+    "feature_run_ref": "run_bfdc7761e66c46c7aeed22b68c5a5fc0",
+    "split_id": "treasury_2025_q1_research_v1",
+    "split_hash": "sha256:18e899dcb2d986a73c8ad2217ebec22a231759403bdd60dd4a0af73064aba2b3",
+    "instrument_id": "T2503",
+    "session_id": "CN_STOCK:2025-01-02:continuous_morning",
+    "scope": {
+      "start": "2025-01-02T01:30:00+00:00",
+      "end": "2025-01-02T03:30:00+00:00"
+    },
+    "availability": "research_only",
+    "availability_flags": [
+      "availability_unverified",
+      "event_time_assumed_replay"
+    ]
+  },
+  "base_detector_runs": [
+    {
+      "role": "core",
+      "run_id": "run_event_4e285a82e123cbff77b59b6ace478922",
+      "stage_run_id": "stage_event_4e285a82e123cbff77b59b6ace478922",
+      "scores_hash": "sha256:de7339c5c371bd774b1dd74d630b9ed2c6b4d29a843d16e0fcd1d09d88f6f93c",
+      "triggers_hash": "sha256:62b79baa73535b085f601afe99b5759f579895040fd261083e8a6a6b85e20ff7",
+      "episodes_hash": "sha256:b3e07fcae195eba3cd4c3ef63ba2aa146a57af41b1c8b100f8d81ee1694967a2",
+      "manifest_hash": "sha256:04c93198d5a8b4f0bdd114e3795b88d090a78e0a8dc2b0c096d21bc06a6f0393",
+      "score_rows": 64800,
+      "trigger_rows": 3806,
+      "episode_rows": 1783
+    },
+    {
+      "role": "statistics",
+      "run_id": "run_event_46ae8a7a115d1da13e8aec5ee84e7dee",
+      "stage_run_id": "stage_event_46ae8a7a115d1da13e8aec5ee84e7dee",
+      "scores_hash": "sha256:7976a8d37180b47864d160238d8ff10e6f0fb420615cb67f2b66eb3fdb0b3c77",
+      "triggers_hash": "sha256:5e15c10b0c5b4380445a4d98fbc10df4e26154a32675103b7784a7372451f305",
+      "episodes_hash": "sha256:34d2d8b6d91cfc10803a3afd93332ef9cdfdc7207dd73c8375a6ed7638bf0742",
+      "manifest_hash": "sha256:ba3910384eb001c0d801e1d0b45ad92f09ee5ff75e5f8e50743bb71b7b10b694"
+    },
+    {
+      "role": "structure",
+      "run_id": "run_event_722d6661df1e08da4aec578a4b0a645e",
+      "stage_run_id": "stage_event_722d6661df1e08da4aec578a4b0a645e",
+      "scores_hash": "sha256:943b9d8895102509c0e36f45517e5a3a6d3694df96e9373de3b826cb69a907f8",
+      "triggers_hash": "sha256:ae1a2e8324b44d6a13bc5370d60a2138f172764951d3172448654d8760980d40",
+      "episodes_hash": "sha256:9c403d8cc0cbff9b182c2b889391542fc2611bac487f2c709067feb7e0ef44dd",
+      "manifest_hash": "sha256:bb8a30042916ca19cbf14f9c131f8ab63e7da15aca0a9274547d5b0f9e6b72c7"
+    }
+  ],
+  "composite_run": {
+    "run_id": "run_composite_3ee883184006e5fbecf3d36e57f13610",
+    "stage_run_id": "stage_composite_3ee883184006e5fbecf3d36e57f13610",
+    "profile": "holding_1h",
+    "rules_hash": "sha256:c0839d8a151274a17d28c23ffbacb314613ccbf481aa700d74d1cd0f67812db5",
+    "confirmation_hash": "sha256:19905ea938cafa61ed3bb2a1496c1a470c570374fa434b9112d72809e29927ec",
+    "code_revision": "composite_engine_v1+source:5f51de8d719e3d53",
+    "base_identity_hash": "sha256:10de77b2bb25234b5854662274a237f1b90f18e2f63738e106c1febf99bc06ab",
+    "artifact_identity_hash": "sha256:4ec8c80092218270e41dee0794e5d3e3a1e4b9fd4fa248f1cc4158b87b5f848c",
+    "decision_rows": 9305,
+    "trigger_rows": 667,
+    "episode_rows": 667,
+    "evidence_rows": 678,
+    "grids_processed": 720,
+    "partition_count": 1,
+    "left_truncated_episodes": 0,
+    "right_censored_episodes": 1,
+    "artifacts": {
+      "decisions": "sha256:0908b63cf7ce83d94dbd4612be247d59a9412fc77b8ec06d8b24f436acdd55db",
+      "triggers": "sha256:9b77c2494cab13add1c5eb2804038d761b72e428bdbdf66879da4bb61c355b56",
+      "episodes": "sha256:d7c1e608d50692eae11e69265619292d8ccf2f14f30a25017714286e600452dd",
+      "evidence": "sha256:696c66a34aaac1ccf1b2cf613d6ec8d104af75052220723828f7d37a899e0ba0",
+      "quality": "sha256:6c66ae7956c621c387f6b99ebe470996ccbb2427dcf526af3fb3b1c78cb4addf",
+      "checkpoint": "sha256:0d791b63192addd7da31b2280617c6a499812e1c6af68a1cf2a2a06321339054",
+      "manifest": "sha256:a1a46dfb4e7d41214bdc1e3ecdf0e4d59e1b2144d9ae2b8b2be8f7cc0330abea"
+    }
+  },
+  "verification": {
+    "all_parquet_schemas_match": true,
+    "all_trigger_event_ids_resolve": true,
+    "all_evidence_trigger_and_decision_ids_resolve": true,
+    "all_episode_event_ids_resolve": true,
+    "repeat_run_reused_same_complete_run": true,
+    "main_registry_or_owner_touched": false
+  },
+  "resource": {
+    "reported_elapsed_ms": 10859.362,
+    "wall_seconds": 13.51,
+    "maximum_rss_kib": 3100516
+  },
+  "step7": {
+    "status": "disabled",
+    "reason": "No valid prior-day Step7 model exists in the selected real scope; existing Step7 evidence contains MODEL_UNAVAILABLE."
+  },
+  "limitations": [
+    "One instrument and one morning session only.",
+    "All value/audit availability is unknown and treated as conservative event-time replay.",
+    "The frozen thresholds are uncalibrated; event counts are not evidence of predictive value.",
+    "This run used a temporary Registry copy, not the production owner or database."
+  ]
+}

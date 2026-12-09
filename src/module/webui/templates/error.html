@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="error-page">
+  <span class="error-code">{{ code }}</span>
+  <h1>{{ message }}</h1>
+  <p>请求未完成。页面没有把超时或 owner 离线当成空结果。</p>
+  <dl class="meta-grid">
+    <div><dt>HTTP 状态</dt><dd>{{ status_code }}</dd></div>
+    <div><dt>request_id</dt><dd><code>{{ request_identifier }}</code></dd></div>
+    <div><dt>可重试</dt><dd>{{ '是' if retryable else '否' }}</dd></div>
+  </dl>
+  {% if details %}
+    <details class="panel">
+      <summary>查看机器可读详情</summary>
+      <pre>{{ details|prettyjson }}</pre>
+    </details>
+  {% endif %}
+  <div class="actions">
+    <a class="button primary" href="{{ request.url }}">重试当前页面</a>
+    <a class="button secondary" href="/">返回总览</a>
+  </div>
+</section>
+{% endblock %}

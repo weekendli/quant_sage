@@ -1,0 +1,119 @@
+{
+  "schema_version": "treasury_feature_execution_manifest_v1",
+  "study_id": "treasury_2025_q1_low_redundancy",
+  "study_revision": 1,
+  "feature_set_ref": "treasury_low_redundancy_v1@2",
+  "source_ref": "cffex_treasury_l2_2025_q1@1",
+  "total_partitions": 682,
+  "total_work_units": 35412,
+  "runs": [
+    {
+      "label": "T_2506_2509",
+      "request_file": "request.T_2506_2509.json",
+      "request_key": "q1-2025-T-2506-2509-v1",
+      "run_id": "run_945f47c2594e46be9093a79457b7a495",
+      "plan_hash": "sha256:dd4e792d1650841094492dd5776ac2e1aad21be8cdc43b6c5b8645bf4feb1331",
+      "partitions": 114,
+      "work_units": 5928
+    },
+    {
+      "label": "T_2503",
+      "request_file": "request.T_2503.json",
+      "request_key": "q1-2025-T-2503-v1",
+      "run_id": "run_bfdc7761e66c46c7aeed22b68c5a5fc0",
+      "plan_hash": "sha256:3802ce0485ec2167de8f00c3a065bc45edf00dc8c09470ed9cdab34090903817",
+      "partitions": 45,
+      "work_units": 2340
+    },
+    {
+      "label": "T_2512",
+      "request_file": "request.T_2512.json",
+      "request_key": "q1-2025-T-2512-v1",
+      "run_id": "run_1e79f059d5744a9e86ba35cb74891319",
+      "plan_hash": "sha256:fd7b75e0b8c10235d6fe30992a40487ddc6c5330357aa01e9a18bc540e419960",
+      "partitions": 11,
+      "work_units": 572
+    },
+    {
+      "label": "TF_2506_2509",
+      "request_file": "request.TF_2506_2509.json",
+      "request_key": "q1-2025-TF-2506-2509-v1",
+      "run_id": "run_b7d8694030f64651b43ba1d3eae0e85b",
+      "plan_hash": "sha256:0ec53907557f9150b26326a60b0377ac22d9a556fd4e85054073468952401ee5",
+      "partitions": 114,
+      "work_units": 5928
+    },
+    {
+      "label": "TF_2503",
+      "request_file": "request.TF_2503.json",
+      "request_key": "q1-2025-TF-2503-v1",
+      "run_id": "run_2809683e91ca4c05aaff78d3633f2d69",
+      "plan_hash": "sha256:0cb808ca80f23a20cce1b5946053a2ea6b3de2d1edc2d5a3ab5fd02e1bfae4eb",
+      "partitions": 46,
+      "work_units": 2366
+    },
+    {
+      "label": "TF_2512",
+      "request_file": "request.TF_2512.json",
+      "request_key": "q1-2025-TF-2512-v1",
+      "run_id": "run_69afff6b2bf348f7b673aedfbc25dd8c",
+      "plan_hash": "sha256:bb651460d75842dce87283625329c50c879ff3c7c689c5d71df41f067d9a0305",
+      "partitions": 11,
+      "work_units": 572
+    },
+    {
+      "label": "TL_2506_2509",
+      "request_file": "request.TL_2506_2509.json",
+      "request_key": "q1-2025-TL-2506-2509-v1",
+      "run_id": "run_e6113a0627344daa899c14527c71d729",
+      "plan_hash": "sha256:983075953994e6cbb631d098b1692b10c173331f4eed66dac6d52326e42122d9",
+      "partitions": 114,
+      "work_units": 5928
+    },
+    {
+      "label": "TL_2503",
+      "request_file": "request.TL_2503.json",
+      "request_key": "q1-2025-TL-2503-v1",
+      "run_id": "run_88733f15a4b6490f9f5f0ffae74a066e",
+      "plan_hash": "sha256:32b2a7e5652a2abe583613cf1da594c8455b80fbed69e75a1fed5b7f4c068bc5",
+      "partitions": 45,
+      "work_units": 2340
+    },
+    {
+      "label": "TL_2512",
+      "request_file": "request.TL_2512.json",
+      "request_key": "q1-2025-TL-2512-v1",
+      "run_id": "run_3f26f4e836fc4108b196d2ca879f50d2",
+      "plan_hash": "sha256:c2d3acdafa6576f2fc1405b107250f5c10efa335eae3099733e90ba728654dd4",
+      "partitions": 11,
+      "work_units": 572
+    },
+    {
+      "label": "TS_2506_2509",
+      "request_file": "request.TS_2506_2509.json",
+      "request_key": "q1-2025-TS-2506-2509-v1",
+      "run_id": "run_c3875a754d88442fae53afcbe4165e0d",
+      "plan_hash": "sha256:5919ba21b78ff2c3a97454c37009c6d89d5ef6de084c5cf7eb7b5197ded969ee",
+      "partitions": 114,
+      "work_units": 5928
+    },
+    {
+      "label": "TS_2503",
+      "request_file": "request.TS_2503.json",
+      "request_key": "q1-2025-TS-2503-v1",
+      "run_id": "run_a75de22d95c54bd2927f1cf64e1fda27",
+      "plan_hash": "sha256:6c7f2a7295d4af5399ac94084ca10e2a52b0076fb860b7a86fd88cfe6adb8bc3",
+      "partitions": 46,
+      "work_units": 2366
+    },
+    {
+      "label": "TS_2512",
+      "request_file": "request.TS_2512.json",
+      "request_key": "q1-2025-TS-2512-v1",
+      "run_id": "run_a4194bc65d8d47ff94ab3c7fb0de417a",
+      "plan_hash": "sha256:7043dffb75b04e24ffaf96f617df0621e08416f20e686b2aa49e666ae4869810",
+      "partitions": 11,
+      "work_units": 572
+    }
+  ]
+}

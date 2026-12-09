@@ -1,0 +1,59 @@
+{% macro status(value) -%}
+  <span class="status-badge {{ value|status_tone }}">{{ value or 'unknown' }}</span>
+{%- endmacro %}
+
+{% macro pagination(page, request) -%}
+  {% set links = page|page_query_links(request) %}
+  <div class="pagination">
+    {% if links.next %}
+      <span class="muted">本页 {{ page["items"]|length }} 项</span>
+      <a class="button secondary" href="{{ links.next }}">下一页 →</a>
+    {% else %}
+      <span class="muted">已到末尾 · 本页 {{ page["items"]|length }} 项</span>
+    {% endif %}
+  </div>
+{%- endmacro %}
+
+{% macro empty(title, hint) -%}
+  <section class="empty-state">
+    <span class="empty-icon">∅</span>
+    <h2>{{ title }}</h2>
+    <p>{{ hint }}</p>
+  </section>
+{%- endmacro %}
+
+{% macro page_header(eyebrow, title, description=None, count=None) -%}
+  <header class="page-header">
+    <div>
+      <span class="eyebrow">{{ eyebrow }}</span>
+      <h1>{{ title }}</h1>
+      {% if description %}<p class="page-description">{{ description }}</p>{% endif %}
+    </div>
+    {% if count is not none %}
+      <div class="count-card"><strong>{{ count }}</strong><span>当前匹配</span></div>
+    {% endif %}
+  </header>
+{%- endmacro %}
+
+{% macro hash(value) -%}
+  <code class="hash" title="{{ value or '' }}">{{ value|truncate(22) if value else '未知' }}</code>
+{%- endmacro %}
+
+{% macro definition_rows(rows) -%}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Item / alias</th><th>Output</th><th>Feature ref</th><th>Definition hash</th><th>状态</th></tr></thead>
+      <tbody>
+      {% for row in rows %}
+        <tr>
+          <td><strong>{{ row.item_id }}</strong><small>{{ row.alias }}</small></td>
+          <td>{{ row.output_id or '未解析' }}</td>
+          <td><a href="/features/{{ row.feature_ref }}">{{ row.feature_ref or '未冻结' }}</a></td>
+          <td>{{ hash(row.definition_hash) }}</td>
+          <td>{{ status(row.state) }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{%- endmacro %}

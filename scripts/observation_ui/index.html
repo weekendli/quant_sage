@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuantSage · 行情研究回放</title>
+<link rel="icon" href="data:,">
+<style>
+:root { color-scheme: dark; --page:#101614; --panel:#17201d; --line:#2d3c36; --fg:#eff6f0;
+  --muted:#adc0b6; --mint:#8be3b6; --amber:#ffca84; font:15px/1.5 system-ui,sans-serif }
+* { box-sizing:border-box }
+body { margin:0; background:var(--page); color:var(--fg) }
+main { max-width:1440px; margin:auto; padding:22px clamp(13px,4vw,58px) 50px }
+header { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:6px 20px }
+h1 { font-size:clamp(24px,4vw,36px); margin:0; letter-spacing:-.035em }
+h1 span { color:var(--mint) }
+h2 { font-size:20px; margin:0 }
+p { margin:6px 0; color:var(--muted) }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; margin-top:16px;
+  padding:16px clamp(10px,2vw,22px) }
+.controls { display:flex; flex-wrap:wrap; align-items:end; gap:12px }
+label { display:grid; grid-template-columns:minmax(0,1fr); gap:4px; color:var(--muted); min-width:0 }
+select, button { border:1px solid #496258; border-radius:6px; background:#202d28;
+  color:var(--fg); padding:8px 10px; font:inherit; min-width:0; max-width:100% }
+button { cursor:pointer }
+button:disabled { opacity:.55; cursor:default }
+button:hover:not(:disabled) { border-color:var(--mint) }
+button:focus-visible, select:focus-visible { outline:2px solid var(--mint); outline-offset:2px }
+.primary { background:var(--mint); color:#10241a; border-color:var(--mint); font-weight:650 }
+#scope, #coverage, #definition, #response-status { font-size:13px }
+#status { min-height:24px; color:var(--amber) }
+#status:empty { display:none }
+#run { max-width:min(32vw,385px); text-overflow:ellipsis }
+#replay, #trend-history, #response { max-width:100%; overflow:hidden }
+#replay { min-height:610px }
+#response { min-height:320px }
+.coverage { display:flex; flex-wrap:wrap; gap:7px; margin-top:8px }
+.chip { border:1px solid var(--line); border-radius:5px; padding:3px 7px; color:var(--muted) }
+.table-scroll { overflow:auto; max-height:315px; margin-top:8px }
+table { width:100%; border-collapse:collapse; white-space:nowrap; font-size:13px; text-align:left }
+thead { position:sticky; top:0; background:var(--panel); z-index:1 }
+td, th { border-bottom:1px solid var(--line); padding:6px 10px }
+td button { padding:2px 6px; font-variant-numeric:tabular-nums }
+.source { overflow-wrap:anywhere; margin-top:16px; color:var(--muted); font-size:13px }
+summary { cursor:pointer }
+@media(max-width:600px) {
+  .controls label { flex:1 1 42% }
+  .controls select { width:100% }
+  .panel { padding-inline:8px }
+  #run { max-width:100% }
+}
+</style>
+<script defer src="/plotly.js"></script>
+<script defer src="/viewer.js"></script>
+</head>
+<body>
+<main>
+<header><h1><span>QuantSage</span> · 行情研究回放</h1><p>国债期货 · 2025 Q1 · 北京时间</p></header>
+<section class="panel" aria-label="回放范围">
+  <div class="controls">
+    <label>实际合约<select id="contract"></select></label>
+    <label>事件运行<select id="run"></select></label>
+    <label>交易日<select id="day"></select></label>
+    <label>盘口轨道<select id="quote-track"><option value="size">买卖一挂单量</option>
+      <option value="spread">买卖一价差</option></select></label>
+    <button id="reset" type="button">重置时间轴</button>
+  </div>
+  <p id="scope"></p>
+  <div id="status" role="status" aria-live="polite"></div>
+</section>
+<section class="panel" aria-labelledby="replay-title">
+  <h2 id="replay-title">同步时间轴</h2>
+  <div id="coverage" class="coverage"></div>
+  <div id="replay" aria-label="报价、事件和趋势回放图"></div>
+  <p id="definition">拖动框选缩放，各轨道共享横轴。点事件查看附近 ±2 分钟。状态色带从确认后开始，虚线显示候选到确认的区间。</p>
+</section>
+<section class="panel" aria-labelledby="trend-history-title">
+  <h2 id="trend-history-title">季度趋势覆盖</h2>
+  <p>每个交易日的状态网格分钟数。点柱子打开该日回放。</p>
+  <div id="trend-history" aria-label="按交易日统计的分钟覆盖"></div>
+</section>
+<section class="panel" aria-labelledby="events-title">
+  <h2 id="events-title">事件明细</h2>
+  <div class="controls">
+    <label>触发特征<select id="item"></select></label>
+    <label>事件类型<select id="type"></select></label>
+    <label>方向<select id="direction"></select></label>
+    <button id="compare" class="primary" type="button" disabled>查看同类事件响应</button>
+  </div>
+  <p id="event-count"></p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>触发时间</th><th>特征</th><th>类型</th><th>方向 / 强度</th><th>结束或截尾</th><th>峰值 Z</th></tr></thead>
+    <tbody id="event-table"></tbody>
+  </table></div>
+</section>
+<section class="panel" aria-labelledby="response-title">
+  <h2 id="response-title">同类事件的 mid 响应</h2>
+  <p>合约和运行内全季度样本。每 5 秒显示相对锚点的 mid 位移中位数、25–75% 分位带和有效样本数。</p>
+  <p id="response-status" role="status" aria-live="polite">选择特征、类型和方向后运行比较。</p>
+  <div id="response" hidden aria-label="事件响应中位数、分位带及样本数"></div>
+</section>
+<details class="source">
+  <summary>数据来源和时间口径</summary>
+  <p id="source"></p>
+  <p>报价来自 CFFEX L2 快照。回放以触发时间画事件地标。响应优先按检测时间对齐，缺失时用触发时间作研究回放。报价匹配仅向后、最多 5 秒，并限制在同一交易时段。分位带描述样本分布。同日事件的窗口可以重叠。</p>
+</details>
+</main>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "schema_version": "event_run_request_v1",
+  "config_ref": {
+    "uri": "file:///data/src/quant_sage/configs/research/treasury_2025_q1/events/runs/t2503_core_20250102_morning_30m.yaml",
+    "content_hash": "sha256:c78b0b56750e0f26b34bd8ed73ab4e598c1f8f90b36d9ef96239b46955ada436"
+  },
+  "request_key": "step6-base-core-t2503-20250102-morning-30m-v1",
+  "created_by": {
+    "kind": "agent",
+    "id": "codex"
+  },
+  "execution_context": {
+    "source_refs": [
+      "cffex_treasury_l2_2025_q1@1"
+    ],
+    "split_ref": {
+      "uri": "file:///data/src/quant_sage/configs/research/treasury_2025_q1/split_all.json",
+      "content_hash": "sha256:18e899dcb2d986a73c8ad2217ebec22a231759403bdd60dd4a0af73064aba2b3",
+      "split_id": "treasury_2025_q1_research_v1"
+    },
+    "scope": {
+      "instruments": [
+        "T2503"
+      ],
+      "start": "2025-01-02T01:30:00+00:00",
+      "end": "2025-01-02T02:00:00+00:00",
+      "session_filter": [
+        "CN_STOCK:2025-01-02:continuous_morning"
+      ]
+    },
+    "authorization_note": "User requested one bounded base-event run. Execution is isolated to a temporary Registry copy for T2503 on 2025-01-02 continuous_morning, 09:30-10:00 Asia/Shanghai."
+  },
+  "runtime_options": {
+    "score_batch_rows": 4096
+  }
+}

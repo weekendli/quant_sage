@@ -1,0 +1,44 @@
+{
+  "metadata_id": "cffex_user_metadata_20250106_20250115",
+  "version": 1,
+  "provided_by": {
+    "kind": "human",
+    "id": "user"
+  },
+  "source": "User-supplied metadata from configs/reference/cffex_market_metadata_2025.json (sha256:74d6f2fca4eb46e06f0ad24cebec20bab7e507fc971f6ba5e5e02168b9d3fc0e); restricted to the requested research interval. Historical listing-date applicability is not asserted; quote-grid compatibility is a sanity check, not independent verification of official historical rules.",
+  "units": {
+    "price_unit": "CNY per 100 CNY face value",
+    "size_unit": "contract",
+    "turnover_unit": "CNY"
+  },
+  "tick_rules": [
+    {
+      "product": "T",
+      "valid_from": "2025-01-06",
+      "valid_to": "2025-01-16",
+      "tick_size": "0.005",
+      "unit": "quoted_price_unit"
+    },
+    {
+      "product": "TF",
+      "valid_from": "2025-01-06",
+      "valid_to": "2025-01-16",
+      "tick_size": "0.005",
+      "unit": "quoted_price_unit"
+    },
+    {
+      "product": "TS",
+      "valid_from": "2025-01-06",
+      "valid_to": "2025-01-16",
+      "tick_size": "0.002",
+      "unit": "quoted_price_unit"
+    },
+    {
+      "product": "TL",
+      "valid_from": "2025-01-06",
+      "valid_to": "2025-01-16",
+      "tick_size": "0.01",
+      "unit": "quoted_price_unit"
+    }
+  ]
+}

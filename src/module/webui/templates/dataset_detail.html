@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status, hash %}
+{% block content %}
+<header class="detail-header">
+  <div>
+    <a class="back-link" href="/datasets">← Datasets</a>
+    <span class="eyebrow">DATASOURCE · EXACT VERSION</span>
+    <h1>{{ source.name or source_ref }}</h1>
+    <code>{{ source_ref }}</code>
+  </div>
+  {{ status(source.availability_mode) }}
+</header>
+
+<section class="grid two">
+  <article class="panel">
+    <h2>边界与时间</h2>
+    <dl class="meta-grid">
+      <div><dt>Format</dt><dd>{{ source.format or '未知' }}</dd></div>
+      <div><dt>Timezone</dt><dd>{{ source.time_rules.timezone if source.time_rules else '未知' }}</dd></div>
+      <div><dt>Availability</dt><dd>{{ source.availability_mode or '未知' }}</dd></div>
+      <div><dt>Content hash</dt><dd>{{ hash(source.content_hash) }}</dd></div>
+      <div><dt>Instruments</dt><dd>{{ source.instruments|join(', ') }}</dd></div>
+      <div><dt>Partitions</dt><dd>{{ source.coverage.partitions|length if source.coverage else '未知' }}</dd></div>
+    </dl>
+  </article>
+  <article class="panel">
+    <h2>引用与限制</h2>
+    <dl class="meta-grid">
+      <div><dt>Schema</dt><dd>{{ hash(source.schema_ref.content_hash if source.schema_ref else none) }}</dd></div>
+      <div><dt>Calendar</dt><dd>{{ hash(source.calendar_ref.content_hash if source.calendar_ref else none) }}</dd></div>
+      <div><dt>Sessions</dt><dd>{{ hash(source.session_policy_ref.content_hash if source.session_policy_ref else none) }}</dd></div>
+      <div><dt>Market metadata</dt><dd>{{ hash(source.market_metadata_ref.content_hash if source.market_metadata_ref else none) }}</dd></div>
+      <div><dt>Gap manifest</dt><dd>{{ hash(source.gap_manifest_ref.content_hash if source.gap_manifest_ref else none) }}</dd></div>
+      <div><dt>Quality</dt><dd>{{ hash(source.quality_ref.content_hash if source.quality_ref else none) }}</dd></div>
+    </dl>
+    {% if not source.market_metadata_ref %}<div class="notice warn">未提供用户市场 tick/unit metadata；依赖 tick 的结论不能由本页面推断。</div>{% endif %}
+    {% if source.availability_mode == 'research_only' %}<div class="notice warn">研究可用性为 research-only；未提供 available_time 证据。</div>{% endif %}
+  </article>
+</section>
+
+<details class="panel">
+  <summary>查看精确 DataSource 文档</summary>
+  <pre>{{ source|prettyjson }}</pre>
+</details>
+{% endblock %}

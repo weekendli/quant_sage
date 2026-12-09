@@ -655,7 +655,14 @@ def test_real_selected_primitives_publish_values_audit_and_query(tmp_path: Path)
         audit_path = artifact_path(audit_descriptor["artifact_ref"]["uri"])
         audit = pq.read_table(audit_path)
         assert audit.schema.equals(L2_PRIMITIVE_AUDIT_SCHEMA, check_metadata=False)
-        assert set(audit["record_id"].to_pylist())
+        storage = json.loads(audit.schema.metadata[b"quantsage.audit.storage"])
+        assert storage["policy"] == "exceptions_v1"
+        assert storage["covered_row_count"] == mid_results[0]["quality"]["n_total"]
+        assert storage["exception_row_count"] == audit.num_rows
+        assert storage["omitted_row_count"] > 0
+        assert all(row["invalid_reason"] or not row["is_valid"]
+                   or set(row["source_quality_flags"]) - set(storage["shared_source_quality_flags"])
+                   for row in audit.to_pylist())
         assert mid_results[0]["time_metadata"]["availability_mode"] == "research_only"
         assert mid_results[0]["time_metadata"]["source_evidence"]["tick_size"] == "0.005"
         assert any(

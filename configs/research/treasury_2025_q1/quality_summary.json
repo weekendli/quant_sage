@@ -1,0 +1,15 @@
+{
+  "schema_version": "scoped_quality_reference_v1",
+  "parent_quality_ref": {
+    "content_hash": "sha256:6c9f2bef7a6157e50a865447078641e2e011a829b51c82eb081093abb408de4e",
+    "uri": "file:///data/src/quant_sage/artifacts/step02/adapters/step02-02a-20261107-r3/cffex_treasury_l2-v2/quality_summary.json"
+  },
+  "scope_provenance_ref": {
+    "uri": "file:///data/src/quant_sage/configs/research/treasury_2025_q1/scope_provenance.json",
+    "content_hash": "sha256:0c106ad39952b09d9533df8f728d761f0a68e49618c364e6c024e516dc1f8017"
+  },
+  "research_only": true,
+  "availability_status": "unverified",
+  "metadata_provenance": "user_supplied_product_rules_scoped_to_2025_q1",
+  "note": "No feature computation or quarter-specific quality recomputation; parent quality evidence is retained without relabeling global counts."
+}

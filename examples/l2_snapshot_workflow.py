@@ -97,7 +97,7 @@ def _study(
     return {
         "schema_version": "study_v1",
         "study_id": study_id,
-        "name": "Real Step 03-B snapshot scope",
+        "name": "Real Step 03-B snapshot scope [Sample]",
         "objective": "Compute selected snapshot descriptions and terminal inputs.",
         "status": "active",
         "source_refs": [source_ref],

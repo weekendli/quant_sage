@@ -14,6 +14,18 @@
 
 ## 全局文档
 
+- [WebUI / Scheduler 子模块](modules/webui/scheduler/README.md)：四类任务的全局列表、五类视图、任务明细、自动刷新与异常状态。2026-11-13 源码与隔离验收完成，证据见 [RESULTS](modules/webui/scheduler/RESULTS.md)；主服务未升级部署。
+
+- [基础 Event Run 调度](modules/event_run_scheduling/RESULTS.md)：已实现并隔离验证类型路由、冻结输入、幂等恢复、v8→v9迁移、RPC/CLI和真实小集成；未部署主owner。
+- [组合事件执行器](modules/composite_events/RESULTS.md)：七类已确认规则、两profile、流式runtime、checkpoint、Step7 as-of注释和共享typed dispatch已实现并隔离验证；未部署或执行全季度。
+- [Step08 现象发现](steps/08_phenomenon_discovery/RESULTS.md)：共享 Registry/owner/RPC 已实现并完成真实小集成。
+- [Step09 假设生成](steps/09_hypothesis_generation/RESULTS.md) 与 [Step10 Discovery Cube](steps/10_discovery_cube/RESULTS.md)：独立 artifact core 已实现并完成真实小集成；共享调度接线仍待完成。
+- [Step11 反证与独立验证](steps/11_falsification_and_validation/RESULTS.md)：冻结 split/多重检验/区块推断/placebo、共享 holdout claim、typed owner queue、RPC/CLI 和真实 report-only 集成已完成隔离验证。
+
+- [2025 国债期货 FeatureSet：3 日校准 + 5 日观察](FEATURE_SET_2025_FIVE_DAYS.md)：16 个研究目标、10 个依赖；Study 已创建、FeatureSet @2 已冻结、3+5 日计划 READY，经验相关性未测、未提交 Run。
+
+- [Research WebUI 文档总入口](modules/webui/README.md)：基础模块与 Scheduler 子模块的需求、方案和 Specs。基础模块提供只读能力目录、数据源、Study / FeatureSet / Run / 结果浏览、血缘和集合对照；已实现，验收证据见 [RESULTS](modules/webui/RESULTS.md)。
+
 - [分步执行规格](EXECUTION_SPEC.md)：需求约束、14 个顺序增量、逐项验收、A/B/C 交付与可复制执行提示。
 - [计算技术方案与执行验收手册](COMPUTATION_PLAN.md)：当前实现接续点、Step 02–05 计算规则、接口演进、数值验收和 subagent 工作单。
 - [实施设计](IMPLEMENTATION_DESIGN.md)：DuckDB 存储、配置解析、范围依赖、执行恢复、接口及分阶段验收。
@@ -38,7 +50,7 @@
 - [Step 04 Business Features](steps/04_business_features/SPEC.md)：按业务公式计算 lookback windows，保留各 family 合法参数组合；原始 [L2 spec](references/gov_bond_l2_feature_spec.md) 不变。
 - [Step 05 Statistical Features](steps/05_statistical_features/SPEC.md)：在选定业务序列或 primitives 上计算所选 catch22/tsfeatures，交付质量、coverage 与 FeatureResult；Atlas/条件 baseline 延期，供后续发现模块按需消费。
 
-业务 lookback、统计 profile window 与未来 impact horizon 分开；上述三步仍为 NOT_STARTED，本次文档调整不代表实现完成。
+业务 lookback、统计 profile window 与未来 impact horizon 分开；Step 03 已完整实现，Step 04/05 在 F07/F08、tick 元数据与 retrospective segment-summary 边界保持 PARTIAL。
 
 ## 数据字段参考
 

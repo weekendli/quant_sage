@@ -1,0 +1,74 @@
+{
+  "schema_version": "study_v1",
+  "study_id": "treasury_2025_q1_trend60_supported_v1",
+  "name": "Q1 causal 60m market-state supported baseline",
+  "objective": "Generate supported multiscale market-context features via Step03–05. Separate Step07 configuration uses only past-date walk-forward data; no future outcome labels.",
+  "status": "active",
+  "source_refs": [
+    "cffex_treasury_l2_2025_q1_trend60_baseline@1"
+  ],
+  "feature_set_refs": [
+    "treasury_trend60_supported_v1@1"
+  ],
+  "default_feature_set_ref": "treasury_trend60_supported_v1@1",
+  "backlog": [],
+  "limits": {
+    "allowed_steps": [
+      3,
+      4,
+      5
+    ],
+    "allowed_scope": [
+      {
+        "instruments": [
+          "T2506",
+          "T2509",
+          "TF2506",
+          "TF2509",
+          "TL2506",
+          "TL2509",
+          "TS2506",
+          "TS2509"
+        ],
+        "start": "2025-01-02T00:00:00+08:00",
+        "end": "2025-04-01T00:00:00+08:00"
+      },
+      {
+        "instruments": [
+          "T2503",
+          "TL2503"
+        ],
+        "start": "2025-01-02T00:00:00+08:00",
+        "end": "2025-03-14T00:00:00+08:00"
+      },
+      {
+        "instruments": [
+          "TF2503",
+          "TS2503"
+        ],
+        "start": "2025-01-02T00:00:00+08:00",
+        "end": "2025-03-15T00:00:00+08:00"
+      },
+      {
+        "instruments": [
+          "T2512",
+          "TF2512",
+          "TL2512",
+          "TS2512"
+        ],
+        "start": "2025-03-17T00:00:00+08:00",
+        "end": "2025-04-01T00:00:00+08:00"
+      }
+    ],
+    "budget": {
+      "max_work_units": 40000,
+      "max_partitions": 800,
+      "max_concurrent_jobs": 1
+    }
+  },
+  "created_by": {
+    "kind": "agent",
+    "id": "codex"
+  },
+  "change_reason": "New isolated baseline study; Step07 execution additionally declared in pipeline configuration."
+}

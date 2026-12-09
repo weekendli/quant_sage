@@ -8,21 +8,21 @@ S1 + S3 + S7 + S8; multiple-testing null, shifted regimes, temporal split bounda
 
 ## Required acceptance checks
 
-- [ ] S1 null universe does not report spurious confirmed signal after family correction.
-- [ ] Overlapping horizon windows do not leak train observations into final holdout.
-- [ ] Second read of used final holdout for newly tuned candidate is rejected.
-- [ ] Inference reports estimates, interval, block/sample counts and failure reasons.
-- [ ] Injected S3 effect can be detected in discovery while reversed holdout fails verification.
+- [x] S1 null universe does not report spurious confirmed signal after family correction.
+- [x] Overlapping horizon windows do not leak train observations into final holdout.
+- [x] Second read of used final holdout for newly tuned candidate is rejected.
+- [x] Inference reports estimates, interval, block/sample counts and failure reasons.
+- [x] Injected S3 effect can be detected in discovery while reversed holdout fails verification.
 
 ## Required evidence in Codex completion report
 
-- [ ] Exact command(s) actually run (including `pytest` selectors and CLI smoke test where applicable).
-- [ ] Tests have passing assertions on actual serialized artifacts; no no-op implementations.
-- [ ] Schema and provenance IDs verified, with sample artifact paths or manifest examples.
-- [ ] Deterministic behavior under a pinned seed/config and recorded upstream snapshot.
-- [ ] Error/empty-input paths explicitly tested and reported.
-- [ ] Performance/resource characteristics or limits documented (streaming for data-heavy stages).
-- [ ] `IMPLEMENTATION_STATUS.md` updated only after confirmation.
+- [x] Exact command(s) actually run (including `pytest` selectors and CLI smoke test where applicable).
+- [x] Tests have passing assertions on actual serialized artifacts; no no-op implementations.
+- [x] Schema and provenance IDs verified, with sample artifact paths or manifest examples.
+- [x] Deterministic behavior under a pinned seed/config and recorded upstream snapshot.
+- [x] Error/empty-input paths explicitly tested and reported.
+- [x] Performance/resource characteristics or limits documented (streaming for data-heavy stages).
+- [x] `IMPLEMENTATION_STATUS.md` updated only after confirmation.
 
 ## Handoff / done definition
 

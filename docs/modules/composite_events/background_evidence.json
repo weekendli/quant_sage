@@ -1,0 +1,95 @@
+{
+  "schema_version": "composite_background_integration_evidence_v1",
+  "status": "complete",
+  "does_not_claim": [
+    "threshold calibration",
+    "predictive validity",
+    "tradability",
+    "production deployment"
+  ],
+  "environment": {
+    "database_copy": "/tmp/qs-composite-owner-smoke/research.duckdb",
+    "main_registry_modified": false,
+    "main_owner_restarted": false,
+    "socket": "/tmp/qs-composite-owner-smoke/owner.sock",
+    "request": "docs/modules/composite_events/composite_run_request.real_smoke.json",
+    "config": "docs/steps/06_event_detector/composite_real_base/composite_holding_1h.yaml",
+    "config_content_hash": "sha256:d41933b625b614a5fefe1c577403a889fe76778eeee31c37db63b94bfa16098f"
+  },
+  "inputs": {
+    "feature_set_ref": "treasury_low_redundancy_v1@2",
+    "feature_set_hash": "sha256:aa4c4f121a1f031cb5dbf4ec1cd6c77f365bc702d89ed5b96ee84f03baa51b68",
+    "feature_run_ref": "run_bfdc7761e66c46c7aeed22b68c5a5fc0",
+    "source_ref": "cffex_treasury_l2_2025_q1@1",
+    "instrument_id": "T2503",
+    "session_id": "CN_STOCK:2025-01-02:continuous_morning",
+    "scope": {
+      "start": "2025-01-02T01:30:00+00:00",
+      "end": "2025-01-02T03:30:00+00:00"
+    },
+    "base_detector_run_ids": [
+      "run_event_4e285a82e123cbff77b59b6ace478922",
+      "run_event_46ae8a7a115d1da13e8aec5ee84e7dee",
+      "run_event_722d6661df1e08da4aec578a4b0a645e"
+    ],
+    "availability": "research_only",
+    "quality_flags": [
+      "SOURCE_WARNINGS_PRESENT",
+      "availability_unverified",
+      "event_time_assumed_replay",
+      "input_health_unverified",
+      "research_only"
+    ]
+  },
+  "run": {
+    "request_key": "composite-real-background-smoke-v1",
+    "request_hash": "sha256:ff4c3ff7a287db766e34e267b81826197fe2c0dc492e4ea536cb4b2280b9a3d9",
+    "run_id": "run_composite_6758ca57c65082666884a577f1d0f429",
+    "stage_run_id": "stage_composite_6758ca57c65082666884a577f1d0f429",
+    "task_kind": "composite",
+    "config_hash": "sha256:979483159440cb3d6eeda6d74b296a094531b5f0cb6ba7e0897e0cd93fb469e5",
+    "base_identity_hash": "sha256:10de77b2bb25234b5854662274a237f1b90f18e2f63738e106c1febf99bc06ab",
+    "artifact_identity_hash": "sha256:adb29374f3d6ccccd453ffa3af6414af00b53b34cca98efed8d6b2171ae2ab27",
+    "code_revision": "composite_engine_v1+source:fbd709ae02d3aaad",
+    "status": "COMPLETE",
+    "stage_status": "SUCCEEDED",
+    "dispatch_status": "DONE",
+    "dispatch_attempt": 1,
+    "registered_at": "2026-11-12T17:21:02.822457+00:00",
+    "started_at": "2026-11-12T17:21:08.206291+00:00",
+    "finished_at": "2026-11-12T17:21:18.017370+00:00",
+    "last_progress_at": "2026-11-12T17:21:18.628972+00:00"
+  },
+  "progress": {
+    "grids": 720,
+    "partitions": 1,
+    "decisions": 9305,
+    "triggers": 667,
+    "episodes": 667,
+    "evidence": 678
+  },
+  "artifacts": {
+    "decisions": "sha256:8ebbee3be06fee55ce06a514d37a490718b1bfb4b5d15f3e5a709e5c0729a35c",
+    "triggers": "sha256:e30aa434ab7ee37767a731dd09ccc8db2e82e6753ab138bfb30ad006a3247153",
+    "episodes": "sha256:65d9d8a653f18be3b9a1f37d2542c09b0001cede2a4a95ec1658a2a6177bf8cd",
+    "evidence": "sha256:00cb95eea62b8adb29297541ffaa2ea3a0901278b3eba4beba57520be7967dc8",
+    "quality": "sha256:6c66ae7956c621c387f6b99ebe470996ccbb2427dcf526af3fb3b1c78cb4addf",
+    "checkpoint": "sha256:8abf6815532efc51bcfe4c4600b5616525a7463dc11373f2ea4e0f99e441dcd8",
+    "manifest": "sha256:213f789ca22daf479f08c4f77a78c3b5fd38f382159171a3546032b59b409a3e"
+  },
+  "verification": {
+    "validate_had_no_run_or_dispatch_side_effect": true,
+    "submit_registered_without_enqueue": true,
+    "execute_used_typed_composite_dispatch": true,
+    "client_disconnect_did_not_cancel_run": true,
+    "completed_get_verified_all_artifacts": true,
+    "all_base_and_composite_hashes_verified": true,
+    "owner_stopped_after_smoke": true
+  },
+  "limitations": [
+    "One instrument and one morning session only.",
+    "Feature and audit availability are unknown; outputs are conservative research-only replay.",
+    "The frozen thresholds are uncalibrated and event counts are not predictive evidence.",
+    "The owner smoke used a reduced /tmp Registry copy; no production migration or deployment was performed."
+  ]
+}

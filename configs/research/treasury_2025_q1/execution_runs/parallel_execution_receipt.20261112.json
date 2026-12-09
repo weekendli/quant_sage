@@ -1,0 +1,42 @@
+{
+  "checked_at": "2026-11-12T15:37:27.241184+00:00",
+  "execution_service": "quantsage-research-owner.service",
+  "service_pid": 2641865,
+  "execution_workers": 2,
+  "active_runs": [
+    "run_c3875a754d88442fae53afcbe4165e0d",
+    "run_e6113a0627344daa899c14527c71d729"
+  ],
+  "dispatch_receipts": [
+    {
+      "already_queued": true,
+      "dispatch_status": "RUNNING",
+      "run_id": "run_e6113a0627344daa899c14527c71d729"
+    },
+    {
+      "already_queued": true,
+      "dispatch_status": "RUNNING",
+      "run_id": "run_c3875a754d88442fae53afcbe4165e0d"
+    }
+  ],
+  "artifact_evidence": [
+    {
+      "run_id": "run_e6113a0627344daa899c14527c71d729",
+      "manifest_count": 9224,
+      "latest_manifest": "artifacts/research/artifacts/runs/run_e6113a0627344daa899c14527c71d729/stages/stage_46d5e34d46e34603af4ade1ae4b8d533-attempt-1/artifacts/audit/manifest.json",
+      "latest_manifest_mtime": "2026-11-12T15:37:09.584093+00:00"
+    },
+    {
+      "run_id": "run_c3875a754d88442fae53afcbe4165e0d",
+      "manifest_count": 9278,
+      "latest_manifest": "artifacts/research/artifacts/runs/run_c3875a754d88442fae53afcbe4165e0d/stages/stage_5ca13580374d4e3ab301313d50b3fe2c-attempt-1/artifacts/audit/manifest.json",
+      "latest_manifest_mtime": "2026-11-12T15:37:20.170907+00:00"
+    }
+  ],
+  "depends_on_codex": false,
+  "notes": [
+    "Both requested runs were already in the running dispatch queue when checked; idempotent execute acknowledged existing execution.",
+    "Run listing still reported NOT_STARTED; dispatch and recent published artifacts show active background execution.",
+    "No service restart or separate Registry writer was needed."
+  ]
+}

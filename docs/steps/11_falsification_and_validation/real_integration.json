@@ -1,0 +1,109 @@
+{
+  "falsification_validation": {
+    "schema_version": "falsification_validation_v1",
+    "enabled": true,
+    "evaluation_mode": "report_only",
+    "cube_manifest_ref": {
+      "artifact_id": "art_ebaf3a9369340ea293f07969d1d9691909148ba1c93b3c6d84f396ba45749190",
+      "artifact_type": "cube_manifest",
+      "schema_version": "cube_manifest_v1",
+      "uri": "file:///tmp/quantsage-step10-real/runs/run_discovery_cube_0d84cdd5f4251b2a5612fe16348060e5/stages/stage_discovery_cube_0d84cdd5f4251b2a5612fe16348060e5/artifacts/manifest/payload",
+      "content_hash": "sha256:ebaf3a9369340ea293f07969d1d9691909148ba1c93b3c6d84f396ba45749190",
+      "manifest_uri": "file:///tmp/quantsage-step10-real/runs/run_discovery_cube_0d84cdd5f4251b2a5612fe16348060e5/stages/stage_discovery_cube_0d84cdd5f4251b2a5612fe16348060e5/artifacts/manifest/manifest.json"
+    },
+    "cube_trials_ref": {
+      "artifact_id": "art_a5cdefe093c19bd227e7dbf56bc042afc55959b0c8907cf9236acde04fada205",
+      "artifact_type": "cube_trial_table",
+      "schema_version": "cube_trial_table_v1",
+      "uri": "file:///tmp/quantsage-step10-real/runs/run_discovery_cube_0d84cdd5f4251b2a5612fe16348060e5/stages/stage_discovery_cube_0d84cdd5f4251b2a5612fe16348060e5/artifacts/trials/payload",
+      "content_hash": "sha256:a5cdefe093c19bd227e7dbf56bc042afc55959b0c8907cf9236acde04fada205",
+      "manifest_uri": "file:///tmp/quantsage-step10-real/runs/run_discovery_cube_0d84cdd5f4251b2a5612fe16348060e5/stages/stage_discovery_cube_0d84cdd5f4251b2a5612fe16348060e5/artifacts/trials/manifest.json"
+    },
+    "cube_cells_ref": {
+      "artifact_id": "art_ba5879ea204bfaf9832377e2f3822e8474c0b3a91891cc936cc9c63c33323c44",
+      "artifact_type": "cube_cell_table",
+      "schema_version": "cube_cell_table_v1",
+      "uri": "file:///tmp/quantsage-step10-real/runs/run_discovery_cube_0d84cdd5f4251b2a5612fe16348060e5/stages/stage_discovery_cube_0d84cdd5f4251b2a5612fe16348060e5/artifacts/cells/payload",
+      "content_hash": "sha256:ba5879ea204bfaf9832377e2f3822e8474c0b3a91891cc936cc9c63c33323c44",
+      "manifest_uri": "file:///tmp/quantsage-step10-real/runs/run_discovery_cube_0d84cdd5f4251b2a5612fe16348060e5/stages/stage_discovery_cube_0d84cdd5f4251b2a5612fe16348060e5/artifacts/cells/manifest.json"
+    },
+    "cube_results_ref": {
+      "artifact_id": "art_750b9c9cb28cba9a674a89eeeaa80e5f7281aae2b05660bda85540adb6237b1c",
+      "artifact_type": "cube_result_table",
+      "schema_version": "cube_result_table_v1",
+      "uri": "file:///tmp/quantsage-step10-real/runs/run_discovery_cube_0d84cdd5f4251b2a5612fe16348060e5/stages/stage_discovery_cube_0d84cdd5f4251b2a5612fe16348060e5/artifacts/results/payload",
+      "content_hash": "sha256:750b9c9cb28cba9a674a89eeeaa80e5f7281aae2b05660bda85540adb6237b1c",
+      "manifest_uri": "file:///tmp/quantsage-step10-real/runs/run_discovery_cube_0d84cdd5f4251b2a5612fe16348060e5/stages/stage_discovery_cube_0d84cdd5f4251b2a5612fe16348060e5/artifacts/results/manifest.json"
+    },
+    "discovery_evidence_ref": {
+      "artifact_id": "art_5e119813d9b16221373e554d7cf42499fc4400f2e2686418fff0db7100270753",
+      "artifact_type": "cube_evidence_table",
+      "schema_version": "cube_evidence_table_v1",
+      "uri": "file:///tmp/quantsage-step10-real/runs/run_discovery_cube_0d84cdd5f4251b2a5612fe16348060e5/stages/stage_discovery_cube_0d84cdd5f4251b2a5612fe16348060e5/artifacts/evidence/payload",
+      "content_hash": "sha256:5e119813d9b16221373e554d7cf42499fc4400f2e2686418fff0db7100270753",
+      "manifest_uri": "file:///tmp/quantsage-step10-real/runs/run_discovery_cube_0d84cdd5f4251b2a5612fe16348060e5/stages/stage_discovery_cube_0d84cdd5f4251b2a5612fe16348060e5/artifacts/evidence/manifest.json"
+    },
+    "split_ref": {
+      "uri": "file:///data/src/quant_sage/configs/research/treasury_2025_q1/split_all.json",
+      "content_hash": "sha256:18e899dcb2d986a73c8ad2217ebec22a231759403bdd60dd4a0af73064aba2b3",
+      "split_id": "treasury_2025_q1_research_v1"
+    },
+    "split_policy": {
+      "discovery": {
+        "start": "2025-01-01T00:00:00+00:00",
+        "end": "2025-02-01T00:00:00+00:00"
+      },
+      "development": {
+        "start": "2025-02-01T00:00:00+00:00",
+        "end": "2025-03-01T00:00:00+00:00"
+      },
+      "final_holdout": {
+        "start": "2025-03-01T00:00:00+00:00",
+        "end": "2025-04-01T00:00:00+00:00"
+      },
+      "purge": "0s",
+      "embargo": "0s"
+    },
+    "search_family_id": "t2503-depth-price-cube-family-v1",
+    "experiments": [
+      {
+        "hypothesis_id": "H-773063daefb8",
+        "hypothesis_version": "1",
+        "cube_cell_ids": [
+          "CUBE-56caecfff53bd3bf",
+          "CUBE-7235de19d7dd007c",
+          "CUBE-ddbf5335f8597418",
+          "CUBE-e351018612b94ade"
+        ],
+        "expected_effect": "nonzero",
+        "alpha": 0.05,
+        "minimum_blocks": 3
+      },
+      {
+        "hypothesis_id": "H-b191498c76a4",
+        "hypothesis_version": "1",
+        "cube_cell_ids": [
+          "CUBE-2cb8ecba0de41b73",
+          "CUBE-6b6eae0b424cb365",
+          "CUBE-2461929c82c8a995",
+          "CUBE-b30b0be36114ba02"
+        ],
+        "expected_effect": "nonzero",
+        "alpha": 0.05,
+        "minimum_blocks": 3
+      }
+    ],
+    "multiple_testing": {
+      "method": "benjamini_hochberg",
+      "family_alpha": 0.05
+    },
+    "resource_budget": {
+      "max_hypotheses": 64,
+      "max_rows": 100000,
+      "max_bootstrap_iterations": 500
+    },
+    "seed": 42,
+    "availability_mode": "research_only",
+    "missing_dependencies": "error"
+  }
+}

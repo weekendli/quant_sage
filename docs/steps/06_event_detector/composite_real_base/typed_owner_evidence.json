@@ -1,0 +1,95 @@
+{
+  "schema_version": "composite_typed_owner_evidence_v1",
+  "status": "complete",
+  "does_not_claim": [
+    "production deployment",
+    "full-quarter execution",
+    "threshold calibration",
+    "predictive validity",
+    "tradeability"
+  ],
+  "execution": {
+    "database_copy": "/tmp/qs-composite-slim-9o5utvpm/research.duckdb",
+    "main_registry_modified": false,
+    "main_owner_touched": false,
+    "runtime_route": "composites.validate -> composites.submit -> runs.execute -> typed owner worker -> runs.get",
+    "client_connection_closed_after_execute_response": true,
+    "dispatch_status_sequence": [
+      "NOT_QUEUED",
+      "QUEUED",
+      "RUNNING",
+      "DONE"
+    ],
+    "run_status_sequence": [
+      "REGISTERED",
+      "QUEUED",
+      "RUNNING",
+      "COMPLETE"
+    ]
+  },
+  "input": {
+    "feature_set_ref": "treasury_low_redundancy_v1@2",
+    "feature_run_ref": "run_bfdc7761e66c46c7aeed22b68c5a5fc0",
+    "base_detector_run_refs": [
+      "run_event_4e285a82e123cbff77b59b6ace478922",
+      "run_event_46ae8a7a115d1da13e8aec5ee84e7dee",
+      "run_event_722d6661df1e08da4aec578a4b0a645e"
+    ],
+    "instrument_id": "T2503",
+    "session_id": "CN_STOCK:2025-01-02:continuous_morning",
+    "scope": {
+      "start": "2025-01-02T01:30:00+00:00",
+      "end": "2025-01-02T03:30:00+00:00"
+    },
+    "profile": "holding_1h",
+    "availability_flags": [
+      "research_only",
+      "availability_unverified",
+      "event_time_assumed_replay"
+    ]
+  },
+  "request": {
+    "request_file": "docs/steps/06_event_detector/composite_real_base/composite_run_request.json",
+    "config_file": "docs/steps/06_event_detector/composite_real_base/composite_holding_1h.yaml",
+    "config_file_hash": "sha256:d41933b625b614a5fefe1c577403a889fe76778eeee31c37db63b94bfa16098f",
+    "request_key": "t2503-2025-01-02-morning-holding-1h-v1"
+  },
+  "result": {
+    "run_id": "run_composite_6758ca57c65082666884a577f1d0f429",
+    "stage_run_id": "stage_composite_6758ca57c65082666884a577f1d0f429",
+    "config_hash": "sha256:979483159440cb3d6eeda6d74b296a094531b5f0cb6ba7e0897e0cd93fb469e5",
+    "base_identity_hash": "sha256:10de77b2bb25234b5854662274a237f1b90f18e2f63738e106c1febf99bc06ab",
+    "artifact_identity_hash": "sha256:adb29374f3d6ccccd453ffa3af6414af00b53b34cca98efed8d6b2171ae2ab27",
+    "dispatch_attempt": 1,
+    "progress": {
+      "decisions": 9305,
+      "triggers": 667,
+      "episodes": 667,
+      "evidence": 678,
+      "grids": 720,
+      "partitions": 1
+    },
+    "artifact_hashes": {
+      "decisions": "sha256:8ebbee3be06fee55ce06a514d37a490718b1bfb4b5d15f3e5a709e5c0729a35c",
+      "triggers": "sha256:e30aa434ab7ee37767a731dd09ccc8db2e82e6753ab138bfb30ad006a3247153",
+      "episodes": "sha256:65d9d8a653f18be3b9a1f37d2542c09b0001cede2a4a95ec1658a2a6177bf8cd",
+      "evidence": "sha256:00cb95eea62b8adb29297541ffaa2ea3a0901278b3eba4beba57520be7967dc8",
+      "quality": "sha256:6c66ae7956c621c387f6b99ebe470996ccbb2427dcf526af3fb3b1c78cb4addf",
+      "checkpoint": "sha256:2357fea12103345d9f56a1151dc3355900a27dee9d756cdea6668bc3bcfd8e3c",
+      "manifest": "sha256:bd19a0fe299ef120ddad78b139951aba1edabb43b8b089d4f8d1335e2fac7f9d"
+    }
+  },
+  "test_commands": {
+    "socket_and_recovery": "/data/src/research/.venv/bin/python -m pytest -q tests/test_composite_owner_rpc.py tests/test_composite_runtime.py tests/test_composite_events.py",
+    "joint_regression": "/data/src/research/.venv/bin/python -m pytest -q tests/test_composite_owner_rpc.py tests/test_composite_runtime.py tests/test_composite_events.py tests/test_event_run_scheduling.py tests/test_event_detector.py tests/test_regime_detector.py tests/test_research_owner_rpc.py tests/test_research_execution.py tests/test_registry_duckdb.py tests/test_run_planner.py tests/test_research_queries.py"
+  },
+  "test_results": {
+    "socket_and_recovery_passed": 57,
+    "joint_regression_passed": 185,
+    "ruff": "passed",
+    "git_diff_check": "passed",
+    "skipped": 0
+  },
+  "smoke_registry_note": "The /tmp smoke Registry contains only the frozen real feature/event rows and artifacts needed by this request. It is not a production migration or a full Registry recovery test.",
+  "full_audit_copy_limit": "An owner started on the 1.6 GB full audit copy did not become socket-ready within 180 seconds because startup receipt recovery scanned roughly 37 thousand historical stage rows. Full-copy startup latency remains a deployment limitation; the bounded slim copy proves the typed composite route without modifying production."
+}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status, pagination, empty, page_header, hash %}
+{% block content %}
+{{ page_header('DATASOURCES', 'Datasets',
+  '只展示已登记 DataSource 的精确版本和已有摘要，不扫描原始行情补算画像。',
+  page|count_hint) }}
+
+<form class="filter-bar" method="get" action="/datasets" data-loading-form>
+  <label>搜索<input name="q" value="{{ request.query_params.get('q', '') }}" placeholder="source ID / name" maxlength="128"></label>
+  <label>Source ID<input name="source_id" value="{{ request.query_params.get('source_id', '') }}" placeholder="精确 ID"></label>
+  <button class="button primary" type="submit">应用筛选</button>
+</form>
+
+{% if page["items"] %}
+<div class="table-wrap card-table">
+  <table>
+    <thead><tr><th>DataSource</th><th>合约</th><th>覆盖</th><th>可用性</th><th>质量限制</th><th>版本 hash</th></tr></thead>
+    <tbody>
+    {% for item in page["items"] %}
+      <tr>
+        <td><a href="/datasets/{{ item.source_ref }}"><strong>{{ item.name }}</strong></a><small><code>{{ item.source_ref }}</code></small></td>
+        <td>{{ item.instruments|join(', ') }}</td>
+        <td>
+          {{ item.coverage.partition_count }} partitions
+          <small>{{ item.coverage.trade_date_start or '未知' }} → {{ item.coverage.trade_date_end or '未知' }}</small>
+        </td>
+        <td>{{ status(item.availability_mode) }}</td>
+        <td>
+          {% if item.quality_limitations.availability_unknown %}<span class="flag">availability unknown</span>{% endif %}
+          {% if not item.quality_limitations.quality_summary_registered %}<span class="flag">质量摘要未登记</span>{% endif %}
+        </td>
+        <td>{{ hash(item.content_hash) }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{{ pagination(page, request) }}
+{% else %}
+  {{ empty(empty_title, empty_hint) }}
+{% endif %}
+{% endblock %}

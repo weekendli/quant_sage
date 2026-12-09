@@ -118,7 +118,7 @@ def _study_document(
     return {
         "schema_version": "study_v1",
         "study_id": study_id,
-        "name": "Real Step 03-A primitive scope",
+        "name": "Real Step 03-A primitive scope [Sample]",
         "objective": "Compute selected descriptive L2 primitives only.",
         "status": "active",
         "source_refs": [source_ref],

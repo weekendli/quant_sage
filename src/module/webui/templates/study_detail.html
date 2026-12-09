@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status, hash, page_header %}
+{% block content %}
+<header class="detail-header">
+  <div>
+    <a class="back-link" href="/studies">← Studies</a>
+    <span class="eyebrow">{{ study.study_id }}</span>
+    <h1>{{ study.name or study.study_id }}</h1>
+    <p>{{ study.objective or '目标未提供。' }}</p>
+  </div>
+  <div class="detail-status">
+    {{ status(study.status) }}
+    <span>revision {{ study.revision }}</span>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Study 工作台">
+  {% for key, label in [
+    ('overview', '概况'), ('feature-sets', 'FeatureSets'),
+    ('runs', 'Runs'), ('results', 'Results'), ('reviews', 'Reviews')
+  ] %}
+    <a class="{{ 'active' if tab == key else '' }}"
+       href="{{ request.url.include_query_params(tab=key) }}">{{ label }}</a>
+  {% endfor %}
+</nav>
+
+{% if tab == 'overview' %}
+  <section class="grid two">
+    <article class="panel">
+      <h2>研究边界</h2>
+      <dl class="meta-grid">
+        <div><dt>DataSources</dt><dd>{% for ref in study.source_refs %}<a href="/datasets/{{ ref }}"><code>{{ ref }}</code></a>{% else %}未提供{% endfor %}</dd></div>
+        <div><dt>FeatureSets</dt><dd>{% for ref in study.feature_set_refs %}<a href="/feature-sets/{{ ref }}"><code>{{ ref }}</code></a>{% else %}未提供{% endfor %}</dd></div>
+        <div><dt>Default set</dt><dd><code>{{ study.default_feature_set_ref or '未提供' }}</code></dd></div>
+        <div><dt>Default scope</dt><dd>{{ study.default_scope|scope_label if study.default_scope else '未提供' }}</dd></div>
+        <div><dt>更新人</dt><dd>{{ study.updated_by.kind ~ ':' ~ study.updated_by.id if study.updated_by else '未知' }}</dd></div>
+        <div><dt>更新时间</dt><dd>{{ study.updated_at|datetime(timezone) }}</dd></div>
+      </dl>
+    </article>
+    <article class="panel">
+      <h2>候选 backlog</h2>
+      {% if study.backlog %}
+        <div class="backlog-list">
+          {% for item in study.backlog %}
+            <div>
+              <strong>{{ item.item_id }}</strong>
+              <code>{{ item.feature_set_ref }}</code>
+              {{ status(item.state) }}
+              <small>{{ item.reason or '未提供原因' }}</small>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="muted">研究未声明候选 backlog。</p>
+      {% endif %}
+    </article>
+  </section>
+  <section class="panel">
+    <div class="panel-head">
+      <div><span class="eyebrow">REVISIONS</span><h2>修订历史</h2></div>
+      <span class="muted">最新在前</span>
+    </div>
+    <div class="timeline">
+      {% for item in history["items"] %}
+        <a href="{{ request.url.include_query_params(revision=item.revision, tab='overview') }}">
+          <span>revision {{ item.revision }}</span>
+          <strong>{{ item.reason }}</strong>
+          <small>{{ item.created_at|datetime(timezone) }} · {{ item.actor.kind }}:{{ item.actor.id }}</small>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+{% elif tab == 'feature-sets' %}
+  {% if feature_sets["items"] %}
+    <div class="table-wrap card-table">
+      <table>
+        <thead><tr><th>FeatureSet</th><th>状态</th><th>Items / outputs</th><th>Parent</th><th>Config hash</th></tr></thead>
+        <tbody>
+        {% for item in feature_sets["items"] %}
+          <tr>
+            <td><a href="/feature-sets/{{ item.feature_set_ref }}"><strong>{{ item.name or item.feature_set_id }}</strong><small><code>{{ item.feature_set_ref }}</code></small></a></td>
+            <td>{{ status(item.status) }}</td>
+            <td>{{ item.item_count }} / {{ item.resolved_output_count if item.resolved_output_count is not none else '未冻结' }}</td>
+            <td><code>{{ item.parent_ref or '—' }}</code></td>
+            <td>{{ hash(item.config_hash) }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}<p class="muted">Study 没有关联 FeatureSet。</p>{% endif %}
+{% elif tab == 'runs' %}
+  {% if runs["items"] %}
+    <div class="table-wrap card-table">
+      <table>
+        <thead><tr><th>Run</th><th>状态</th><th>FeatureSet</th><th>范围</th><th>创建时间</th></tr></thead>
+        <tbody>
+        {% for item in runs["items"] %}
+          <tr>
+            <td>
+              <a href="/runs/{{ item.run_id }}"><code>{{ item.run_id }}</code></a>
+              <a class="inline-link" href="/scheduler/tasks/{{ item.run_id }}">Scheduler 明细</a>
+              <small>revision {{ item.study_revision or '未知' }}</small>
+            </td>
+            <td>{{ status(item.status) }}</td>
+            <td><code>{{ item.feature_set_ref or '未知' }}</code></td>
+            <td>{{ item.scope|scope_label }}</td>
+            <td>{{ item.created_at|datetime(timezone) }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}<p class="muted">当前 Study 没有研究 Run。</p>{% endif %}
+{% elif tab == 'results' %}
+  {% include "study_results.html" %}
+{% else %}
+  {% if reviews["items"] %}
+    <div class="review-stack">
+      {% for item in reviews["items"] %}
+        <article class="panel review">
+          <div class="panel-head">
+            <div><span class="eyebrow">{{ item.review_id }}</span><h2>{{ item.decision }}</h2></div>
+            <span class="muted">{{ item.created_at|datetime(timezone) }}</span>
+          </div>
+          <p>{{ item.rationale }}</p>
+          <strong>限制</strong><p>{{ item.limitations }}</p>
+          <small>{{ item.actor.kind }}:{{ item.actor.id }} · {{ item.run_refs|length }} runs · {{ item.result_refs|length }} results</small>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}<p class="muted">当前 Study 没有 Review。</p>{% endif %}
+{% endif %}
+{% endblock %}

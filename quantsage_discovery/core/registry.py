@@ -312,6 +312,26 @@ CREATE INDEX research_dispatch_state_idx
 _SCHEMA_V8_CHECKSUM = hashlib.sha256(
     f"{_SCHEMA_V7_CHECKSUM}\n{_MIGRATION_V8_SQL}".encode()
 ).hexdigest()
+_MIGRATION_V9_SQL = """
+ALTER TABLE research_dispatch_queue ADD COLUMN task_kind VARCHAR DEFAULT 'feature';
+UPDATE research_dispatch_queue SET task_kind='feature' WHERE task_kind IS NULL;
+CREATE INDEX research_dispatch_kind_state_idx
+    ON research_dispatch_queue(task_kind, status, requested_at, run_id);
+CREATE TABLE detector_run_requests (
+    task_kind VARCHAR NOT NULL,
+    request_namespace VARCHAR NOT NULL,
+    request_key VARCHAR NOT NULL,
+    request_hash VARCHAR NOT NULL,
+    run_id VARCHAR NOT NULL,
+    created_at VARCHAR NOT NULL,
+    PRIMARY KEY(task_kind, request_namespace, request_key)
+);
+CREATE INDEX detector_run_request_run_idx
+    ON detector_run_requests(task_kind, run_id);
+""".strip()
+_SCHEMA_V9_CHECKSUM = hashlib.sha256(
+    f"{_SCHEMA_V8_CHECKSUM}\n{_MIGRATION_V9_SQL}".encode()
+).hexdigest()
 _SCHEMA_CHECKSUMS = {
     1: _SCHEMA_V1_CHECKSUM,
     2: _SCHEMA_V2_CHECKSUM,
@@ -321,8 +341,9 @@ _SCHEMA_CHECKSUMS = {
     6: _SCHEMA_V6_CHECKSUM,
     7: _SCHEMA_V7_CHECKSUM,
     8: _SCHEMA_V8_CHECKSUM,
+    9: _SCHEMA_V9_CHECKSUM,
 }
-_CURRENT_SCHEMA_VERSION = 8
+_CURRENT_SCHEMA_VERSION = 9
 _T = TypeVar("_T")
 
 
@@ -471,6 +492,7 @@ class _DatabaseOwner:
             self._apply_migration_v6(connection)
             self._apply_migration_v7(connection)
             self._apply_migration_v8(connection)
+            self._apply_migration_v9(connection)
             return
 
         rows = connection.execute(
@@ -513,6 +535,9 @@ class _DatabaseOwner:
             current = 7
         if current == 7:
             self._apply_migration_v8(connection)
+            current = 8
+        if current == 8:
+            self._apply_migration_v9(connection)
 
     @staticmethod
     def _record_schema_version(connection: duckdb.DuckDBPyConnection, version: int) -> None:
@@ -561,6 +586,12 @@ class _DatabaseOwner:
             if statement.strip():
                 connection.execute(statement)
         self._record_schema_version(connection, 8)
+
+    def _apply_migration_v9(self, connection: duckdb.DuckDBPyConnection) -> None:
+        for statement in _MIGRATION_V9_SQL.split(";"):
+            if statement.strip():
+                connection.execute(statement)
+        self._record_schema_version(connection, 9)
 
     def _shutdown(self) -> None:
         if self.pid != os.getpid():
@@ -685,6 +716,364 @@ class Registry:
             (study_id, request_key),
         ))
         return self._decode_run_row(row) if row else None
+
+    @staticmethod
+    def _decode_task_kind(row: Mapping[str, Any]) -> str:
+        graph = row.get("graph")
+        if graph is None and row.get("graph_json"):
+            try:
+                graph = json.loads(row["graph_json"])
+            except (TypeError, json.JSONDecodeError):
+                graph = None
+        if isinstance(graph, Mapping):
+            explicit = graph.get("task_kind")
+            if explicit in {
+                "feature", "event", "composite", "phenomenon",
+                "falsification",
+            }:
+                return str(explicit)
+            if graph.get("schema_version") == "event_engine_graph_v1":
+                return "event"
+            if graph.get("schema_version") == "composite_engine_graph_v1":
+                return "composite"
+            if graph.get("schema_version") == "phenomenon_engine_graph_v1":
+                return "phenomenon"
+            if graph.get("schema_version") == "falsification_engine_graph_v1":
+                return "falsification"
+        if row.get("research_study_id") is not None:
+            return "feature"
+        run_id = str(row.get("run_id", ""))
+        if run_id.startswith("run_event_"):
+            return "event"
+        if run_id.startswith("run_composite_"):
+            return "composite"
+        if run_id.startswith("run_phenomenon_"):
+            return "phenomenon"
+        if run_id.startswith("run_falsification_"):
+            return "falsification"
+        raise WorkflowError(f"run has no recognized execution task_kind: {run_id}")
+
+    def get_run_task_kind(self, run_id: str) -> str:
+        row = self._call(lambda connection: _fetchone(
+            connection,
+            "SELECT r.run_id,r.research_study_id,r.graph_json,q.task_kind "
+            "AS dispatch_task_kind FROM runs r LEFT JOIN research_dispatch_queue q "
+            "USING(run_id) WHERE r.run_id=?",
+            (run_id,),
+        ))
+        if row is None:
+            raise WorkflowError(f"unknown Run: {run_id}")
+        try:
+            return self._decode_task_kind(row)
+        except WorkflowError:
+            dispatch_kind = row.get("dispatch_task_kind")
+            if dispatch_kind in {
+                "feature", "event", "composite", "phenomenon",
+                "falsification",
+            }:
+                return str(dispatch_kind)
+            raise
+
+    def register_detector_run(
+        self,
+        *,
+        run_id: str,
+        task_kind: str,
+        request_namespace: str,
+        request_key: str,
+        request_hash: str,
+        config: Mapping[str, Any],
+        config_hash: str,
+        data_snapshot_id: str | None,
+        split_id: str | None,
+        as_of_cutoff: str | None,
+        code_revision: str,
+        graph: Mapping[str, Any],
+        execution: Mapping[str, Any],
+    ) -> dict[str, Any]:
+        """Atomically bind one detector request key to its deterministic Run identity."""
+        if task_kind not in {
+            "event", "composite", "phenomenon", "falsification",
+        }:
+            raise WorkflowError(
+                "detector task_kind must be event, composite, phenomenon, "
+                "or falsification"
+            )
+        if not request_namespace or not request_key or not request_hash:
+            raise WorkflowError("detector request namespace, key, and hash are required")
+        timestamp = utc_now()
+
+        def register(connection: duckdb.DuckDBPyConnection) -> dict[str, Any]:
+            existing_request = _fetchone(
+                connection,
+                "SELECT run_id,request_hash FROM detector_run_requests "
+                "WHERE task_kind=? AND request_namespace=? AND request_key=?",
+                (task_kind, request_namespace, request_key),
+            )
+            if existing_request is not None:
+                if existing_request["request_hash"] != request_hash:
+                    return {
+                        "outcome": "idempotency_conflict",
+                        "run_id": existing_request["run_id"],
+                    }
+                return {"outcome": "existing_request", "run_id": existing_request["run_id"]}
+
+            existing_run = _fetchone(
+                connection,
+                "SELECT config_hash,research_study_id,graph_json,execution_json,status,"
+                "code_revision FROM runs WHERE run_id=?",
+                (run_id,),
+            )
+            if existing_run is not None:
+                if existing_run["config_hash"] != config_hash:
+                    return {"outcome": "identity_conflict", "run_id": run_id}
+                if self._decode_task_kind({**existing_run, "run_id": run_id}) != task_kind:
+                    return {"outcome": "task_kind_conflict", "run_id": run_id}
+                if existing_run["code_revision"] != code_revision:
+                    return {"outcome": "identity_conflict", "run_id": run_id}
+                if existing_run["status"] != "COMPLETE":
+                    existing_execution = json.loads(
+                        existing_run["execution_json"] or "{}"
+                    )
+                    frozen_execution = dict(execution)
+                    if (
+                        "holdout_claim" in existing_execution
+                        and "holdout_claim" not in frozen_execution
+                    ):
+                        frozen_execution["holdout_claim"] = (
+                            existing_execution["holdout_claim"]
+                        )
+                    connection.execute(
+                        "UPDATE runs SET execution_json=?,graph_json=?,updated_at=? "
+                        "WHERE run_id=?",
+                        (
+                            canonical_json(frozen_execution),
+                            canonical_json(graph),
+                            timestamp,
+                            run_id,
+                        ),
+                    )
+            else:
+                connection.execute(
+                    """INSERT INTO runs(
+                        run_id,config_json,config_hash,data_snapshot_id,split_id,as_of_cutoff,
+                        code_revision,graph_json,execution_json,status,created_at,updated_at
+                    ) VALUES(?,?,?,?,?,?,?,?,?,'REGISTERED',?,?)""",
+                    (
+                        run_id,
+                        canonical_json(config),
+                        config_hash,
+                        data_snapshot_id,
+                        split_id,
+                        as_of_cutoff,
+                        code_revision,
+                        canonical_json(graph),
+                        canonical_json(execution),
+                        timestamp,
+                        timestamp,
+                    ),
+                )
+            connection.execute(
+                "INSERT INTO detector_run_requests("
+                "task_kind,request_namespace,request_key,request_hash,run_id,created_at"
+                ") VALUES(?,?,?,?,?,?)",
+                (task_kind, request_namespace, request_key, request_hash, run_id, timestamp),
+            )
+            return {
+                "outcome": "created" if existing_run is None else "bound_existing",
+                "run_id": run_id,
+            }
+
+        try:
+            return self._call(register)
+        except duckdb.ConstraintException as exc:
+            raise WorkflowError("detector Run registration violated a Registry constraint") from exc
+
+    def list_task_runs(
+        self, *, task_kind: str, offset: int = 0, limit: int = 50,
+    ) -> tuple[list[dict[str, Any]], bool]:
+        """Return a bounded identity page for one persistent execution task kind."""
+        if task_kind not in {
+            "feature", "event", "composite", "phenomenon",
+            "falsification", "all",
+        }:
+            raise WorkflowError(f"unsupported task_kind: {task_kind}")
+        if type(offset) is not int or offset < 0:
+            raise WorkflowError("offset must be a non-negative integer")
+        if type(limit) is not int or not 1 <= limit <= 100:
+            raise WorkflowError("limit must be between 1 and 100")
+        if task_kind == "all":
+            predicate = (
+                "(research_study_id IS NOT NULL OR "
+                "run_id LIKE 'run_event_%' OR run_id LIKE 'run_composite_%' OR "
+                "run_id LIKE 'run_phenomenon_%' OR "
+                "run_id LIKE 'run_falsification_%' OR "
+                "json_extract_string(graph_json, '$.task_kind') IN "
+                "('feature','event','composite','phenomenon','falsification'))"
+            )
+        elif task_kind == "feature":
+            predicate = (
+                "(research_study_id IS NOT NULL OR "
+                "json_extract_string(graph_json, '$.task_kind')='feature')"
+            )
+        elif task_kind == "event":
+            predicate = (
+                "(run_id LIKE 'run_event_%' OR "
+                "json_extract_string(graph_json, '$.task_kind')='event')"
+            )
+        elif task_kind == "composite":
+            predicate = (
+                "(run_id LIKE 'run_composite_%' OR "
+                "json_extract_string(graph_json, '$.task_kind')='composite')"
+            )
+        elif task_kind == "phenomenon":
+            predicate = (
+                "(run_id LIKE 'run_phenomenon_%' OR "
+                "json_extract_string(graph_json, '$.task_kind')='phenomenon')"
+            )
+        else:
+            predicate = (
+                "(run_id LIKE 'run_falsification_%' OR "
+                "json_extract_string(graph_json, '$.task_kind')='falsification')"
+            )
+
+        def select(connection: duckdb.DuckDBPyConnection) -> tuple[list[dict[str, Any]], bool]:
+            rows = _fetchall(
+                connection,
+                "SELECT run_id FROM runs WHERE " + predicate +
+                " ORDER BY created_at,run_id LIMIT ? OFFSET ?",
+                (limit + 1, offset),
+            )
+            return [row["run_id"] for row in rows[:limit]], len(rows) > limit
+
+        return self._call(select)
+
+    def claim_falsification_holdout(
+        self,
+        run_id: str,
+        *,
+        split_id: str,
+        hypothesis_ids: Sequence[str],
+    ) -> dict[str, Any]:
+        """Atomically reserve a final holdout before its payload is read.
+
+        The claim is stored in the Run's frozen execution document. Re-running
+        the same Run is idempotent; a different Run with an overlapping
+        ``(hypothesis_id, split_id)`` pair is rejected.
+        """
+        if not isinstance(run_id, str) or not run_id:
+            raise WorkflowError("run_id must be a non-empty string")
+        if not isinstance(split_id, str) or not split_id:
+            raise WorkflowError("split_id must be a non-empty string")
+        hypotheses = list(hypothesis_ids)
+        if (
+            not hypotheses
+            or any(
+                not isinstance(item, str) or not item
+                for item in hypotheses
+            )
+            or len(set(hypotheses)) != len(hypotheses)
+        ):
+            raise WorkflowError(
+                "hypothesis_ids must be a non-empty array of unique strings"
+            )
+        timestamp = utc_now()
+        requested = {
+            (hypothesis_id, split_id)
+            for hypothesis_id in hypotheses
+        }
+
+        def claim(connection: duckdb.DuckDBPyConnection) -> dict[str, Any]:
+            current = _fetchone(
+                connection,
+                "SELECT execution_json,status FROM runs WHERE run_id=?",
+                (run_id,),
+            )
+            if current is None:
+                raise WorkflowError(f"unknown Run: {run_id}")
+            execution = json.loads(current["execution_json"] or "{}")
+            existing_claim = execution.get("holdout_claim")
+            if (
+                isinstance(existing_claim, Mapping)
+                and existing_claim.get("split_id") == split_id
+                and set(existing_claim.get("hypothesis_ids", []))
+                == set(hypotheses)
+            ):
+                return {
+                    "outcome": "already_claimed",
+                    "run_id": run_id,
+                    "claim": dict(existing_claim),
+                }
+
+            rows = _fetchall(
+                connection,
+                "SELECT run_id,status,execution_json FROM runs "
+                "WHERE run_id LIKE 'run_falsification_%' AND run_id<>?",
+                (run_id,),
+            )
+            conflicts: list[dict[str, str]] = []
+            for row in rows:
+                other = json.loads(row["execution_json"] or "{}")
+                if other.get("evaluation_mode") != "full":
+                    continue
+                other_claim = other.get("holdout_claim")
+                claimed = isinstance(other_claim, Mapping)
+                if (
+                    not claimed
+                    and row["status"] not in {
+                        "RUNNING", "COMPLETE", "FAILED",
+                    }
+                ):
+                    continue
+                other_split = (
+                    other_claim.get("split_id")
+                    if claimed
+                    else other.get("split_id")
+                )
+                other_hypotheses = (
+                    other_claim.get("hypothesis_ids", [])
+                    if claimed
+                    else other.get("hypothesis_ids", [])
+                )
+                for hypothesis_id in other_hypotheses:
+                    if (hypothesis_id, other_split) in requested:
+                        conflicts.append({
+                            "run_id": str(row["run_id"]),
+                            "hypothesis_id": str(hypothesis_id),
+                            "split_id": str(other_split),
+                        })
+            if conflicts:
+                return {
+                    "outcome": "already_used",
+                    "run_id": run_id,
+                    "conflicts": sorted(
+                        conflicts,
+                        key=lambda item: (
+                            item["hypothesis_id"],
+                            item["run_id"],
+                        ),
+                    ),
+                }
+
+            claim_document = {
+                "schema_version": "falsification_holdout_claim_v1",
+                "split_id": split_id,
+                "hypothesis_ids": hypotheses,
+                "claimed_at": timestamp,
+                "access_id": run_id,
+            }
+            execution["holdout_claim"] = claim_document
+            connection.execute(
+                "UPDATE runs SET execution_json=?,updated_at=? WHERE run_id=?",
+                (canonical_json(execution), timestamp, run_id),
+            )
+            return {
+                "outcome": "claimed",
+                "run_id": run_id,
+                "claim": claim_document,
+            }
+
+        return self._call(claim)
 
     def register_research_run(
         self, *, run_id: str, study_id: str, study_revision: int, request_key: str,
@@ -1642,6 +2031,58 @@ class Registry:
             ))
         return [self.get_run(row["run_id"]) for row in rows]
 
+    def list_research_run_ids(self, *, study_id: str | None = None) -> list[str]:
+        """Return research Run ids without materializing their frozen plans."""
+        if study_id is None:
+            rows = self._call(lambda connection: _fetchall(
+                connection,
+                "SELECT run_id FROM runs WHERE research_study_id IS NOT NULL "
+                "ORDER BY run_id",
+            ))
+        else:
+            rows = self._call(lambda connection: _fetchall(
+                connection,
+                "SELECT run_id FROM runs WHERE research_study_id=? "
+                "ORDER BY run_id",
+                (study_id,),
+            ))
+        return [str(row["run_id"]) for row in rows]
+
+    def list_recovery_run_ids(self) -> list[str]:
+        """Return Runs with interrupted execution state for fast startup repair.
+
+        Publication receipts and broader terminal-Run integrity checks run in
+        bounded background pages after the owner socket is available.
+        """
+        rows = self._call(lambda connection: _fetchall(
+            connection,
+            """
+            SELECT r.run_id
+            FROM runs r
+            WHERE r.research_study_id IS NOT NULL
+              AND (
+                r.status IN ('RUNNING','IN_PROGRESS')
+                OR EXISTS (
+                    SELECT 1
+                    FROM stage_runs s
+                    WHERE s.run_id=r.run_id
+                      AND s.status='RUNNING'
+                )
+              )
+            ORDER BY r.created_at,r.run_id
+            """,
+        ))
+        return [str(row["run_id"]) for row in rows]
+
+    def list_running_stage_ids(self, run_id: str) -> list[str]:
+        rows = self._call(lambda connection: _fetchall(
+            connection,
+            "SELECT stage_run_id FROM stage_runs "
+            "WHERE run_id=? AND status='RUNNING' ORDER BY registry_order",
+            (run_id,),
+        ))
+        return [str(row["stage_run_id"]) for row in rows]
+
     def enqueue_research_run(self, run_id: str, *, max_queued: int = 32) -> dict[str, Any]:
         """Persist a bounded dispatch intent without doing numerical work inline."""
         if not isinstance(run_id, str) or not run_id.strip():
@@ -1653,18 +2094,59 @@ class Registry:
         def enqueue(connection: duckdb.DuckDBPyConnection) -> dict[str, Any]:
             exists = _fetchone(
                 connection,
-                "SELECT run_id FROM runs WHERE run_id=? AND research_study_id IS NOT NULL",
+                "SELECT run_id,research_study_id,graph_json,execution_json,status "
+                "FROM runs WHERE run_id=?",
                 (run_id,),
             )
             if exists is None:
-                raise WorkflowError(f"unknown research Run: {run_id}")
+                raise WorkflowError(f"unknown Run: {run_id}")
+            task_kind = self._decode_task_kind(exists)
+            if task_kind not in {
+                "feature", "event", "composite", "phenomenon",
+                "falsification",
+            }:
+                raise WorkflowError(f"task_kind is not executable by this owner: {task_kind}")
+            if task_kind == "event" and exists["status"] != "COMPLETE":
+                execution = json.loads(exists["execution_json"] or "{}")
+                if execution.get("schema_version") != "event_execution_v1":
+                    raise WorkflowError(
+                        "event Run was not submitted with frozen execution inputs"
+                    )
+            if task_kind == "composite" and exists["status"] != "COMPLETE":
+                execution = json.loads(exists["execution_json"] or "{}")
+                if execution.get("schema_version") != "composite_execution_v1":
+                    raise WorkflowError(
+                        "composite Run was not submitted with frozen execution inputs"
+                    )
+            if task_kind == "phenomenon" and exists["status"] != "COMPLETE":
+                execution = json.loads(exists["execution_json"] or "{}")
+                if execution.get("schema_version") != "phenomenon_execution_v1":
+                    raise WorkflowError(
+                        "phenomenon Run was not submitted with frozen execution inputs"
+                    )
+            if task_kind == "falsification" and exists["status"] != "COMPLETE":
+                execution = json.loads(exists["execution_json"] or "{}")
+                if execution.get("schema_version") != "falsification_execution_v1":
+                    raise WorkflowError(
+                        "falsification Run was not submitted with frozen "
+                        "execution inputs"
+                    )
             current = _fetchone(
                 connection,
-                "SELECT status,attempt FROM research_dispatch_queue WHERE run_id=?",
+                "SELECT status,attempt,task_kind FROM research_dispatch_queue WHERE run_id=?",
                 (run_id,),
             )
+            if current is not None and current["task_kind"] != task_kind:
+                raise WorkflowError(
+                    f"dispatch task_kind disagrees with registered Run: {task_kind}"
+                )
             if current is not None and current["status"] in {"QUEUED", "RUNNING"}:
-                return {"run_id": run_id, "status": current["status"], "already_queued": True}
+                return {
+                    "run_id": run_id,
+                    "task_kind": task_kind,
+                    "status": current["status"],
+                    "already_queued": True,
+                }
             queued = _fetchone(
                 connection,
                 "SELECT count(*) AS n FROM research_dispatch_queue "
@@ -1677,17 +2159,22 @@ class Registry:
             if current is None:
                 connection.execute(
                     "INSERT INTO research_dispatch_queue"
-                    "(run_id,status,requested_at,updated_at,attempt,error_json) "
-                    "VALUES(?,'QUEUED',?,?,0,NULL)",
-                    (run_id, timestamp, timestamp),
+                    "(run_id,status,requested_at,updated_at,attempt,error_json,task_kind) "
+                    "VALUES(?,'QUEUED',?,?,0,NULL,?)",
+                    (run_id, timestamp, timestamp, task_kind),
                 )
             else:
                 connection.execute(
                     "UPDATE research_dispatch_queue SET status='QUEUED',requested_at=?,"
-                    "updated_at=?,error_json=NULL WHERE run_id=?",
-                    (timestamp, timestamp, run_id),
+                    "updated_at=?,error_json=NULL,task_kind=? WHERE run_id=?",
+                    (timestamp, timestamp, task_kind, run_id),
                 )
-            return {"run_id": run_id, "status": "QUEUED", "already_queued": False}
+            return {
+                "run_id": run_id,
+                "task_kind": task_kind,
+                "status": "QUEUED",
+                "already_queued": False,
+            }
 
         return self._call(enqueue)
 
@@ -1709,29 +2196,35 @@ class Registry:
 
         return self._call(recover)
 
-    def claim_research_dispatches(self, *, limit: int = 1) -> list[str]:
-        """Claim a bounded page of durable intents for owner compute workers."""
+    def claim_research_tasks(self, *, limit: int = 1) -> list[dict[str, Any]]:
+        """Claim a bounded page of durable typed intents for owner compute workers."""
         if type(limit) is not int or not 1 <= limit <= 32:
             raise WorkflowError("dispatch claim limit must be between 1 and 32")
         timestamp = utc_now()
 
-        def claim(connection: duckdb.DuckDBPyConnection) -> list[str]:
+        def claim(connection: duckdb.DuckDBPyConnection) -> list[dict[str, Any]]:
             rows = _fetchall(
                 connection,
-                "SELECT run_id FROM research_dispatch_queue WHERE status='QUEUED' "
+                "SELECT run_id,task_kind FROM research_dispatch_queue WHERE status='QUEUED' "
                 "ORDER BY requested_at,run_id LIMIT ?",
                 (limit,),
             )
-            run_ids = [row["run_id"] for row in rows]
-            for run_id in run_ids:
+            tasks = []
+            for row in rows:
+                run_id = row["run_id"]
                 connection.execute(
                     "UPDATE research_dispatch_queue SET status='RUNNING',attempt=attempt+1,"
                     "updated_at=?,error_json=NULL WHERE run_id=? AND status='QUEUED'",
                     (timestamp, run_id),
                 )
-            return run_ids
+                tasks.append({"run_id": run_id, "task_kind": row["task_kind"]})
+            return tasks
 
         return self._call(claim)
+
+    def claim_research_dispatches(self, *, limit: int = 1) -> list[str]:
+        """Compatibility wrapper returning only run ids for legacy callers."""
+        return [task["run_id"] for task in self.claim_research_tasks(limit=limit)]
 
     def finish_research_dispatch(self, run_id: str, *, error: dict[str, Any] | None = None) -> None:
         """Mark one dispatch attempt terminal; a later explicit resume can enqueue it again."""
@@ -1764,6 +2257,43 @@ class Registry:
             "GROUP BY status ORDER BY status",
         ))
         return {row["status"].lower(): int(row["n"]) for row in rows}
+
+    def research_dispatch_kind_status(self) -> dict[str, dict[str, int]]:
+        """Return bounded queue counters split by persistent task kind."""
+        rows = self._call(lambda connection: _fetchall(
+            connection,
+            "SELECT task_kind,status,count(*) AS n FROM research_dispatch_queue "
+            "GROUP BY task_kind,status ORDER BY task_kind,status",
+        ))
+        counts: dict[str, dict[str, int]] = {}
+        for row in rows:
+            counts.setdefault(str(row["task_kind"]), {})[
+                str(row["status"]).lower()
+            ] = int(row["n"])
+        return counts
+
+    def get_research_dispatch(self, run_id: str) -> dict[str, Any] | None:
+        row = self._call(lambda connection: _fetchone(
+            connection,
+            "SELECT run_id,task_kind,status,requested_at,updated_at,attempt,error_json "
+            "FROM research_dispatch_queue WHERE run_id=?",
+            (run_id,),
+        ))
+        if row is None:
+            return None
+        result = dict(row)
+        result["error"] = (
+            json.loads(result.pop("error_json")) if result.get("error_json") else None
+        )
+        return result
+
+    def scheduler_read(self, operation: Callable[[duckdb.DuckDBPyConnection], _T]) -> _T:
+        """Run one bounded read-only Scheduler projection in the owner transaction.
+
+        The callback is an internal seam used by SchedulerQueries.  It is not an
+        RPC surface and cannot accept browser-provided SQL.
+        """
+        return self._call(operation)
 
     def query_research_runs_page(self, study_id: str, *, start: str, end: str,
                                  instruments: Sequence[str], offset: int,

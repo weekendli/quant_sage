@@ -1,0 +1,93 @@
+{
+  "schema_version": "phenomenon_real_integration_evidence_v1",
+  "status": "complete_for_bounded_real_artifact_run",
+  "does_not_claim": [
+    "confirmed market mechanism",
+    "predictive validity",
+    "tradability",
+    "production deployment"
+  ],
+  "config": "docs/steps/08_phenomenon_discovery/real_integration.json",
+  "source": {
+    "feature_run_ref": "run_bfdc7761e66c46c7aeed22b68c5a5fc0",
+    "feature_set_ref": "treasury_low_redundancy_v1@2",
+    "split_id": "treasury_2025_q1_research_v1",
+    "split_hash": "sha256:18e899dcb2d986a73c8ad2217ebec22a231759403bdd60dd4a0af73064aba2b3",
+    "instrument_id": "T2503",
+    "session_id": "CN_STOCK:2025-01-02:continuous_morning",
+    "scope": {
+      "start": "2025-01-02T01:30:00+00:00",
+      "end": "2025-01-02T03:30:00+00:00"
+    },
+    "observables": {
+      "depth_level_now": {
+        "artifact_id": "art_c7146033e63678f3e240b73c70627bfe826942d8a067c4e655ad39349c54dd56",
+        "content_hash": "sha256:c7146033e63678f3e240b73c70627bfe826942d8a067c4e655ad39349c54dd56",
+        "rows": 10602
+      },
+      "price_move_fast": {
+        "artifact_id": "art_f39849b137a1037c797c62e8417b923ed41fcd865f4fc66c5c877ea51ffb74a1",
+        "content_hash": "sha256:f39849b137a1037c797c62e8417b923ed41fcd865f4fc66c5c877ea51ffb74a1",
+        "rows": 10602
+      }
+    },
+    "availability": "research_only",
+    "quality_flags": [
+      "availability_unverified",
+      "event_time_assumed_replay"
+    ]
+  },
+  "run": {
+    "artifact_root": "/tmp/quantsage-step08-final3-9bbVnR",
+    "run_id": "run_phenomenon_9db3631694dbead6577cb9b45fa07365",
+    "stage_run_id": "stage_phenomenon_9db3631694dbead6577cb9b45fa07365",
+    "config_hash": "sha256:f870c66702ec9e726686edc50fa4820a4a4c62d3e91263d24d797e31f18bd05e",
+    "code_revision": "phenomenon_discovery_v1+source:0c7138e1aff2e962",
+    "registry_identity_hash": "sha256:a2012fd2d736efc58913b78f4f33cdc5a6746b45e2437da1da59f0be9d1eb5df",
+    "status": "COMPLETE",
+    "facts": 21204,
+    "candidates": 1,
+    "deduplicated_candidates": 1,
+    "phenomena": 1,
+    "evidence_rows": 23,
+    "phenomenon": {
+      "phenomenon_id": "P-4875b080da17",
+      "kind": "divergence",
+      "status": "observed_unverified",
+      "start": "2025-01-02T03:29:54.400000+00:00",
+      "end": "2025-01-02T03:29:59.400000+00:00",
+      "n_observed_grids": 20,
+      "left_mean": 335.35,
+      "right_mean": 0.0,
+      "matched_controls": 3
+    },
+    "artifacts": {
+      "registry": "sha256:abb7791d54d18fb552eaf4ab1c2354d1cd19b737a186ea638ac3ea127c8b7a3f",
+      "evidence": "sha256:7e5c084c7486928d4c1a4bad44b6e2f982a6e7422d511416f99f9fbca6d97048",
+      "quality": "sha256:609e053be853eacdf8091b93c4b3ac00f4a1146136a11ad1371214f71d3dfb66",
+      "manifest": "sha256:1e149a8675f9e613f6f46c4789b54c2e44c546c9ed14eedd6756a6ae5769222a"
+    }
+  },
+  "resource": {
+    "wall_seconds": 0.75,
+    "maximum_rss_kib": 185880,
+    "file_system_outputs": 96,
+    "swap": false
+  },
+  "verification": {
+    "input_artifact_hashes_verified": true,
+    "registry_schema_verified": true,
+    "evidence_arrow_schema_verified": true,
+    "trigger_and_control_roles_present": true,
+    "idempotent_cache_reuse_tested": true,
+    "fault_before_manifest_recovery_tested": true,
+    "main_registry_modified": false,
+    "main_owner_touched": false
+  },
+  "limitations": [
+    "One instrument and one morning session.",
+    "The configured 500 depth threshold is an explicit uncalibrated smoke-test threshold, not an empirically selected parameter.",
+    "No historical artifact availability exists, so the result is a conservative research-only event-time replay.",
+    "The single Card is an observation to investigate, not a confirmed absorption, causal mechanism or prediction."
+  ]
+}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status, hash, definition_rows %}
+{% block content %}
+<header class="detail-header">
+  <div>
+    <a class="back-link" href="/feature-sets">← FeatureSets</a>
+    <span class="eyebrow">FEATURESET · EXACT VERSION</span>
+    <h1>{{ feature_set.name or feature_set_ref }}</h1>
+    <code>{{ feature_set_ref }}</code>
+    <p>{{ feature_set.description or '描述未提供。' }}</p>
+  </div>
+  <div class="detail-status">
+    {{ status(feature_set.status) }}
+    <span>draft rev {{ feature_set.draft_revision }}</span>
+    <a class="button secondary" href="/scheduler">在 Scheduler 查找任务</a>
+  </div>
+</header>
+
+<section class="grid two">
+  <article class="panel">
+    <h2>定义身份</h2>
+    <dl class="meta-grid">
+      <div><dt>Parent</dt><dd><code>{{ feature_set.parent_ref or '无' }}</code></dd></div>
+      <div><dt>Config hash</dt><dd>{{ hash(feature_set.config_hash) }}</dd></div>
+      <div><dt>Items</dt><dd>{{ feature_set["items"]|length }}</dd></div>
+      <div><dt>Resolved outputs</dt><dd>{{ definitions|length if feature_set.status == 'frozen' else '未冻结' }}</dd></div>
+      <div><dt>Frozen at</dt><dd>{{ feature_set.frozen_at|datetime(timezone) if feature_set.frozen_at else '未冻结' }}</dd></div>
+      <div><dt>Updated at</dt><dd>{{ feature_set.updated_at|datetime(timezone) if feature_set.updated_at else '未知' }}</dd></div>
+    </dl>
+  </article>
+  <article class="panel">
+    <h2>时间与参数语义</h2>
+    {% if feature_set.defaults %}<pre>{{ feature_set.defaults|prettyjson }}</pre>{% else %}<p class="muted">没有集合级默认参数。</p>{% endif %}
+    {% if feature_set.status == 'draft' %}<div class="notice warn">draft 集合可浏览配置，但未解析 outputs 不会被推断为可计算身份。</div>{% endif %}
+  </article>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><div><span class="eyebrow">ITEM → OUTPUT</span><h2>解析定义</h2></div></div>
+  {% if definitions %}{{ definition_rows(definitions) }}{% else %}
+    <p class="muted">{% if feature_set.status == 'draft' %}尚未冻结，因此没有 resolved outputs。{% else %}该集合没有 resolved outputs。{% endif %}</p>
+  {% endif %}
+</section>
+
+<details class="panel">
+  <summary>查看集合配置原文</summary>
+  <pre>{{ feature_set|prettyjson }}</pre>
+</details>
+{% endblock %}

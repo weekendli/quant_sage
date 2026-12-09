@@ -25,6 +25,8 @@ from quantsage_discovery.core.utils import canonical_json
 from .catalog import FeatureCatalog
 from .errors import (
     ArtifactInvalidError,
+    QueryBudgetExceededError,
+    QueryScopeTooLargeError,
     ResearchValidationError,
     SourceScopeMissingError,
     UnknownReferenceError,
@@ -43,6 +45,7 @@ _MAX_LIST_LIMIT = 500
 _MAX_READ_LIMIT = 10_000
 _MAX_READ_REFS = 100
 _MAX_COVERAGE_CELLS = 20_000
+_MAX_COVERAGE_PARTITIONS = 500
 _MAX_REVIEW_REFS = 100
 _QUERY_TIMEOUT_S = 20.0
 _REVIEW_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*$")
@@ -346,7 +349,7 @@ class ResearchQueries:
             return None
         check = self._executor().verify_result(result["result_id"], record_health=True)
         if deadline is not None and time.perf_counter() > deadline:
-            raise ResearchValidationError(
+            raise QueryBudgetExceededError(
                 "result verification exceeded its time budget",
                 details={"reason": "QUERY_RESOURCE_LIMIT", "limit_seconds": _QUERY_TIMEOUT_S},
             )
@@ -450,7 +453,7 @@ class ResearchQueries:
                                           details={"result_id": result["result_id"]}) from exc
         for batch in parquet.iter_batches(columns=read_columns, batch_size=4096):
             if deadline is not None and time.perf_counter() > deadline:
-                raise ResearchValidationError(
+                raise QueryBudgetExceededError(
                     "result query exceeded its time budget",
                     details={"reason": "QUERY_RESOURCE_LIMIT", "limit_seconds": _QUERY_TIMEOUT_S},
                 )
@@ -839,7 +842,7 @@ class ResearchQueries:
         offset = 0
         while True:
             if time.perf_counter() > deadline:
-                raise ResearchValidationError(
+                raise QueryBudgetExceededError(
                     "coverage Run lookup exceeded its time budget",
                     details={"reason": "QUERY_RESOURCE_LIMIT", "limit_seconds": _QUERY_TIMEOUT_S},
                 )
@@ -851,7 +854,7 @@ class ResearchQueries:
                 break
             history = registry.get_run_work_history([run["run_id"] for run in runs])
             if time.perf_counter() > deadline:
-                raise ResearchValidationError(
+                raise QueryBudgetExceededError(
                     "coverage Run history lookup exceeded its time budget",
                     details={"reason": "QUERY_RESOURCE_LIMIT", "limit_seconds": _QUERY_TIMEOUT_S},
                 )
@@ -898,7 +901,7 @@ class ResearchQueries:
             if not has_more:
                 break
             if offset >= 20_000:
-                raise ResearchValidationError(
+                raise QueryBudgetExceededError(
                     "coverage Run history exceeds its safety bound",
                     details={"reason": "QUERY_RESOURCE_LIMIT", "max_runs": 20_000},
                 )
@@ -934,7 +937,7 @@ class ResearchQueries:
             offset = 0
             while True:
                 if deadline is not None and time.perf_counter() > deadline:
-                    raise ResearchValidationError(
+                    raise QueryBudgetExceededError(
                         "coverage result lookup exceeded its time budget",
                         details={"reason": "QUERY_RESOURCE_LIMIT", "limit_seconds": _QUERY_TIMEOUT_S},
                     )
@@ -948,7 +951,7 @@ class ResearchQueries:
                 if not has_more:
                     break
                 if offset >= 20_000:
-                    raise ResearchValidationError(
+                    raise QueryBudgetExceededError(
                         "coverage result candidate window exceeds its safety bound",
                         details={"reason": "QUERY_RESOURCE_LIMIT", "max_results": 20_000},
                     )
@@ -1015,9 +1018,29 @@ class ResearchQueries:
         targets = self._coverage_targets(
             study, feature_set_ref=feature_set_ref, item_ids=item_ids,
         )
+        estimated_partitions = len({
+            (
+                interval["source_ref"], interval.get("exchange"),
+                interval["instrument_id"], interval["trade_date"],
+                interval["session_id"],
+            )
+            for interval in requested_intervals
+        })
+        if estimated_partitions > _MAX_COVERAGE_PARTITIONS:
+            raise QueryScopeTooLargeError(
+                "coverage scope exceeds the owner-side partition budget",
+                details={
+                    "reason": "QUERY_RESOURCE_LIMIT",
+                    "estimated_partitions": estimated_partitions,
+                    "maximum_partitions": _MAX_COVERAGE_PARTITIONS,
+                    "suggested_filters": [
+                        "scope.trade_dates", "scope.instruments", "scope.session_filter",
+                    ],
+                },
+            )
         estimated_cells = len(targets) * (len(selected_sources) + len(requested_intervals))
         if estimated_cells > _MAX_COVERAGE_CELLS:
-            raise ResearchValidationError(
+            raise QueryScopeTooLargeError(
                 "coverage request exceeds the bounded target/interval work limit",
                 details={
                     "reason": "QUERY_RESOURCE_LIMIT",
@@ -1055,7 +1078,7 @@ class ResearchQueries:
         for definition in targets:
             for source_ref in selected_sources:
                 if time.perf_counter() > deadline:
-                    raise ResearchValidationError(
+                    raise QueryBudgetExceededError(
                         "coverage query exceeded its time budget",
                         details={"reason": "QUERY_RESOURCE_LIMIT", "limit_seconds": _QUERY_TIMEOUT_S},
                     )
@@ -1752,7 +1775,7 @@ class ResearchQueries:
             links_by_work[link["work_key"]].append(link)
         history = self._registry.get_run_work_history([run_id])
         if deadline is not None and time.perf_counter() > deadline:
-            raise ResearchValidationError(
+                    raise QueryBudgetExceededError(
                 "Run comparison lookup exceeded its time budget",
                 details={"reason": "QUERY_RESOURCE_LIMIT", "limit_seconds": _QUERY_TIMEOUT_S},
             )
@@ -1772,7 +1795,7 @@ class ResearchQueries:
             for result in results:
                 result["query_health"] = self._verify(result, True, deadline)
         if deadline is not None and time.perf_counter() > deadline:
-            raise ResearchValidationError(
+                raise QueryBudgetExceededError(
                 "Run comparison exceeded its time budget",
                 details={"reason": "QUERY_RESOURCE_LIMIT", "limit_seconds": _QUERY_TIMEOUT_S},
             )

@@ -1,0 +1,71 @@
+regime_engine:
+  schema_version: regime_engine_v1
+  enabled: true
+  algorithm: gaussian_hmm
+  feature_set_ref: real_abc_candidates@1
+  step05_run_refs:
+    - run_979612f3321f4f7da50f0eb4aedcb9c6
+  split_ref:
+    uri: file:///data/src/quant_sage/artifacts/step02/adapters/step02-02a-20261107-r3/cffex_treasury_l2-v2/research_only_split.json
+    content_hash: sha256:7d22ac6d5efa35988932cc0b5cd23723c481794913774af4c06e34c670217fb3
+    split_id: split_b5997676e0f567043a6fa8043c5b0de41a2d7c9eef1f50084775a7bfb038d71b
+  scope:
+    instruments: [T2603]
+    start: '2026-01-05T01:30:00+00:00'
+    end: '2026-01-05T03:30:00+00:00'
+  missing_dependencies: error
+  availability_mode: research_only
+  unknown_availability_policy: event_time_replay
+  features:
+    - item_id: obi_30s
+    - item_id: wobi_1m
+  sampling:
+    interval: 3s
+    grid_origin: session_start
+    alignment: backward_asof
+    max_feature_age: 5s
+    on_gap: reset
+    on_session_boundary: reset
+  normalization:
+    method: robust_z
+    baseline_window: 30m
+    min_obs: 300
+    scale_multiplier: 1.4826
+    mad_zero_policy: invalidate_changed_dimension
+    clip:
+      lower: -6
+      upper: 6
+  pca:
+    enabled_if_features_gt: 12
+    explained_variance_target: 0.85
+    max_components: 6
+  hmm:
+    n_states: 3
+    covariance_type: diag
+    n_init: 10
+    max_iter: 200
+    tol: 0.0001
+    random_seed: 42
+    min_covar: 0.001
+  transition_initialization:
+    self_transition: 0.95
+    start_probability: uniform
+  transition_confirmation:
+    probability_threshold: 0.70
+    consecutive_points: 2
+  regime_confidence:
+    uncertain_below: 0.60
+    confident_above: 0.75
+    strong_above: 0.90
+  minimum_regime_duration: 9s
+  training:
+    minimum_history_trading_days: 20
+    preferred_history_trading_days: 40
+    refit_every_trading_days: 1
+    inference_trading_days: 1
+    walk_forward: true
+    model_scope: instrument
+  on_model_unavailable: skip_day
+  quality:
+    minimum_occupancy: 0.05
+    median_duration_target: 15s

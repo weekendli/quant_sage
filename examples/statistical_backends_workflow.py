@@ -36,7 +36,7 @@ def _install(database: Path, socket: Path) -> None:
            f"{document['metric_id']}@{document['version']}", document)
           for document in metric_documents()],
         ("catalog.metric_sets.get", "catalog.metric_sets.register",
-         "basic_description@3", metric_set_document()),
+         "basic_description@4", metric_set_document()),
         *[("catalog.metric_sets.get", "catalog.metric_sets.register",
            f"{document['metric_set_id']}@{document['version']}", document)
           for document in shape_metric_set_documents()],
@@ -126,7 +126,7 @@ def main() -> None:
     study_doc = {
         "schema_version": "study_v1",
         "study_id": "real_statistical_shape_study_v3",
-        "name": "Real Step 05-B shape backend run",
+        "name": "Real Step 05-B shape backend run [Sample]",
         "objective": "Execute selected catch22 and fixed-R tsfeatures metrics.",
         "status": "active",
         "source_refs": [args.source_ref],

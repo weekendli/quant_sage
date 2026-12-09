@@ -1,0 +1,5767 @@
+{
+  "document_kind": "feature_set_selection_review",
+  "selection_version": 3,
+  "approval_status": "quarter_configuration_only_authorized",
+  "execution_status": "q1_configuration_only_not_registered_planned_submitted_or_executed",
+  "empirical_correlation_status": "not_measured",
+  "proposal_document": "../FEATURE_SET_LOW_REDUNDANCY_V1.md",
+  "feature_set_document": "treasury_low_redundancy_v1.feature_set.json",
+  "source_ref": "cffex_treasury_l2_2025_q1@1",
+  "trade_dates": [
+    "2025-01-02",
+    "2025-01-03",
+    "2025-01-06",
+    "2025-01-07",
+    "2025-01-08",
+    "2025-01-09",
+    "2025-01-10",
+    "2025-01-13",
+    "2025-01-14",
+    "2025-01-15",
+    "2025-01-16",
+    "2025-01-17",
+    "2025-01-20",
+    "2025-01-21",
+    "2025-01-22",
+    "2025-01-23",
+    "2025-01-24",
+    "2025-01-27",
+    "2025-02-05",
+    "2025-02-06",
+    "2025-02-07",
+    "2025-02-10",
+    "2025-02-11",
+    "2025-02-12",
+    "2025-02-13",
+    "2025-02-14",
+    "2025-02-17",
+    "2025-02-18",
+    "2025-02-19",
+    "2025-02-20",
+    "2025-02-21",
+    "2025-02-24",
+    "2025-02-25",
+    "2025-02-26",
+    "2025-02-27",
+    "2025-02-28",
+    "2025-03-03",
+    "2025-03-04",
+    "2025-03-05",
+    "2025-03-06",
+    "2025-03-07",
+    "2025-03-10",
+    "2025-03-11",
+    "2025-03-12",
+    "2025-03-13",
+    "2025-03-14",
+    "2025-03-17",
+    "2025-03-18",
+    "2025-03-19",
+    "2025-03-20",
+    "2025-03-21",
+    "2025-03-24",
+    "2025-03-25",
+    "2025-03-26",
+    "2025-03-27",
+    "2025-03-28",
+    "2025-03-31"
+  ],
+  "instruments": [
+    "T2503",
+    "T2506",
+    "T2509",
+    "T2512",
+    "TF2503",
+    "TF2506",
+    "TF2509",
+    "TF2512",
+    "TL2503",
+    "TL2506",
+    "TL2509",
+    "TL2512",
+    "TS2503",
+    "TS2506",
+    "TS2509",
+    "TS2512"
+  ],
+  "session_phases": [
+    "continuous_morning",
+    "continuous_afternoon"
+  ],
+  "target_item_ids": [
+    "spread_now",
+    "obi_touch_now",
+    "depth_level_now",
+    "quote_interval_now",
+    "price_move_fast",
+    "flow_fast",
+    "volume_pressure",
+    "price_dispersion",
+    "coverage_stress",
+    "obi_broad",
+    "price_move_slow",
+    "flow_slow",
+    "size_cost",
+    "obi_memory",
+    "depth_instability",
+    "activity_structure"
+  ],
+  "dependency_item_ids": [
+    "dep_obi_d5",
+    "dep_coverage_d2_q50",
+    "dep_size_cost_q50",
+    "dep_buy",
+    "dep_sell",
+    "dep_buy_reset",
+    "dep_sell_reset",
+    "dep_volume",
+    "dep_mid",
+    "dep_tick"
+  ],
+  "target_count": 16,
+  "definition_item_count": 26,
+  "target_step_counts": {
+    "3": 4,
+    "4": 8,
+    "5": 4
+  },
+  "tick_dependent_target_ids": [
+    "spread_now",
+    "price_move_fast",
+    "price_dispersion",
+    "coverage_stress",
+    "obi_broad",
+    "price_move_slow",
+    "size_cost"
+  ],
+  "tick_independent_target_ids": [
+    "obi_touch_now",
+    "depth_level_now",
+    "quote_interval_now",
+    "flow_fast",
+    "volume_pressure",
+    "flow_slow",
+    "obi_memory",
+    "depth_instability",
+    "activity_structure"
+  ],
+  "run_selection_policy": {
+    "missing_dependencies": "compute_within_allowed_steps",
+    "allowed_steps": [
+      3,
+      4,
+      5
+    ],
+    "selected_item_ids": [
+      "spread_now",
+      "obi_touch_now",
+      "depth_level_now",
+      "quote_interval_now",
+      "price_move_fast",
+      "flow_fast",
+      "volume_pressure",
+      "price_dispersion",
+      "coverage_stress",
+      "obi_broad",
+      "price_move_slow",
+      "flow_slow",
+      "size_cost",
+      "obi_memory",
+      "depth_instability",
+      "activity_structure"
+    ],
+    "note": "All 16 existing target items over Q1; compute dependencies within steps 3–5. Configuration only, no Run submitted."
+  },
+  "screening_rule": {
+    "status": "not_scheduled_for_q1_feature_generation",
+    "calibration_dates": [],
+    "observation_dates": [],
+    "details": "Compute the current fixed 16 targets and their 10 dependencies over Q1. No fit, empirical feature selection, correlation screening or holdout reassignment is requested."
+  },
+  "business_library_count": 432,
+  "business_selected_count": 8,
+  "business_not_selected_count": 424,
+  "business_selection": [
+    {
+      "factor_name": "spread_ticks__h1s",
+      "family": "F01",
+      "template_ref": "business_spread_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "KEEP_CURRENT_SPREAD_WITHOUT_WINDOW_GRID"
+    },
+    {
+      "factor_name": "obi__d0__h1s",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d0__h1s",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "EXACT_EQUIVALENCE_TO_F02_SAME_WINDOW",
+      "equivalent_catalog_factor": "obi__d0__h1s"
+    },
+    {
+      "factor_name": "obi__d1__h1s",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d1__h1s",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "obi__d2__h1s",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d2__h1s",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "obi__d3__h1s",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d3__h1s",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "obi__d5__h1s",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d5__h1s",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d0__q25__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d0__q25__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d0__q50__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d0__q50__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d0__q100__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d0__q100__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d1__q25__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d1__q25__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d1__q50__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d1__q50__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d1__q100__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d1__q100__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d2__q25__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d2__q25__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d2__q50__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d2__q50__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d2__q100__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d2__q100__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d3__q25__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d3__q25__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d3__q50__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d3__q50__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d3__q100__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d3__q100__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d5__q25__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d5__q25__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d5__q50__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d5__q50__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d5__q100__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d5__q100__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "size_spread__q25__h1s",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "fill_dist_asym__q25__h1s",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "1s",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "walk_cost_asym__q25__h1s",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "1s",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "size_spread__q50__h1s",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "fill_dist_asym__q50__h1s",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "1s",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "walk_cost_asym__q50__h1s",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "1s",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "size_spread__q100__h1s",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "fill_dist_asym__q100__h1s",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "1s",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "walk_cost_asym__q100__h1s",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "1s",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "active_flow_imb__h1s",
+      "family": "F09",
+      "template_ref": "business_active_flow_imb@3.0.0",
+      "parameters": {},
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "volume_to_depth__h1s",
+      "family": "F10",
+      "template_ref": "business_volume_to_depth@3.0.0",
+      "parameters": {},
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "mid_move_ticks__h1s",
+      "family": "F11",
+      "template_ref": "business_mid_move_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "flow_impact_eff__h1s",
+      "family": "F12",
+      "template_ref": "business_flow_impact_eff@3.0.0",
+      "parameters": {},
+      "lookback": "1s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "DERIVED_EFFICIENCY_DEFERRED_NOT_EXACT_DUPLICATE"
+    },
+    {
+      "factor_name": "spread_ticks__h3s",
+      "family": "F01",
+      "template_ref": "business_spread_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "KEEP_CURRENT_SPREAD_WITHOUT_WINDOW_GRID"
+    },
+    {
+      "factor_name": "obi__d0__h3s",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d0__h3s",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "EXACT_EQUIVALENCE_TO_F02_SAME_WINDOW",
+      "equivalent_catalog_factor": "obi__d0__h3s"
+    },
+    {
+      "factor_name": "obi__d1__h3s",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d1__h3s",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "obi__d2__h3s",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d2__h3s",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "obi__d3__h3s",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d3__h3s",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "obi__d5__h3s",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d5__h3s",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d0__q25__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d0__q25__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d0__q50__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d0__q50__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d0__q100__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d0__q100__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d1__q25__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d1__q25__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d1__q50__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d1__q50__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d1__q100__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d1__q100__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d2__q25__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d2__q25__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d2__q50__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "selected",
+      "selection_reason": "REPRESENTATIVE_COMBINATION",
+      "target_item_id": "coverage_stress"
+    },
+    {
+      "factor_name": "capacity_imb__d2__q50__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d2__q100__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d2__q100__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d3__q25__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d3__q25__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d3__q50__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d3__q50__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d3__q100__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d3__q100__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d5__q25__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d5__q25__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d5__q50__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d5__q50__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d5__q100__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d5__q100__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "size_spread__q25__h3s",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "fill_dist_asym__q25__h3s",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "3s",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "walk_cost_asym__q25__h3s",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "3s",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "size_spread__q50__h3s",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "selected",
+      "selection_reason": "REPRESENTATIVE_COMBINATION",
+      "target_item_id": "size_cost"
+    },
+    {
+      "factor_name": "fill_dist_asym__q50__h3s",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "3s",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "walk_cost_asym__q50__h3s",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "3s",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "size_spread__q100__h3s",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "fill_dist_asym__q100__h3s",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "3s",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "walk_cost_asym__q100__h3s",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "3s",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "active_flow_imb__h3s",
+      "family": "F09",
+      "template_ref": "business_active_flow_imb@3.0.0",
+      "parameters": {},
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "selected",
+      "selection_reason": "REPRESENTATIVE_COMBINATION",
+      "target_item_id": "flow_fast"
+    },
+    {
+      "factor_name": "volume_to_depth__h3s",
+      "family": "F10",
+      "template_ref": "business_volume_to_depth@3.0.0",
+      "parameters": {},
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "mid_move_ticks__h3s",
+      "family": "F11",
+      "template_ref": "business_mid_move_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "selected",
+      "selection_reason": "REPRESENTATIVE_COMBINATION",
+      "target_item_id": "price_move_fast"
+    },
+    {
+      "factor_name": "flow_impact_eff__h3s",
+      "family": "F12",
+      "template_ref": "business_flow_impact_eff@3.0.0",
+      "parameters": {},
+      "lookback": "3s",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "DERIVED_EFFICIENCY_DEFERRED_NOT_EXACT_DUPLICATE"
+    },
+    {
+      "factor_name": "spread_ticks__h1m",
+      "family": "F01",
+      "template_ref": "business_spread_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "KEEP_CURRENT_SPREAD_WITHOUT_WINDOW_GRID"
+    },
+    {
+      "factor_name": "obi__d0__h1m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d0__h1m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "EXACT_EQUIVALENCE_TO_F02_SAME_WINDOW",
+      "equivalent_catalog_factor": "obi__d0__h1m"
+    },
+    {
+      "factor_name": "obi__d1__h1m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d1__h1m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "obi__d2__h1m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d2__h1m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "obi__d3__h1m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d3__h1m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "obi__d5__h1m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "selected",
+      "selection_reason": "REPRESENTATIVE_COMBINATION",
+      "target_item_id": "obi_broad"
+    },
+    {
+      "factor_name": "wobi__d5__h1m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d0__q25__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d0__q25__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d0__q50__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d0__q50__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d0__q100__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d0__q100__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d1__q25__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d1__q25__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d1__q50__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d1__q50__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d1__q100__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d1__q100__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d2__q25__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d2__q25__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d2__q50__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d2__q50__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d2__q100__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d2__q100__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d3__q25__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d3__q25__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d3__q50__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d3__q50__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d3__q100__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d3__q100__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d5__q25__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d5__q25__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d5__q50__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d5__q50__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d5__q100__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d5__q100__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "size_spread__q25__h1m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "fill_dist_asym__q25__h1m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "1m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "walk_cost_asym__q25__h1m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "1m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "size_spread__q50__h1m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "fill_dist_asym__q50__h1m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "1m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "walk_cost_asym__q50__h1m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "1m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "size_spread__q100__h1m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "fill_dist_asym__q100__h1m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "1m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "walk_cost_asym__q100__h1m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "1m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "active_flow_imb__h1m",
+      "family": "F09",
+      "template_ref": "business_active_flow_imb@3.0.0",
+      "parameters": {},
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "volume_to_depth__h1m",
+      "family": "F10",
+      "template_ref": "business_volume_to_depth@3.0.0",
+      "parameters": {},
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "selected",
+      "selection_reason": "REPRESENTATIVE_COMBINATION",
+      "target_item_id": "volume_pressure"
+    },
+    {
+      "factor_name": "mid_move_ticks__h1m",
+      "family": "F11",
+      "template_ref": "business_mid_move_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "flow_impact_eff__h1m",
+      "family": "F12",
+      "template_ref": "business_flow_impact_eff@3.0.0",
+      "parameters": {},
+      "lookback": "1m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "DERIVED_EFFICIENCY_DEFERRED_NOT_EXACT_DUPLICATE"
+    },
+    {
+      "factor_name": "spread_ticks__h5m",
+      "family": "F01",
+      "template_ref": "business_spread_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "KEEP_CURRENT_SPREAD_WITHOUT_WINDOW_GRID"
+    },
+    {
+      "factor_name": "obi__d0__h5m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d0__h5m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "EXACT_EQUIVALENCE_TO_F02_SAME_WINDOW",
+      "equivalent_catalog_factor": "obi__d0__h5m"
+    },
+    {
+      "factor_name": "obi__d1__h5m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d1__h5m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "obi__d2__h5m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d2__h5m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "obi__d3__h5m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d3__h5m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "obi__d5__h5m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d5__h5m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d0__q25__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d0__q25__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d0__q50__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d0__q50__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d0__q100__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d0__q100__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d1__q25__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d1__q25__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d1__q50__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d1__q50__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d1__q100__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d1__q100__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d2__q25__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d2__q25__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d2__q50__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d2__q50__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d2__q100__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d2__q100__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d3__q25__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d3__q25__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d3__q50__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d3__q50__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d3__q100__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d3__q100__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d5__q25__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d5__q25__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d5__q50__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d5__q50__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d5__q100__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d5__q100__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "size_spread__q25__h5m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "fill_dist_asym__q25__h5m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "5m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "walk_cost_asym__q25__h5m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "5m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "size_spread__q50__h5m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "fill_dist_asym__q50__h5m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "5m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "walk_cost_asym__q50__h5m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "5m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "size_spread__q100__h5m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "fill_dist_asym__q100__h5m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "5m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "walk_cost_asym__q100__h5m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "5m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "active_flow_imb__h5m",
+      "family": "F09",
+      "template_ref": "business_active_flow_imb@3.0.0",
+      "parameters": {},
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "selected",
+      "selection_reason": "REPRESENTATIVE_COMBINATION",
+      "target_item_id": "flow_slow"
+    },
+    {
+      "factor_name": "volume_to_depth__h5m",
+      "family": "F10",
+      "template_ref": "business_volume_to_depth@3.0.0",
+      "parameters": {},
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "mid_move_ticks__h5m",
+      "family": "F11",
+      "template_ref": "business_mid_move_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "selected",
+      "selection_reason": "REPRESENTATIVE_COMBINATION",
+      "target_item_id": "price_move_slow"
+    },
+    {
+      "factor_name": "flow_impact_eff__h5m",
+      "family": "F12",
+      "template_ref": "business_flow_impact_eff@3.0.0",
+      "parameters": {},
+      "lookback": "5m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "DERIVED_EFFICIENCY_DEFERRED_NOT_EXACT_DUPLICATE"
+    },
+    {
+      "factor_name": "spread_ticks__h10m",
+      "family": "F01",
+      "template_ref": "business_spread_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "KEEP_CURRENT_SPREAD_WITHOUT_WINDOW_GRID"
+    },
+    {
+      "factor_name": "obi__d0__h10m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d0__h10m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "EXACT_EQUIVALENCE_TO_F02_SAME_WINDOW",
+      "equivalent_catalog_factor": "obi__d0__h10m"
+    },
+    {
+      "factor_name": "obi__d1__h10m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d1__h10m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "obi__d2__h10m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d2__h10m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "obi__d3__h10m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d3__h10m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "obi__d5__h10m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d5__h10m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d0__q25__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d0__q25__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d0__q50__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d0__q50__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d0__q100__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d0__q100__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d1__q25__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d1__q25__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d1__q50__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d1__q50__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d1__q100__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d1__q100__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d2__q25__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d2__q25__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d2__q50__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d2__q50__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d2__q100__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d2__q100__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d3__q25__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d3__q25__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d3__q50__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d3__q50__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d3__q100__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d3__q100__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d5__q25__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d5__q25__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d5__q50__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d5__q50__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d5__q100__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d5__q100__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "size_spread__q25__h10m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "fill_dist_asym__q25__h10m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "10m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "walk_cost_asym__q25__h10m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "10m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "size_spread__q50__h10m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "fill_dist_asym__q50__h10m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "10m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "walk_cost_asym__q50__h10m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "10m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "size_spread__q100__h10m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "fill_dist_asym__q100__h10m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "10m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "walk_cost_asym__q100__h10m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "10m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "active_flow_imb__h10m",
+      "family": "F09",
+      "template_ref": "business_active_flow_imb@3.0.0",
+      "parameters": {},
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "volume_to_depth__h10m",
+      "family": "F10",
+      "template_ref": "business_volume_to_depth@3.0.0",
+      "parameters": {},
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "mid_move_ticks__h10m",
+      "family": "F11",
+      "template_ref": "business_mid_move_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "flow_impact_eff__h10m",
+      "family": "F12",
+      "template_ref": "business_flow_impact_eff@3.0.0",
+      "parameters": {},
+      "lookback": "10m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "DERIVED_EFFICIENCY_DEFERRED_NOT_EXACT_DUPLICATE"
+    },
+    {
+      "factor_name": "spread_ticks__h15m",
+      "family": "F01",
+      "template_ref": "business_spread_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "KEEP_CURRENT_SPREAD_WITHOUT_WINDOW_GRID"
+    },
+    {
+      "factor_name": "obi__d0__h15m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d0__h15m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "EXACT_EQUIVALENCE_TO_F02_SAME_WINDOW",
+      "equivalent_catalog_factor": "obi__d0__h15m"
+    },
+    {
+      "factor_name": "obi__d1__h15m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d1__h15m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "obi__d2__h15m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d2__h15m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "obi__d3__h15m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d3__h15m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "obi__d5__h15m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d5__h15m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d0__q25__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d0__q25__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d0__q50__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d0__q50__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d0__q100__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d0__q100__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d1__q25__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d1__q25__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d1__q50__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d1__q50__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d1__q100__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d1__q100__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d2__q25__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d2__q25__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d2__q50__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d2__q50__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d2__q100__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d2__q100__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d3__q25__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d3__q25__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d3__q50__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d3__q50__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d3__q100__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d3__q100__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d5__q25__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d5__q25__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d5__q50__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d5__q50__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d5__q100__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d5__q100__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "size_spread__q25__h15m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "fill_dist_asym__q25__h15m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "15m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "walk_cost_asym__q25__h15m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "15m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "size_spread__q50__h15m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "fill_dist_asym__q50__h15m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "15m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "walk_cost_asym__q50__h15m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "15m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "size_spread__q100__h15m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "fill_dist_asym__q100__h15m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "15m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "walk_cost_asym__q100__h15m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "15m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "active_flow_imb__h15m",
+      "family": "F09",
+      "template_ref": "business_active_flow_imb@3.0.0",
+      "parameters": {},
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "volume_to_depth__h15m",
+      "family": "F10",
+      "template_ref": "business_volume_to_depth@3.0.0",
+      "parameters": {},
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "mid_move_ticks__h15m",
+      "family": "F11",
+      "template_ref": "business_mid_move_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "flow_impact_eff__h15m",
+      "family": "F12",
+      "template_ref": "business_flow_impact_eff@3.0.0",
+      "parameters": {},
+      "lookback": "15m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "DERIVED_EFFICIENCY_DEFERRED_NOT_EXACT_DUPLICATE"
+    },
+    {
+      "factor_name": "spread_ticks__h30m",
+      "family": "F01",
+      "template_ref": "business_spread_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "KEEP_CURRENT_SPREAD_WITHOUT_WINDOW_GRID"
+    },
+    {
+      "factor_name": "obi__d0__h30m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d0__h30m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "EXACT_EQUIVALENCE_TO_F02_SAME_WINDOW",
+      "equivalent_catalog_factor": "obi__d0__h30m"
+    },
+    {
+      "factor_name": "obi__d1__h30m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d1__h30m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "obi__d2__h30m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d2__h30m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "obi__d3__h30m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d3__h30m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "obi__d5__h30m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d5__h30m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d0__q25__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d0__q25__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d0__q50__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d0__q50__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d0__q100__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d0__q100__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d1__q25__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d1__q25__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d1__q50__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d1__q50__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d1__q100__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d1__q100__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d2__q25__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d2__q25__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d2__q50__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d2__q50__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d2__q100__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d2__q100__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d3__q25__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d3__q25__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d3__q50__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d3__q50__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d3__q100__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d3__q100__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d5__q25__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d5__q25__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d5__q50__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d5__q50__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d5__q100__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d5__q100__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "size_spread__q25__h30m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "fill_dist_asym__q25__h30m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "30m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "walk_cost_asym__q25__h30m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "30m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "size_spread__q50__h30m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "fill_dist_asym__q50__h30m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "30m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "walk_cost_asym__q50__h30m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "30m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "size_spread__q100__h30m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "fill_dist_asym__q100__h30m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "30m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "walk_cost_asym__q100__h30m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "30m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "active_flow_imb__h30m",
+      "family": "F09",
+      "template_ref": "business_active_flow_imb@3.0.0",
+      "parameters": {},
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "volume_to_depth__h30m",
+      "family": "F10",
+      "template_ref": "business_volume_to_depth@3.0.0",
+      "parameters": {},
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "mid_move_ticks__h30m",
+      "family": "F11",
+      "template_ref": "business_mid_move_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "flow_impact_eff__h30m",
+      "family": "F12",
+      "template_ref": "business_flow_impact_eff@3.0.0",
+      "parameters": {},
+      "lookback": "30m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "DERIVED_EFFICIENCY_DEFERRED_NOT_EXACT_DUPLICATE"
+    },
+    {
+      "factor_name": "spread_ticks__h60m",
+      "family": "F01",
+      "template_ref": "business_spread_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "KEEP_CURRENT_SPREAD_WITHOUT_WINDOW_GRID"
+    },
+    {
+      "factor_name": "obi__d0__h60m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d0__h60m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "EXACT_EQUIVALENCE_TO_F02_SAME_WINDOW",
+      "equivalent_catalog_factor": "obi__d0__h60m"
+    },
+    {
+      "factor_name": "obi__d1__h60m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d1__h60m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "obi__d2__h60m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d2__h60m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "obi__d3__h60m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d3__h60m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "obi__d5__h60m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "wobi__d5__h60m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "WEIGHTED_OBI_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d0__q25__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d0__q25__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d0__q50__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d0__q50__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d0__q100__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d0__q100__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d1__q25__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d1__q25__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d1__q50__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d1__q50__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d1__q100__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d1__q100__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d2__q25__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d2__q25__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d2__q50__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d2__q50__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d2__q100__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d2__q100__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d3__q25__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d3__q25__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d3__q50__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d3__q50__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d3__q100__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d3__q100__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d5__q25__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d5__q25__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d5__q50__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d5__q50__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "min_coverage__d5__q100__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "capacity_imb__d5__q100__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "CAPPED_IMBALANCE_NOT_IN_FIRST_SEARCH"
+    },
+    {
+      "factor_name": "size_spread__q25__h60m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "fill_dist_asym__q25__h60m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "60m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "walk_cost_asym__q25__h60m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "60m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "size_spread__q50__h60m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "fill_dist_asym__q50__h60m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "60m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "walk_cost_asym__q50__h60m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "60m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "size_spread__q100__h60m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "fill_dist_asym__q100__h60m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "60m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "walk_cost_asym__q100__h60m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "60m",
+      "status": "pending_semantics",
+      "selection_status": "not_selected",
+      "selection_reason": "PENDING_AGGREGATION_SEMANTICS"
+    },
+    {
+      "factor_name": "active_flow_imb__h60m",
+      "family": "F09",
+      "template_ref": "business_active_flow_imb@3.0.0",
+      "parameters": {},
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "volume_to_depth__h60m",
+      "family": "F10",
+      "template_ref": "business_volume_to_depth@3.0.0",
+      "parameters": {},
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "mid_move_ticks__h60m",
+      "family": "F11",
+      "template_ref": "business_mid_move_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "SPACE_SIZE_LOOKBACK_GRID_REDUCTION"
+    },
+    {
+      "factor_name": "flow_impact_eff__h60m",
+      "family": "F12",
+      "template_ref": "business_flow_impact_eff@3.0.0",
+      "parameters": {},
+      "lookback": "60m",
+      "status": "ready",
+      "selection_status": "not_selected",
+      "selection_reason": "DERIVED_EFFICIENCY_DEFERRED_NOT_EXACT_DUPLICATE"
+    }
+  ],
+  "static_validation": {
+    "draft_schema": "passed",
+    "template_parameter_and_role_checks": "passed",
+    "statistical_input_whitelist": "passed",
+    "acyclic_complete_dependency_closure": "passed",
+    "tick_requirement_propagation": "passed",
+    "unique_catalog_mapping": "8_selected_424_not_selected",
+    "registry_registration": "not_performed_for_q1_source_or_study",
+    "freeze": "reuse_existing_treasury_low_redundancy_v1@2_without_recipe_changes",
+    "feature_computation": "not_performed",
+    "correlation_screening": "not_performed",
+    "quarter_configuration": "source_study_featureset_request_schemas_cross_references_and_tick_date_coverage_passed"
+  },
+  "scope_approval_status": "full_2025_q1_all_actual_contracts_confirmed_by_user",
+  "metadata_preflight": {
+    "user_file": "configs/reference/cffex_market_metadata_2025.json",
+    "user_file_sha256": "sha256:74d6f2fca4eb46e06f0ad24cebec20bab7e507fc971f6ba5e5e02168b9d3fc0e",
+    "scoped_metadata_ref": {
+      "uri": "file:///data/src/quant_sage/configs/research/treasury_2025_q1/market_metadata.json",
+      "content_hash": "sha256:2f6e972429bc00ed3f3b3cd019f00191660655d1410e06a8a44b70b770b11f8d"
+    },
+    "schema_and_target_coverage": "passed_on_all_682_configured_contract_date_partitions_without_quote_scan",
+    "positive_bid_ask_grid_check": "not_performed_for_q1",
+    "historical_scope": "2025_01_01_inclusive_to_2025_04_01_exclusive",
+    "provenance": "user_supplied_not_independently_verified_official_history",
+    "datasource_binding_status": "configured_in_local_source_document_not_registered"
+  },
+  "execution_preflight": {
+    "status": "configuration_only_no_planner_or_run_invoked",
+    "instrument_date_partitions": 682,
+    "continuous_session_scopes": 1362,
+    "definition_nodes": 26,
+    "rough_work_units_before_planner_merging": 35412,
+    "proposed_planner_budget": {
+      "max_work_units": 40000,
+      "max_partitions": 800,
+      "max_concurrent_jobs": 1
+    },
+    "note": "Metadata-only upper estimate, not an executed plan or runtime estimate. Budgets are planner limits, not OS CPU/memory limits."
+  },
+  "base_source_ref": "cffex_treasury_l2_full79@2",
+  "feature_set_ref": "treasury_low_redundancy_v1@2",
+  "study_id": "treasury_2025_q1_low_redundancy",
+  "study_revision": 1,
+  "creation_receipt": null,
+  "previous_configuration": {
+    "source_ref": "cffex_treasury_l2_20250106_20250115@1",
+    "study_id": "treasury_2025_3plus5_low_redundancy",
+    "study_revision": 2,
+    "creation_receipt": "../../artifacts/research/studies/treasury_2025_3plus5/creation_receipt.r2.json",
+    "selection_snapshot": "../../artifacts/research/studies/treasury_2025_3plus5/selection.snapshot.json",
+    "note": "Previously registered eight-day configuration remains unchanged."
+  },
+  "configuration_document": "../../configs/research/treasury_2025_q1/configuration.json",
+  "run_request_document": "../../configs/research/treasury_2025_q1/run_request.all.json",
+  "scope": {
+    "instruments": [
+      "T2503",
+      "T2506",
+      "T2509",
+      "T2512",
+      "TF2503",
+      "TF2506",
+      "TF2509",
+      "TF2512",
+      "TL2503",
+      "TL2506",
+      "TL2509",
+      "TL2512",
+      "TS2503",
+      "TS2506",
+      "TS2509",
+      "TS2512"
+    ],
+    "start": "2025-01-01T00:00:00+08:00",
+    "end": "2025-04-01T00:00:00+08:00",
+    "session_filter": [
+      "CN_STOCK:2025-01-02:continuous_afternoon",
+      "CN_STOCK:2025-01-02:continuous_morning",
+      "CN_STOCK:2025-01-03:continuous_afternoon",
+      "CN_STOCK:2025-01-03:continuous_morning",
+      "CN_STOCK:2025-01-06:continuous_afternoon",
+      "CN_STOCK:2025-01-06:continuous_morning",
+      "CN_STOCK:2025-01-07:continuous_afternoon",
+      "CN_STOCK:2025-01-07:continuous_morning",
+      "CN_STOCK:2025-01-08:continuous_afternoon",
+      "CN_STOCK:2025-01-08:continuous_morning",
+      "CN_STOCK:2025-01-09:continuous_afternoon",
+      "CN_STOCK:2025-01-09:continuous_morning",
+      "CN_STOCK:2025-01-10:continuous_afternoon",
+      "CN_STOCK:2025-01-10:continuous_morning",
+      "CN_STOCK:2025-01-13:continuous_afternoon",
+      "CN_STOCK:2025-01-13:continuous_morning",
+      "CN_STOCK:2025-01-14:continuous_afternoon",
+      "CN_STOCK:2025-01-14:continuous_morning",
+      "CN_STOCK:2025-01-15:continuous_afternoon",
+      "CN_STOCK:2025-01-15:continuous_morning",
+      "CN_STOCK:2025-01-16:continuous_afternoon",
+      "CN_STOCK:2025-01-16:continuous_morning",
+      "CN_STOCK:2025-01-17:continuous_afternoon",
+      "CN_STOCK:2025-01-17:continuous_morning",
+      "CN_STOCK:2025-01-20:continuous_afternoon",
+      "CN_STOCK:2025-01-20:continuous_morning",
+      "CN_STOCK:2025-01-21:continuous_afternoon",
+      "CN_STOCK:2025-01-21:continuous_morning",
+      "CN_STOCK:2025-01-22:continuous_afternoon",
+      "CN_STOCK:2025-01-22:continuous_morning",
+      "CN_STOCK:2025-01-23:continuous_afternoon",
+      "CN_STOCK:2025-01-23:continuous_morning",
+      "CN_STOCK:2025-01-24:continuous_afternoon",
+      "CN_STOCK:2025-01-24:continuous_morning",
+      "CN_STOCK:2025-01-27:continuous_afternoon",
+      "CN_STOCK:2025-01-27:continuous_morning",
+      "CN_STOCK:2025-02-05:continuous_afternoon",
+      "CN_STOCK:2025-02-05:continuous_morning",
+      "CN_STOCK:2025-02-06:continuous_afternoon",
+      "CN_STOCK:2025-02-06:continuous_morning",
+      "CN_STOCK:2025-02-07:continuous_afternoon",
+      "CN_STOCK:2025-02-07:continuous_morning",
+      "CN_STOCK:2025-02-10:continuous_afternoon",
+      "CN_STOCK:2025-02-10:continuous_morning",
+      "CN_STOCK:2025-02-11:continuous_afternoon",
+      "CN_STOCK:2025-02-11:continuous_morning",
+      "CN_STOCK:2025-02-12:continuous_afternoon",
+      "CN_STOCK:2025-02-12:continuous_morning",
+      "CN_STOCK:2025-02-13:continuous_afternoon",
+      "CN_STOCK:2025-02-13:continuous_morning",
+      "CN_STOCK:2025-02-14:continuous_afternoon",
+      "CN_STOCK:2025-02-14:continuous_morning",
+      "CN_STOCK:2025-02-17:continuous_afternoon",
+      "CN_STOCK:2025-02-17:continuous_morning",
+      "CN_STOCK:2025-02-18:continuous_afternoon",
+      "CN_STOCK:2025-02-18:continuous_morning",
+      "CN_STOCK:2025-02-19:continuous_afternoon",
+      "CN_STOCK:2025-02-19:continuous_morning",
+      "CN_STOCK:2025-02-20:continuous_afternoon",
+      "CN_STOCK:2025-02-20:continuous_morning",
+      "CN_STOCK:2025-02-21:continuous_afternoon",
+      "CN_STOCK:2025-02-21:continuous_morning",
+      "CN_STOCK:2025-02-24:continuous_afternoon",
+      "CN_STOCK:2025-02-24:continuous_morning",
+      "CN_STOCK:2025-02-25:continuous_afternoon",
+      "CN_STOCK:2025-02-25:continuous_morning",
+      "CN_STOCK:2025-02-26:continuous_afternoon",
+      "CN_STOCK:2025-02-26:continuous_morning",
+      "CN_STOCK:2025-02-27:continuous_afternoon",
+      "CN_STOCK:2025-02-27:continuous_morning",
+      "CN_STOCK:2025-02-28:continuous_afternoon",
+      "CN_STOCK:2025-02-28:continuous_morning",
+      "CN_STOCK:2025-03-03:continuous_afternoon",
+      "CN_STOCK:2025-03-03:continuous_morning",
+      "CN_STOCK:2025-03-04:continuous_afternoon",
+      "CN_STOCK:2025-03-04:continuous_morning",
+      "CN_STOCK:2025-03-05:continuous_afternoon",
+      "CN_STOCK:2025-03-05:continuous_morning",
+      "CN_STOCK:2025-03-06:continuous_afternoon",
+      "CN_STOCK:2025-03-06:continuous_morning",
+      "CN_STOCK:2025-03-07:continuous_afternoon",
+      "CN_STOCK:2025-03-07:continuous_morning",
+      "CN_STOCK:2025-03-10:continuous_afternoon",
+      "CN_STOCK:2025-03-10:continuous_morning",
+      "CN_STOCK:2025-03-11:continuous_afternoon",
+      "CN_STOCK:2025-03-11:continuous_morning",
+      "CN_STOCK:2025-03-12:continuous_afternoon",
+      "CN_STOCK:2025-03-12:continuous_morning",
+      "CN_STOCK:2025-03-13:continuous_afternoon",
+      "CN_STOCK:2025-03-13:continuous_morning",
+      "CN_STOCK:2025-03-14:continuous_afternoon",
+      "CN_STOCK:2025-03-14:continuous_morning",
+      "CN_STOCK:2025-03-17:continuous_afternoon",
+      "CN_STOCK:2025-03-17:continuous_morning",
+      "CN_STOCK:2025-03-18:continuous_afternoon",
+      "CN_STOCK:2025-03-18:continuous_morning",
+      "CN_STOCK:2025-03-19:continuous_afternoon",
+      "CN_STOCK:2025-03-19:continuous_morning",
+      "CN_STOCK:2025-03-20:continuous_afternoon",
+      "CN_STOCK:2025-03-20:continuous_morning",
+      "CN_STOCK:2025-03-21:continuous_afternoon",
+      "CN_STOCK:2025-03-21:continuous_morning",
+      "CN_STOCK:2025-03-24:continuous_afternoon",
+      "CN_STOCK:2025-03-24:continuous_morning",
+      "CN_STOCK:2025-03-25:continuous_afternoon",
+      "CN_STOCK:2025-03-25:continuous_morning",
+      "CN_STOCK:2025-03-26:continuous_afternoon",
+      "CN_STOCK:2025-03-26:continuous_morning",
+      "CN_STOCK:2025-03-27:continuous_afternoon",
+      "CN_STOCK:2025-03-27:continuous_morning",
+      "CN_STOCK:2025-03-28:continuous_afternoon",
+      "CN_STOCK:2025-03-28:continuous_morning",
+      "CN_STOCK:2025-03-31:continuous_afternoon",
+      "CN_STOCK:2025-03-31:continuous_morning"
+    ]
+  },
+  "previous_screening_rule": {
+    "status": "proposed_not_executed",
+    "calibration_dates": [
+      "2025-01-06",
+      "2025-01-07",
+      "2025-01-08"
+    ],
+    "observation_dates": [
+      "2025-01-09",
+      "2025-01-10",
+      "2025-01-13",
+      "2025-01-14",
+      "2025-01-15"
+    ],
+    "per_contract": true,
+    "correlation_grid": "1m",
+    "asof_max_age": "5s",
+    "min_valid_coverage": 0.8,
+    "near_constant_top_value_share": 0.99,
+    "min_pair_observations": 300,
+    "min_pair_days": 2,
+    "min_daily_pair_observations": 100,
+    "absolute_spearman_conflict_threshold": 0.85,
+    "absolute_pearson_diagnostic_threshold": 0.9,
+    "selection": "greedy_by_target_item_ids_order_against_every_retained_item",
+    "unknown_pair_policy": "not_evidence_of_low_correlation",
+    "details": "See proposal for contract/day conflict union and common-set eligibility."
+  }
+}

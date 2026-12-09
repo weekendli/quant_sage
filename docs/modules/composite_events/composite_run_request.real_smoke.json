@@ -1,0 +1,33 @@
+{
+  "schema_version": "composite_run_request_v1",
+  "config_ref": {
+    "uri": "file:///data/src/quant_sage/docs/steps/06_event_detector/composite_real_base/composite_holding_1h.yaml",
+    "content_hash": "sha256:d41933b625b614a5fefe1c577403a889fe76778eeee31c37db63b94bfa16098f"
+  },
+  "request_key": "composite-real-background-smoke-v1",
+  "created_by": {
+    "kind": "agent",
+    "id": "composite-scheduling"
+  },
+  "execution_context": {
+    "source_refs": [
+      "cffex_treasury_l2_2025_q1@1"
+    ],
+    "split_ref": {
+      "uri": "file:///data/src/quant_sage/configs/research/treasury_2025_q1/split_all.json",
+      "content_hash": "sha256:18e899dcb2d986a73c8ad2217ebec22a231759403bdd60dd4a0af73064aba2b3",
+      "split_id": "treasury_2025_q1_research_v1"
+    },
+    "scope": {
+      "instruments": [
+        "T2503"
+      ],
+      "start": "2025-01-02T01:30:00Z",
+      "end": "2025-01-02T03:30:00Z",
+      "session_filter": [
+        "CN_STOCK:2025-01-02:continuous_morning"
+      ]
+    }
+  },
+  "runtime_options": {}
+}

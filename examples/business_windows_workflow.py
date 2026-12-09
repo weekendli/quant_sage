@@ -140,7 +140,7 @@ def main() -> None:
     study_doc = {
         "schema_version": "study_v1",
         "study_id": "real_business_window_study",
-        "name": "Real Step 04-A business windows",
+        "name": "Real Step 04-A business windows [Sample]",
         "objective": "Compute selected ready business windows.",
         "status": "active",
         "source_refs": [args.source_ref],

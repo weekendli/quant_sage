@@ -247,7 +247,7 @@ def _study_document(source_ref: str) -> dict[str, Any]:
     return {
         "schema_version": "study_v1",
         "study_id": STUDY_ID,
-        "name": "Real Step 02-05 A/B/C acceptance",
+        "name": "Real Step 02-05 A/B/C acceptance [Sample]",
         "objective": "Validate selected ready features, reviews, expansion and reuse.",
         "status": "active",
         "source_refs": [source_ref],

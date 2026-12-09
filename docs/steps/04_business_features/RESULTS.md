@@ -67,3 +67,56 @@ Next increment: **05-A sampling / complete statistical windows / base descriptio
 - Real F1/F2 evidence: wide Run `run_635ace3d11df4da0aad6e276e8dccb01`, narrow `run_60eb1d5c9d2a46248cec398514485bfa`, and statistical downstream `run_d3fd495cf0ba42f7931e9e771621499d`. Full suite: 344 passed; targeted: 144 passed; Ruff passed.
 
 See [remediation verification](../../acceptance/2026-11-08/REMEDIATION_VERIFICATION.md).
+
+## T04: A1/A3/A4/A5 operator remediation — 2026-11-08
+
+**Status: COMPLETE for Step 04's A1/A3/A4/A5 scope and independently verified
+in V. Step 04 remains PARTIAL only at F07/F08 and metadata/full-delivery boundaries.**
+
+- Published `quantsage_business_windows@3.0.0` / `business_windows_v3`,
+  formula `gov_bond_l2_business_windows@3`, and
+  `business_window_audit_v3`. The new audit adds explicit `count_basis`.
+- F09/F11/F12 now merge the nominal `(t-L,t]` relevant gap evidence with each
+  actual endpoint-to-nominal-start bridge `(m,t-L]`. Evidence is field-, identity-
+  and boundary-filtered, deduplicated and retained in the audit. A same-time
+  value/gap conflict fails conservatively.
+- Cumulative reset checks now start at each actual cumulative endpoint. A reset
+  before an already established endpoint baseline does not block forever, while
+  a reset after the endpoint or in the nominal window still yields
+  `WINDOW_RESET`.
+- F10 is `dimensionless`; F12 is `ticks`; F12 epsilon is `dimensionless`.
+- New F12 requires exactly `buy, sell, buy_reset, sell_reset, depth, mid, tick`.
+  Interval volume was removed from its template roles/units, recipe closure,
+  execution reads and gap fields. F10 retains its own volume dependency.
+- F12 audit counts are window-depth observations with
+  `count_basis=window_depth_observations`; final-value non-nullness is not used
+  as `n_valid`.
+- Completed v2 business audit artifacts remain readable through a retained v2
+  validator. The v2 executable is not retained: missing-cache recomputation of a
+  frozen v2 definition is blocked with
+  `UNSUPPORTED_IMPLEMENTATION_VERSION`, while completed historical results remain
+  queryable. A v3 result does not reuse v2 cache entries and repeated v3 requests
+  reuse the exact v3 result.
+
+Verification:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 /data/src/research/.venv/bin/python -B -m pytest -q \
+  -p no:cacheprovider --basetemp=/tmp/qs-feature-operator-remediation-step04-targeted2 \
+  tests/test_l2_primitives.py tests/test_business_windows.py \
+  tests/test_feature_operator_remediation_step04.py tests/test_acceptance_remediation.py \
+  tests/test_feature_sets.py tests/test_run_planner.py \
+  tests/test_research_execution.py tests/test_research_queries.py
+# 138 passed in 22.71s
+```
+
+The new test file covers F09/F11/F12 bridge gaps, point/closed-open boundaries,
+same-time conflicts, warning-only and identity isolation, reset recovery,
+field-scoped control cases, F10 volume retention, F12 three volume-input
+controls, depth-count audit semantics, seven-role freeze closure, v2 audit
+read compatibility, a synthetic v3 F12 execution/cache cycle and explicit v2
+recomputation rejection.
+
+Limits remain: A2 belongs to Step 05; F07/F08 aggregation stays pending; verified
+tick metadata is still absent; no 2025-01-06 through 2025-01-10 research Run was
+submitted; user confirmation of the FeatureSet is still required.

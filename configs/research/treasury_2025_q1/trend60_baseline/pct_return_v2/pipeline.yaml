@@ -1,0 +1,175 @@
+schema_version: trend60_baseline_pipeline_v1
+workspace: /data/src/quant_sage/artifacts/research/trend60_pct_return_v2
+study_id: treasury_2025_q1_trend60_supported_v1
+feature_set_ref: treasury_trend60_pct_return_v2@1
+source_file: ../source.json
+study_file: study.json
+feature_set_file: feature_set.json
+split_ref:
+  uri: file:///data/src/quant_sage/configs/research/treasury_2025_q1/trend60_baseline/split.walk_forward.json
+  content_hash: sha256:5d65139b748a6d4802ae60f552397e1076123d839ad4901d0cbf05aa6f4f5497
+  split_id: treasury_2025_q1_trend60_walk_forward_v1
+request_files:
+- requests/T2506.json
+- requests/T2509.json
+- requests/T2503.json
+- requests/T2512.json
+- requests/TF2506.json
+- requests/TF2509.json
+- requests/TF2503.json
+- requests/TF2512.json
+- requests/TL2506.json
+- requests/TL2509.json
+- requests/TL2503.json
+- requests/TL2512.json
+- requests/TS2506.json
+- requests/TS2509.json
+- requests/TS2503.json
+- requests/TS2512.json
+regime_parameters:
+  schema_version: regime_engine_v1
+  enabled: true
+  algorithm: gaussian_hmm
+  missing_dependencies: error
+  availability_mode: research_only
+  unknown_availability_policy: event_time_replay
+  features:
+  - item_id: price_move_30m
+  - item_id: price_move_15m
+  - item_id: price_move_dispersion_15m
+  - item_id: depth_median_5m
+  - item_id: depth_iqr_15m
+  - item_id: obi_broad_mean_5m
+  - item_id: positive_move_share_15m
+  - item_id: mid_return_pct_30m
+    normalization: identity
+  sampling:
+    interval: 1m
+    grid_origin: session_start
+    alignment: backward_asof
+    max_feature_age: 5s
+    on_gap: reset
+    on_session_boundary: reset
+  normalization:
+    method: robust_z
+    baseline_window: 60m
+    min_obs: 30
+    scale_multiplier: 1.4826
+    mad_zero_policy: invalidate_changed_dimension
+    clip:
+      lower: -6
+      upper: 6
+  pca:
+    enabled_if_features_gt: 12
+    explained_variance_target: 0.85
+    max_components: 6
+  hmm:
+    n_states: 3
+    covariance_type: diag
+    n_init: 10
+    max_iter: 200
+    tol: 0.0001
+    random_seed: 42
+    min_covar: 0.001
+  transition_initialization:
+    self_transition: 0.95
+    start_probability: uniform
+  transition_confirmation:
+    probability_threshold: 0.7
+    consecutive_points: 3
+  minimum_regime_duration: 5m
+  training:
+    minimum_history_trading_days: 20
+    preferred_history_trading_days: 40
+    refit_every_trading_days: 1
+    inference_trading_days: 1
+    walk_forward: true
+    model_scope: instrument
+  on_model_unavailable: skip_day
+  quality:
+    minimum_occupancy: 0.05
+    median_duration_target: 5m
+execution_authorization:
+  stages:
+  - 3
+  - 4
+  - 5
+  - 7
+  mode: prepare_configuration_only_until_execution_requested
+  scope: Q1 actual contracts; independent instrument models; no future labels
+original_cohorts:
+- instrument: T2506
+  original_group: T_2506_2509
+  original_run_id: run_945f47c2594e46be9093a79457b7a495
+- instrument: T2509
+  original_group: T_2506_2509
+  original_run_id: run_945f47c2594e46be9093a79457b7a495
+- instrument: T2503
+  original_group: T_2503
+  original_run_id: run_bfdc7761e66c46c7aeed22b68c5a5fc0
+- instrument: T2512
+  original_group: T_2512
+  original_run_id: run_1e79f059d5744a9e86ba35cb74891319
+- instrument: TF2506
+  original_group: TF_2506_2509
+  original_run_id: run_b7d8694030f64651b43ba1d3eae0e85b
+- instrument: TF2509
+  original_group: TF_2506_2509
+  original_run_id: run_b7d8694030f64651b43ba1d3eae0e85b
+- instrument: TF2503
+  original_group: TF_2503
+  original_run_id: run_2809683e91ca4c05aaff78d3633f2d69
+- instrument: TF2512
+  original_group: TF_2512
+  original_run_id: run_69afff6b2bf348f7b673aedfbc25dd8c
+- instrument: TL2506
+  original_group: TL_2506_2509
+  original_run_id: run_e6113a0627344daa899c14527c71d729
+- instrument: TL2509
+  original_group: TL_2506_2509
+  original_run_id: run_e6113a0627344daa899c14527c71d729
+- instrument: TL2503
+  original_group: TL_2503
+  original_run_id: run_88733f15a4b6490f9f5f0ffae74a066e
+- instrument: TL2512
+  original_group: TL_2512
+  original_run_id: run_3f26f4e836fc4108b196d2ca879f50d2
+- instrument: TS2506
+  original_group: TS_2506_2509
+  original_run_id: run_c3875a754d88442fae53afcbe4165e0d
+- instrument: TS2509
+  original_group: TS_2506_2509
+  original_run_id: run_c3875a754d88442fae53afcbe4165e0d
+- instrument: TS2503
+  original_group: TS_2503
+  original_run_id: run_a75de22d95c54bd2927f1cf64e1fda27
+- instrument: TS2512
+  original_group: TS_2512
+  original_run_id: run_a4194bc65d8d47ff94ab3c7fb0de417a
+missing_operators:
+- path_efficiency_30m
+- depth_relative_iqr_15m
+- range_position_30m
+input_hashes:
+  study.json: sha256:08617b6f08c1fda86aa142db5bc73aef8ebd8a11364f53ffb5c1180b9a854e49
+  feature_set.json: sha256:3a22978d00bb45904e1a28e5aa28d4ba028bead57ffa10cdeedff99245ab131c
+  requests/T2506.json: sha256:ba21ebb66f85e20dc5fd234bf90d0f7c7987b1f5aeedf5c5e742673d78c74a31
+  requests/T2509.json: sha256:486f5d2a1de8ce573645d78b58e060c9aecb9df38ab07e50c26dbaf116c5452d
+  requests/T2503.json: sha256:86c91d3f0292765e766c45663058969b68be7016851a8da932ebeda3863719f9
+  requests/T2512.json: sha256:780343c6abec3e99efad62eadd8adef2faafe68ffd67847b4158cbf0776b1b98
+  requests/TF2506.json: sha256:fac790ccdf8727f19a7e6e5abcd874c5940030e93e54a78ae8aa378aa040b2fc
+  requests/TF2509.json: sha256:c5b25b5a724db29c46812307e02205227533846ea36bd74ae9374e77b8ae9fd2
+  requests/TF2503.json: sha256:dc4c3cb696b7e3a4ecec541b0465d02487896b1102855bf2ed5e0ecdca171008
+  requests/TF2512.json: sha256:942895927214550cf5e3d3315c9629a5170eb07e0c8861f887150b7e384f87da
+  requests/TL2506.json: sha256:504f6fb8963de1b4b80460126c20a0b766d0f35ae1fcc1e1091b424ba764092c
+  requests/TL2509.json: sha256:2494dbeec4111b0721791ab73afbf8ee35022832ca011803cc6228e1f3319d93
+  requests/TL2503.json: sha256:2c1115916de2042a6f4ddba261e378c0fbad7e1373cf91486141b523b8f49ede
+  requests/TL2512.json: sha256:bb43083f66789e295e00ac4e3460eb19bc0c4b0697d10ff2542f1e12cfe75b19
+  requests/TS2506.json: sha256:8678f927af7d3f579899687a355afb0d7352a6ea6c4733560a7a87038c92900d
+  requests/TS2509.json: sha256:4fe6b6d32c0dad5ac5ed615642582a3dbbf54921ade06738685ca88a7fc0a754
+  requests/TS2503.json: sha256:085e8cab8dfe0f5945325729b95686151200b0bfdcdf45639679e8a1fdd78d43
+  requests/TS2512.json: sha256:830f2a0bfbc71fbd0fb064e5855730b0b458a022671264d4d2f70370db9a8334
+  ../source.json: sha256:2f6d25ae349b0ca4feb9c1332eaa351ce64ef651fc833ada4e28fa6328b1d395
+  ../access_policy.json: sha256:a1abc70899523741f75ce81866542ad9bd72e83c5809bd428081da5840d9a84e
+  ../data_source_manifest.json: sha256:089ab0e5593cfb9bd122667cd119ac9871729d6394a5ca2be97bda54b05904e3
+  ../split.walk_forward.json: sha256:5d65139b748a6d4802ae60f552397e1076123d839ad4901d0cbf05aa6f4f5497

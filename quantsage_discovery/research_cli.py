@@ -140,12 +140,117 @@ def add_research_parser(subparsers: argparse._SubParsersAction) -> argparse.Argu
         run = run_actions.add_parser(action)
         _rpc_options(run)
         run.add_argument("run_id")
+    run_list = run_actions.add_parser("list")
+    _rpc_options(run_list)
+    run_list.add_argument(
+        "--task-kind",
+        choices=(
+            "feature", "event", "composite", "phenomenon",
+            "falsification", "all",
+        ),
+        default="feature",
+    )
+    run_list.add_argument("--offset", type=int, default=0)
+    run_list.add_argument("--limit", type=int, default=100)
+    run_list.add_argument("--cursor")
     run_compare = run_actions.add_parser("compare")
     _rpc_options(run_compare)
     run_compare.add_argument("left_run_id")
     run_compare.add_argument("right_run_id")
     run_compare.add_argument("--input", help="comparison scope JSON file or - for stdin")
     run_compare.add_argument("--no-verify", action="store_true")
+
+    events = resources.add_parser(
+        "events", help="validate, submit, execute, and inspect typed Event Runs",
+    )
+    event_actions = events.add_subparsers(dest="event_action", required=True)
+    for action in ("validate", "submit"):
+        event = event_actions.add_parser(action)
+        _rpc_options(event)
+        event.add_argument(
+            "--input", required=True,
+            help="event_run_request_v1 JSON file or - for stdin",
+        )
+    for action in ("execute", "resume", "get"):
+        event = event_actions.add_parser(action)
+        _rpc_options(event)
+        event.add_argument("run_id")
+    event_list = event_actions.add_parser("list")
+    _rpc_options(event_list)
+    event_list.add_argument("--offset", type=int, default=0)
+    event_list.add_argument("--limit", type=int, default=100)
+
+    composites = resources.add_parser(
+        "composites",
+        help="validate, submit, execute, and inspect confirmed Composite Runs",
+    )
+    composite_actions = composites.add_subparsers(
+        dest="composite_action", required=True,
+    )
+    for action in ("validate", "submit"):
+        composite = composite_actions.add_parser(action)
+        _rpc_options(composite)
+        composite.add_argument(
+            "--input",
+            required=True,
+            help="composite_run_request_v1 JSON file or - for stdin",
+        )
+    for action in ("execute", "resume", "get"):
+        composite = composite_actions.add_parser(action)
+        _rpc_options(composite)
+        composite.add_argument("run_id")
+    composite_list = composite_actions.add_parser("list")
+    _rpc_options(composite_list)
+    composite_list.add_argument("--offset", type=int, default=0)
+    composite_list.add_argument("--limit", type=int, default=100)
+
+    phenomena = resources.add_parser(
+        "phenomena",
+        help="validate, submit, execute, and inspect phenomenon Runs",
+    )
+    phenomenon_actions = phenomena.add_subparsers(
+        dest="phenomenon_action", required=True,
+    )
+    for action in ("validate", "submit"):
+        phenomenon = phenomenon_actions.add_parser(action)
+        _rpc_options(phenomenon)
+        phenomenon.add_argument(
+            "--input",
+            required=True,
+            help="phenomenon_run_request_v1 JSON file or - for stdin",
+        )
+    for action in ("execute", "resume", "get"):
+        phenomenon = phenomenon_actions.add_parser(action)
+        _rpc_options(phenomenon)
+        phenomenon.add_argument("run_id")
+    phenomenon_list = phenomenon_actions.add_parser("list")
+    _rpc_options(phenomenon_list)
+    phenomenon_list.add_argument("--offset", type=int, default=0)
+    phenomenon_list.add_argument("--limit", type=int, default=100)
+
+    falsifications = resources.add_parser(
+        "falsifications",
+        help="validate, submit, execute, and inspect falsification Runs",
+    )
+    falsification_actions = falsifications.add_subparsers(
+        dest="falsification_action", required=True,
+    )
+    for action in ("validate", "submit"):
+        falsification = falsification_actions.add_parser(action)
+        _rpc_options(falsification)
+        falsification.add_argument(
+            "--input",
+            required=True,
+            help="falsification_run_request_v1 JSON file or - for stdin",
+        )
+    for action in ("execute", "resume", "get"):
+        falsification = falsification_actions.add_parser(action)
+        _rpc_options(falsification)
+        falsification.add_argument("run_id")
+    falsification_list = falsification_actions.add_parser("list")
+    _rpc_options(falsification_list)
+    falsification_list.add_argument("--offset", type=int, default=0)
+    falsification_list.add_argument("--limit", type=int, default=100)
 
     results = resources.add_parser("results", help="list FeatureResults or read bounded rows")
     result_actions = results.add_subparsers(dest="result_action", required=True)
@@ -265,10 +370,70 @@ def _request(args: argparse.Namespace) -> tuple[str, dict[str, Any]]:
             return "runs.submit", params
         if args.run_action in {"execute", "resume", "get"}:
             return f"runs.{args.run_action}", {"run_id": args.run_id}
+        if args.run_action == "list":
+            params = {
+                "task_kind": args.task_kind,
+                "offset": args.offset,
+                "limit": args.limit,
+            }
+            if args.cursor is not None:
+                params["cursor"] = args.cursor
+            return "runs.list", params
         scope = _read_input(args.input, optional=True)
         return "runs.compare", {
             "left_run_id": args.left_run_id, "right_run_id": args.right_run_id,
             "scope": scope or None, "verify": not args.no_verify,
+        }
+    if resource == "events":
+        if args.event_action in {"validate", "submit"}:
+            return f"events.{args.event_action}", {"request": _read_input(args.input)}
+        if args.event_action == "list":
+            return "runs.list", {
+                "task_kind": "event",
+                "offset": args.offset,
+                "limit": args.limit,
+            }
+        return f"runs.{args.event_action}", {"run_id": args.run_id}
+    if resource == "composites":
+        if args.composite_action in {"validate", "submit"}:
+            return (
+                f"composites.{args.composite_action}",
+                {"request": _read_input(args.input)},
+            )
+        if args.composite_action == "list":
+            return "runs.list", {
+                "task_kind": "composite",
+                "offset": args.offset,
+                "limit": args.limit,
+            }
+        return f"runs.{args.composite_action}", {"run_id": args.run_id}
+    if resource == "phenomena":
+        if args.phenomenon_action in {"validate", "submit"}:
+            return (
+                f"phenomena.{args.phenomenon_action}",
+                {"request": _read_input(args.input)},
+            )
+        if args.phenomenon_action == "list":
+            return "runs.list", {
+                "task_kind": "phenomenon",
+                "offset": args.offset,
+                "limit": args.limit,
+            }
+        return f"runs.{args.phenomenon_action}", {"run_id": args.run_id}
+    if resource == "falsifications":
+        if args.falsification_action in {"validate", "submit"}:
+            return (
+                f"falsifications.{args.falsification_action}",
+                {"request": _read_input(args.input)},
+            )
+        if args.falsification_action == "list":
+            return "runs.list", {
+                "task_kind": "falsification",
+                "offset": args.offset,
+                "limit": args.limit,
+            }
+        return f"runs.{args.falsification_action}", {
+            "run_id": args.run_id,
         }
     if resource == "results":
         if args.result_action == "list":

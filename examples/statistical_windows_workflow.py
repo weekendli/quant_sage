@@ -28,7 +28,7 @@ def _install(database: Path, socket: Path) -> None:
            f"{document['metric_id']}@{document['version']}", document)
           for document in metric_documents()],
         ("catalog.metric_sets.get", "catalog.metric_sets.register",
-         "basic_description@3", metric_set_document()),
+         "basic_description@4", metric_set_document()),
     ]
     for get_method, register_method, ref, document in resources:
         try:
@@ -109,7 +109,7 @@ def main() -> None:
         })
     study_doc = {
         "schema_version": "study_v1", "study_id": "real_statistical_window_study_v2",
-        "name": "Real Step 05-A primitive profile",
+        "name": "Real Step 05-A primitive profile [Sample]",
         "objective": "Compute selected 05-A descriptions without Step 04.",
         "status": "active", "source_refs": [args.source_ref],
         "feature_set_refs": ["real_statistical_windows@2"], "backlog": [],

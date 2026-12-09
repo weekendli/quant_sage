@@ -1,0 +1,42 @@
+event_engine:
+  schema_version: event_engine_v1
+  enabled: true
+  feature_set_ref: remediation_windows@1
+  input_run_refs:
+    - run_a1d9ee0637cd41679924b0eccd26f538
+  split_ref:
+    uri: file:///data/src/quant_sage/artifacts/step02/adapters/step02-02a-20261107-r3/cffex_treasury_l2-v2/research_only_split.json
+    content_hash: sha256:7d22ac6d5efa35988932cc0b5cd23723c481794913774af4c06e34c670217fb3
+    split_id: split_b5997676e0f567043a6fa8043c5b0de41a2d7c9eef1f50084775a7bfb038d71b
+  scope:
+    instruments: [TS2606]
+    start: '2026-06-12T01:30:00+00:00'
+    end: '2026-06-12T01:40:00+00:00'
+  missing_dependencies: error
+  availability_mode: research_only
+  unknown_availability_policy: event_time_replay
+  sampling:
+    interval: 1s
+    grid_origin: session_start
+    alignment: backward_asof
+    max_feature_age: 5s
+    on_gap: reset
+    on_session_boundary: reset
+  robust_z:
+    baseline_window: 5m
+    min_obs: 100
+    scale: MAD
+    scale_multiplier: 1.4826
+    event_threshold: 3.0
+    strong_event_threshold: 4.0
+    mad_zero_policy: discrete_change
+  cusum:
+    input: robust_z
+    k: 0.5
+    h: 5.0
+    reset_threshold: 0.5
+    reset_duration: 3s
+  items:
+    - item_id: obi_primitive
+      direction: two_sided
+      detectors: [robust_z, cusum]

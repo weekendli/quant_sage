@@ -1,0 +1,13 @@
+{
+  "schema_version": "access_policy_v1",
+  "access_policy_id": "treasury_2025_q1_spectral_research",
+  "allowed_uses": [
+    "research"
+  ],
+  "split_refs": [
+    {
+      "uri": "file:///data/src/quant_sage/configs/research/treasury_2025_q1_spectral/split.json",
+      "content_hash": "sha256:5ca502e8f8ba677e5ebcb515182c75e789a92f8ebb9034a1bd9d7b5e62da80aa"
+    }
+  ]
+}
