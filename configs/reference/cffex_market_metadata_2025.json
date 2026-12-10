@@ -1,0 +1,45 @@
+
+{
+  "metadata_id": "cffex_user_metadata",
+  "version": 1,
+  "provided_by": {
+    "kind": "human",
+    "id": "user"
+  },
+  "source": "CFFEX official treasury futures contract specifications and listing dates",
+  "units": {
+    "price_unit": "CNY per 100 CNY face value",
+    "size_unit": "contract",
+    "turnover_unit": "CNY"
+  },
+  "tick_rules": [
+    {
+      "product": "T",
+      "valid_from": "2015-03-20",
+      "valid_to": null,
+      "tick_size": "0.005",
+      "unit": "quoted_price_unit"
+    },
+    {
+      "product": "TF",
+      "valid_from": "2013-09-06",
+      "valid_to": null,
+      "tick_size": "0.005",
+      "unit": "quoted_price_unit"
+    },
+    {
+      "product": "TS",
+      "valid_from": "2018-08-17",
+      "valid_to": null,
+      "tick_size": "0.002",
+      "unit": "quoted_price_unit"
+    },
+    {
+      "product": "TL",
+      "valid_from": "2023-04-21",
+      "valid_to": null,
+      "tick_size": "0.01",
+      "unit": "quoted_price_unit"
+    }
+  ]
+}

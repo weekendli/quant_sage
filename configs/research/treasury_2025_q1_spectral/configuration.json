@@ -1,0 +1,32 @@
+{
+  "schema_version": "treasury_spectral_study_bundle_v1",
+  "study_id": "treasury_2025_q1_spectral_v1",
+  "status": "configuration_only",
+  "study_file": "study.json",
+  "feature_set_file": "feature_set.json",
+  "spectral_features_file": "features.json",
+  "split_file": "split.json",
+  "input_request_file": "run_request.inputs.json",
+  "source_document_ref": {
+    "uri": "file:///data/src/quant_sage/configs/research/treasury_2025_q1_spectral/source.json",
+    "content_hash": "sha256:8d124e0dfead987cc32ea02b5165b2c9a2d37750418cc24bce9bd1eedc7c7cab"
+  },
+  "workspace": "/data/src/quant_sage/artifacts/research/treasury_2025_q1_spectral_v1",
+  "execution": {
+    "registered": false,
+    "submitted": false,
+    "computation_executed": false,
+    "full_spectral_execution_supported": false,
+    "input_request_scope": "Step03 primitives only, not a complete PSD run"
+  },
+  "input_hashes": {
+    "access_policy.json": "sha256:3dcc5f32c4761ec174187019a2416822cd987bcb35b9faa2bc48cd710cf051d5",
+    "data_source_manifest.json": "sha256:bc2cf2fa726512905fca97dde496ef5490c2d14457a120a8466365a79bb1c3dc",
+    "feature_set.json": "sha256:f67b69ffecf0f45397b0505a0353d01516818bdd38320df9422aa089815bfcdb",
+    "features.json": "sha256:105007fbada5c820359ce993c9a72ce46432a34974e59e48096e27d544efd407",
+    "run_request.inputs.json": "sha256:6cc6c3ddeb853890fc8218186f73805ed7328a1b3782a6ae1f7d4a9dfc09418e",
+    "source.json": "sha256:8d124e0dfead987cc32ea02b5165b2c9a2d37750418cc24bce9bd1eedc7c7cab",
+    "split.json": "sha256:5ca502e8f8ba677e5ebcb515182c75e789a92f8ebb9034a1bd9d7b5e62da80aa",
+    "study.json": "sha256:bcd4285a3149894331cd98c9ac36b74febed9e687387022aa4b526bdef5a270e"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "discovery_cube": {
+    "schema_version": "discovery_cube_v1",
+    "enabled": true,
+    "hypothesis_registry_ref": {
+      "artifact_id": "art_6dd7cb000c2c8b32256c558224f573413e5748abd2eac9046cb421bc2a5c32d1",
+      "artifact_type": "hypothesis_registry",
+      "schema_version": "hypothesis_registry_v1",
+      "uri": "file:///tmp/quantsage-step09-real-r5Uzej/runs/run_hypothesis_f4ab61137fcf7860a600c326b50841a2/stages/stage_hypothesis_f4ab61137fcf7860a600c326b50841a2/artifacts/registry/payload",
+      "content_hash": "sha256:6dd7cb000c2c8b32256c558224f573413e5748abd2eac9046cb421bc2a5c32d1",
+      "manifest_uri": "file:///tmp/quantsage-step09-real-r5Uzej/runs/run_hypothesis_f4ab61137fcf7860a600c326b50841a2/stages/stage_hypothesis_f4ab61137fcf7860a600c326b50841a2/artifacts/registry/manifest.json",
+      "run_id": "run_hypothesis_f4ab61137fcf7860a600c326b50841a2",
+      "stage_run_id": "stage_hypothesis_f4ab61137fcf7860a600c326b50841a2",
+      "stage_name": "hypothesis_generation",
+      "stage_version": "hypothesis_generation_v1",
+      "row_count": 2,
+      "time_min": "2025-01-02T01:30:00.400000+00:00",
+      "time_max": "2025-01-02T03:29:59.400000+00:00"
+    },
+    "split_ref": {
+      "uri": "file:///data/src/quant_sage/configs/research/treasury_2025_q1/split_all.json",
+      "content_hash": "sha256:18e899dcb2d986a73c8ad2217ebec22a231759403bdd60dd4a0af73064aba2b3",
+      "split_id": "treasury_2025_q1_research_v1"
+    },
+    "discovery_dataset_id": "t2503-2025-01-02-morning-real-v1",
+    "search_family_id": "t2503-depth-price-cube-family-v1",
+    "evaluation_mode": "plan_only",
+    "discovery_scope": {
+      "instruments": [
+        "T2503"
+      ],
+      "start": "2025-01-02T01:30:00Z",
+      "end": "2025-01-02T03:30:00Z",
+      "session_filter": [
+        "CN_STOCK:2025-01-02:continuous_morning"
+      ]
+    },
+    "features": [
+      {
+        "feature_id": "depth_level_now",
+        "ref": "art_c7146033e63678f3e240b73c70627bfe826942d8a067c4e655ad39349c54dd56"
+      },
+      {
+        "feature_id": "price_move_fast",
+        "ref": "art_f39849b137a1037c797c62e8417b923ed41fcd865f4fc66c5c877ea51ffb74a1"
+      }
+    ],
+    "conditions": [
+      {
+        "condition_id": "session_bucket",
+        "ref": "control:session_bucket@1"
+      },
+      {
+        "condition_id": "recent_volatility",
+        "ref": "context:recent_volatility@1"
+      }
+    ],
+    "horizons": [
+      {
+        "basis": "clock_time",
+        "size": "1m"
+      },
+      {
+        "basis": "clock_time",
+        "size": "5m"
+      },
+      {
+        "basis": "clock_time",
+        "size": "30m"
+      }
+    ],
+    "resource_budget": {
+      "max_cells": 8,
+      "max_cells_per_hypothesis": 4,
+      "max_series_rows": 5000000,
+      "max_bootstrap_iterations": 500
+    },
+    "minimum_samples": 20,
+    "minimum_days": 2,
+    "seed": 42,
+    "metric": "difference_in_conditional_mean",
+    "control_definition": "condition_false_same_session_nearest",
+    "availability_mode": "research_only",
+    "missing_dependencies": "error"
+  }
+}

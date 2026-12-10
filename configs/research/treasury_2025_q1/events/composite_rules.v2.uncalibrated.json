@@ -1,0 +1,350 @@
+{
+  "schema_version": "treasury_composite_event_rules_v2",
+  "status": "user_confirmed_frozen_uncalibrated",
+  "executable": false,
+  "parameters_calibrated": false,
+  "future_outcomes_used": false,
+  "supersedes_design_reference": "composite_rules.proposed.json",
+  "implementation_requirement": "A new composite executor and its tests are required; not accepted by event_engine_v1 CLI.",
+  "profiles": {
+    "fast": {
+      "grid": "1s",
+      "default_end_persistence": "1s",
+      "minimum_valid_grids_for_nonzero_confirmation": 2,
+      "role": "Microstructure mechanism research; not a holding-period prescription."
+    },
+    "holding_1h": {
+      "grid": "10s",
+      "holding_horizon_metadata": "60m",
+      "default_end_persistence": "1m",
+      "minimum_valid_grids_for_nonzero_confirmation": 2,
+      "role": "Primary recommended profile for the current hour-holding research."
+    }
+  },
+  "input_binding": {
+    "feature_set_ref": "treasury_low_redundancy_v1@2",
+    "upstream_run_manifest": "../execution_runs/manifest.json",
+    "base_detector_configs": [
+      "core_1s.yaml",
+      "statistics_5s.yaml",
+      "structure_30s.yaml"
+    ],
+    "maximum_feature_age": "5s",
+    "optional_context_age_overrides": {
+      "price_dispersion": "6s",
+      "activity_structure": "35s"
+    },
+    "all_selected_value_audit_and_detector_refs_must_be_frozen": true,
+    "do_not_mix_baselines_from_different_detector_profiles": true,
+    "profile_note": "Use one frozen complete base evidence set per run. Composite grid can downsample that causal stream; this does not change the base detector baseline. To use holding_1h base detectors instead, freeze a distinct identity and add the missing fast-price evidence explicitly. No silent mixture."
+  },
+  "state_machine": {
+    "key": [
+      "instrument_id",
+      "session_id",
+      "split_id",
+      "rule_type",
+      "subtype",
+      "direction",
+      "rule_version",
+      "base_detector_identity"
+    ],
+    "candidate_start": "First grid when the full profile-specific predicate is true.",
+    "confirmation": "Predicate valid and true on every grid; t - candidate_start >= configured duration. Zero-duration price-impact triggers use their base episode onset.",
+    "confirmation_grid_example": "3s at1s grid needs t=0,1,2,3 (4 valid points);3m at10s grid needs19 valid points, not18.",
+    "event_start": "Confirmation grid; candidate_start is retained separately. No backfill.",
+    "same_predicate_stays_true": "One episode; repeated true grids update evidence only.",
+    "natural_end": "Full predicate false continuously for profile.default_end_persistence; record end at confirmation of ending, plus first_false_time.",
+    "direction_change": "A valid opposite predicate immediately ends the old directional episode with direction_changed; start a fresh candidate whose confirmation must be completed.",
+    "rearm": "After natural end or direction change; no additional arbitrary cooldown.",
+    "invalid_input": "Cancel candidate/end timer; right-censor open episode, clear composite state; never count invalid as false or flat. Parent recovery associations censored as applicable.",
+    "session_split_gap": "Reset; no cross-boundary aggregation.",
+    "scope_and_chunk": "Keep full authorized causal state/checkpoint across publishing scopes and ordinary chunks. Carry-in IDs persist; only new starts count in rates.",
+    "source_evidence": "Reconstruct active base episodes from chronological triggers/scores and as-of updates; never consult final future end/peak/duration to decide historical activity."
+  },
+  "rules": [
+    {
+      "type": "directional_pressure",
+      "required_inputs": [
+        "obi_touch_now",
+        "obi_broad"
+      ],
+      "optional_context": [
+        "price_move_fast",
+        "price_move_slow"
+      ],
+      "condition": {
+        "fast": {
+          "buy": {
+            "primary": "obi_touch_now >= 0.5",
+            "opposition_veto": "obi_broad <= -0.2"
+          },
+          "sell": "sign-symmetric"
+        },
+        "holding_1h": {
+          "buy": {
+            "primary": "obi_broad >= 0.3",
+            "opposition_veto": "obi_touch_now <= -0.5"
+          },
+          "sell": "sign-symmetric"
+        }
+      },
+      "confirmation": {
+        "fast": "3s",
+        "holding_1h": "3m"
+      },
+      "require_base_anomaly": false,
+      "annotations": [
+        "Whether a same-direction base point/shift/discrete event exists as of now.",
+        "Raw imbalance direction and change relative to baseline are different fields.",
+        "Price response is context, not required; otherwise divergence candidates disappear."
+      ]
+    },
+    {
+      "type": "liquidity_contraction",
+      "required_inputs": [
+        "depth_level_now",
+        "coverage_stress",
+        "size_cost",
+        "spread_now"
+      ],
+      "optional_context": [],
+      "evidence_groups": {
+        "capacity": [
+          "depth_level_now:lower",
+          "coverage_stress:lower"
+        ],
+        "cost": [
+          "size_cost:upper",
+          "spread_now:upper"
+        ]
+      },
+      "minimum_evidence_groups": 2,
+      "minimum_items_per_group": 1,
+      "evidence_condition": "For each supporting item, a configured-direction point/discrete trigger in the trailing coincidence window OR an active same-direction CUSUM episode reconstructed only from evidence available by t. All counted current inputs remain valid. At least one capacity and one cost item must support every confirmation grid.",
+      "supporting_items_may_change_within_group": true,
+      "initial_parent_contributors": "At first confirmation grid freeze the supporting item IDs; snapshot their baseline values from the first candidate grid.",
+      "coincidence_window": {
+        "fast": "3s",
+        "holding_1h": "1m"
+      },
+      "confirmation": {
+        "fast": "3s",
+        "holding_1h": "1m"
+      },
+      "missing_group_policy": "unknown_not_no_contraction",
+      "reference_snapshot": "At first candidate grid save pre-current-point baseline median/MAD for all four required items. At confirmation select parent contributors from current support; use their already frozen first-candidate references, never a later baseline."
+    },
+    {
+      "type": "price_impact",
+      "required_inputs": [
+        "price_move_fast"
+      ],
+      "optional_context": [
+        "price_move_slow",
+        "price_dispersion"
+      ],
+      "trigger": "First configured-direction point shock or directional discrete change in the chronological base event stream; a base CUSUM-only shift is a separate persistent-price-shift subtype, not proof of a sharp shock.",
+      "confirmation": {
+        "fast": "0s",
+        "holding_1h": "0s"
+      },
+      "episode_policy": "Keep base_episode_id/direction as member evidence; derive a distinct composite ID from rule version/profile/base episode ID. Publish once per base episode at the first composite grid at or after its evidence is available. Retain original base trigger time separately; never backfill composite confirmation.",
+      "optional_followup": {
+        "type": "price_impact_persistence_confirmation",
+        "confirmation": {
+          "fast": "3s",
+          "holding_1h": "1m"
+        },
+        "condition": "After an impact episode start, same-signed price_move_slow with abs(value)>=1 tick fast / >=2 ticks holding_1h continuously.",
+        "maximum_wait": {
+          "fast": "1m",
+          "holding_1h": "10m"
+        },
+        "future_dependency": "The follow-up is declared only when confirmed; never backfill the original impact label."
+      }
+    },
+    {
+      "type": "pressure_price_divergence_proxy",
+      "required_inputs": [
+        "obi_touch_now",
+        "obi_broad",
+        "price_move_fast",
+        "price_move_slow"
+      ],
+      "optional_context": [],
+      "condition": {
+        "fast": {
+          "buy": "obi_touch_now >= 0.5 AND price_move_fast <= 0 ticks",
+          "sell": "obi_touch_now <= -0.5 AND price_move_fast >= 0 ticks"
+        },
+        "holding_1h": {
+          "buy": "obi_broad >= 0.3 AND price_move_slow <= 0 ticks",
+          "sell": "obi_broad <= -0.3 AND price_move_slow >= 0 ticks"
+        }
+      },
+      "confirmation": {
+        "fast": "3s",
+        "holding_1h": "3m"
+      },
+      "interpretation": "Book-pressure/price divergence only, not verified trade absorption. Negative price response is included, so record flat/opposed response as separate annotations.",
+      "minimum_price_condition": "Use raw signed displacement, not absence of a point flag."
+    },
+    {
+      "type": "visible_liquidity_recovery_proxy",
+      "required_inputs": [
+        "depth_level_now",
+        "coverage_stress",
+        "size_cost",
+        "spread_now"
+      ],
+      "optional_context": [],
+      "parent": "Most recently confirmed unresolved liquidity_contraction in the same instrument/session/split and profile; at most one active parent association.",
+      "maximum_parent_age": {
+        "fast": "10m",
+        "holding_1h": "30m"
+      },
+      "required_recovered_groups": [
+        "capacity",
+        "cost"
+      ],
+      "eligible_items": "Only original parent-contributing item IDs, not previously healthy non-contributors.",
+      "thresholds": {
+        "parent_lower_stress_item": "current value >= frozen median - 1 * 1.4826 * frozen MAD",
+        "parent_upper_stress_item": "current value <= frozen median + 1 * 1.4826 * frozen MAD",
+        "zero_mad": "Reach frozen median or healthier side; no epsilon."
+      },
+      "confirmation": {
+        "fast": "3s",
+        "holding_1h": "2m"
+      },
+      "not_recovered_if": "Any original contributor currently has valid same-direction stress evidence; invalid original contributors make recovery unknown.",
+      "episode_policy": "Publish one recovery confirmation per parent; mark parent resolved. Expiry is expired_unresolved, never a successful recovery. Gap/session/split closes association as censored."
+    },
+    {
+      "type": "activity_change",
+      "required_inputs": [
+        "quote_interval_now"
+      ],
+      "optional_context": [
+        "activity_structure"
+      ],
+      "condition": "Faster: valid lower point/discrete evidence or active lower CUSUM; slower: upper symmetric. Maintain the signed condition on every confirmation grid; a single recent trigger alone is insufficient.",
+      "confirmation": {
+        "fast": "3s",
+        "holding_1h": "2m"
+      },
+      "context_max_age": {
+        "activity_structure": "35s"
+      },
+      "interpretation": "Snapshot update tempo only, not order-arrival rate or verified trading volume. Slow shape context does not veto the primary condition."
+    },
+    {
+      "type": "cross_scale_divergence",
+      "required_inputs": [
+        "obi_touch_now",
+        "obi_broad",
+        "price_move_fast",
+        "price_move_slow"
+      ],
+      "optional_context": [],
+      "subtypes": [
+        {
+          "name": "book_space_and_time_divergence",
+          "condition": "Opposite nonzero signs of touch and broad OBI, abs(each)>=0.2.",
+          "note": "Depth space and lookback both differ; do not attribute solely to book depth."
+        },
+        {
+          "name": "price_horizon_divergence",
+          "condition": {
+            "fast": "Opposite signs of fast and slow displacement, abs(each)>=1 tick.",
+            "holding_1h": "Opposite signs; abs(fast)>=1 tick AND abs(slow)>=2 ticks."
+          },
+          "note": "This is 3s-versus5m divergence, not yet 5m-versus30m trend reversal."
+        }
+      ],
+      "confirmation": {
+        "fast": "3s",
+        "holding_1h": "3m"
+      },
+      "episode_policy": "Separate subtype/direction IDs; do not collapse book and price divergences into one event."
+    }
+  ],
+  "evidence_and_output": {
+    "confidence": null,
+    "do_not_multiply_correlated_probabilities": true,
+    "columns": [
+      "composite_event_id",
+      "rule_version",
+      "profile",
+      "instrument_id",
+      "session_id",
+      "split_id",
+      "candidate_start",
+      "confirmed_time",
+      "event_time",
+      "available_time",
+      "detected_time",
+      "end_time",
+      "first_false_time",
+      "censor_time",
+      "end_reason",
+      "direction",
+      "subtype",
+      "parent_event_id",
+      "member_evidence_refs",
+      "current_supporting_items",
+      "frozen_baseline_refs",
+      "raw_levels",
+      "deviation_directions",
+      "quality_flags",
+      "step7_asof_ref"
+    ],
+    "research_replay": "Unknown source/audit availability propagates. detected_time/derived available_time stay null; do not pretend the replay grid is real availability."
+  },
+  "step7_join": {
+    "required_for_base_composite": false,
+    "join": "Latest same-instrument state already confirmed and available as of composite confirmation; keep model/state refs.",
+    "unknown_state": "Leave trend-relative labels null; do not block base event.",
+    "forbidden": [
+      "future smoothing",
+      "later confirmed state backfill",
+      "unnamed state index interpreted automatically as up/down"
+    ]
+  },
+  "volume_extensions": {
+    "enabled": false,
+    "item_ids": [
+      "flow_fast",
+      "flow_slow",
+      "volume_pressure"
+    ],
+    "reason": "Keep isolated until volume semantics are verified; no silent use as OFI or trade absorption."
+  },
+  "multiday": {
+    "cross_day_aggregation_enabled": false,
+    "in_scope": false,
+    "reason": "User explicitly deferred cross-day events; no cross-day implementation in this version."
+  },
+  "decision_status": {
+    "mechanical_rules": "User confirmed existing-contract missingness, causal clocks, IDs, scope and end/recovery semantics for implementation without further per-rule approval.",
+    "numeric_thresholds": "User accepted the current values as an uncalibrated first baseline, not empirical calibration.",
+    "strategy_trade_decisions": "No order/position/entry/exit policy implemented by these event definitions."
+  },
+  "rule_version": "2.0.0-uncalibrated",
+  "primary_profile": "holding_1h",
+  "comparison_profiles": [
+    "fast"
+  ],
+  "execution_status": "not_implemented_not_executed",
+  "configuration_freeze": "Parameter/rule specification only. Actual input artifacts must be separately frozen at execution.",
+  "implementation_scope": {
+    "composite_executor_authorized_by_confirmed_rules": true,
+    "requires_implementation_and_tests": true,
+    "flow_extensions_enabled": false,
+    "cross_day_events_enabled": false,
+    "automatic_calibration_enabled": false,
+    "future_outcome_features_enabled": false,
+    "task_submission_performed": false
+  }
+}

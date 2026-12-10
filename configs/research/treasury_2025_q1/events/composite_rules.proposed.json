@@ -1,0 +1,99 @@
+{
+  "schema_version": "treasury_composite_event_proposal_v1",
+  "status": "design_only_not_supported_by_event_engine_v1",
+  "executable": false,
+  "parameters_calibrated": false,
+  "rules": [
+    {
+      "type": "directional_pressure",
+      "inputs": [
+        "obi_touch_now",
+        "obi_broad"
+      ],
+      "rule": "Publish signed point/shift/discrete evidence separately for touch and broad. Keep raw OBI sign separately from deviation sign.",
+      "flow_extension": [
+        "flow_fast",
+        "flow_slow"
+      ]
+    },
+    {
+      "type": "liquidity_contraction",
+      "inputs": [
+        "depth_level_now",
+        "coverage_stress",
+        "size_cost",
+        "spread_now"
+      ],
+      "rule": "At least two distinct items trigger in their stress directions within trailing 3s; latest evidence for all counted items remains valid.",
+      "directions": {
+        "depth_level_now": "lower",
+        "coverage_stress": "lower",
+        "size_cost": "upper",
+        "spread_now": "upper"
+      }
+    },
+    {
+      "type": "price_impact",
+      "inputs": [
+        "price_move_fast",
+        "price_move_slow",
+        "price_dispersion"
+      ],
+      "rule": "Signed fast price shock/shift is the primary event. Slow move and dispersion are context. An acceleration label requires an additional historical change rule; not implemented."
+    },
+    {
+      "type": "pressure_price_divergence_proxy",
+      "inputs": [
+        "obi_touch_now",
+        "price_move_fast"
+      ],
+      "rule": "Buy case: raw OBI >= 0.5 and fast price move <= 0 ticks continuously for 3s; sell case symmetric. Confirm only at end of persistence. Call this book-pressure divergence, not verified trade absorption."
+    },
+    {
+      "type": "visible_liquidity_recovery_proxy",
+      "inputs": [
+        "depth_level_now",
+        "coverage_stress",
+        "size_cost",
+        "spread_now"
+      ],
+      "rule": "Requires an earlier contraction. Freeze each contributing item baseline median/MAD immediately before contraction. At least two original contributors return to the healthy side of median +/- 1 robust scale continuously for 3s, all valid. Zero-scale reference requires reaching its median. Confirm at recovery time; retain parent event ID. This does not prove replenishment by new orders."
+    },
+    {
+      "type": "activity_change",
+      "inputs": [
+        "quote_interval_now",
+        "activity_structure"
+      ],
+      "rule": "Interarrival lower shock/shift = faster updates; upper = slower. Activity structure is separate slow context, not directional volume.",
+      "flow_extension": [
+        "volume_pressure"
+      ]
+    },
+    {
+      "type": "cross_scale_divergence",
+      "inputs": [
+        "obi_touch_now",
+        "obi_broad",
+        "price_move_fast",
+        "price_move_slow"
+      ],
+      "rule": "Book case: touch/broad opposite signs with abs(each)>=0.2 for 3s. Price case: fast/slow opposite signs with abs(each)>=1 tick for 3s. Publish separately; broad OBI differs in both depth and lookback, so do not attribute divergence solely to depth.",
+      "flow_extension": [
+        "flow_fast",
+        "flow_slow"
+      ]
+    }
+  ],
+  "common_rules": [
+    "All thresholds and windows here are proposed starting values, not validated findings.",
+    "State is per actual instrument/session/split. Invalid/stale/gap data cancels pending confirmation; never counts as no price move or normal.",
+    "Only trailing data and contemporaneously available evidence may be used. Unknown availability uses marked research replay; detected_time stays null.",
+    "Use raw values and score/trigger/episode evidence; absence of a shock is not a flat price or healthy liquidity.",
+    "Re-arm only after predicate becomes false; consecutive confirmed grids belong to one episode. Direction change ends old episode.",
+    "Within one rule use distinct item IDs, not detector counts, for confirmation; joint state is not an extra independent event.",
+    "For slower context use backward-asof with the owning profile max age and valid status; do not require same-grid timestamps or fill across invalid records.",
+    "Preserve raw levels, deviation signs, constituent IDs, parameter version and quality flags.",
+    "Trend-relative labels are a subsequent Step 7 causal join. Base events do not wait for Step 7."
+  ]
+}

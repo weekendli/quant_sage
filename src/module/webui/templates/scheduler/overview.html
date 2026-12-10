@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pagination, empty, status %}
+{% from "scheduler/_macros.html" import dispatch_status, run_status %}
+{% block head_scripts %}
+  <script src="{{ url_for('static', path='/scheduler.js') }}" defer></script>
+{% endblock %}
+{% block content %}
+{% set task_counts = summary.task_counts %}
+{% set dispatch_counts = summary.dispatch_counts %}
+{% set owner = summary.owner %}
+<div id="scheduler-live-root" data-scheduler-page="overview"
+     data-scheduler-view="{{ filters.get('view', 'all') }}"
+     data-scheduler-timezone="{{ timezone }}">
+<header class="page-header">
+  <div>
+    <span class="eyebrow">SCHEDULER / EXISTING QUEUE TRUTH</span>
+    <h1>任务调度观察台</h1>
+    <p class="page-description">统一查看当前 owner 的 Feature、Event、Composite 与 Phenomenon 任务。持久化 dispatch 状态与 owner 内存活动证据分开显示。</p>
+  </div>
+  <div class="scheduler-actions">
+    <div class="scheduler-live-controls">
+      <a class="button secondary" href="{{ request.url }}" data-scheduler-refresh>立即刷新</a>
+      <button class="button secondary" type="button" data-scheduler-pause
+              aria-pressed="false" hidden>暂停自动刷新</button>
+    </div>
+    <span class="scheduler-live-status" data-scheduler-live-status aria-live="polite">本地脚本未运行；可手动刷新</span>
+    <span class="muted">最后成功：<span data-scheduler-last-success>{{ summary.queried_at|datetime(timezone) }}</span></span>
+    <span class="muted">当前查询：{{ summary.queried_at|datetime(timezone) }}</span>
+    <div class="scheduler-live-error" data-scheduler-live-error hidden></div>
+  </div>
+</header>
+
+<section id="scheduler-cards" class="metric-grid scheduler-counts" aria-label="全局任务计数"
+         data-scheduler-summary data-scheduler-summary-region>
+  <span class="stale-badge" data-scheduler-summary-stale hidden>STALE · 保留上次成功快照</span>
+  {% for key, label, value, href, hint in [
+    ('total', '全部任务', task_counts.total, view_url('all'), 'Registry 中统一任务集合'),
+    ('running', '执行中', dispatch_counts.running, view_url('running'), 'dispatch RUNNING'),
+    ('queued', '待执行', dispatch_counts.queued, view_url('queued'), 'dispatch QUEUED'),
+    ('not_queued', '未入队', task_counts.not_queued, view_url('not_queued'), '没有 queue 行'),
+    ('done', '调度 DONE', dispatch_counts.done, view_url('terminal', 'DONE'), '不等于 Run COMPLETE'),
+    ('failed', '调度 FAILED', dispatch_counts.failed, view_url('terminal', 'FAILED'), '保留原 Run 状态')
+  ] %}
+    <a class="metric-card scheduler-metric" href="{{ href }}" data-scheduler-card="{{ key }}">
+      <span>{{ label }}</span>
+      <strong data-scheduler-value>{{ value }}</strong>
+      <small>{{ hint }}</small>
+    </a>
+  {% endfor %}
+</section>
+
+<p class="count-explanation">
+  卡片为全局计数；当前筛选匹配 <strong data-scheduler-matched-count>{{ page.matched_count }}</strong> 项，本页显示
+  <strong data-scheduler-page-count>{{ page["items"]|length }}</strong> 行。三者含义不同。
+  <span data-scheduler-unknown-note{% if not dispatch_counts.unknown %} hidden{% endif %}>Dispatch UNKNOWN {{ dispatch_counts.unknown }} 项。</span>
+  <span data-scheduler-orphan-note{% if not task_counts.orphaned %} hidden{% endif %}>其中孤立队列记录 {{ task_counts.orphaned }} 项。</span>
+</p>
+
+<section class="grid two scheduler-health" data-scheduler-owner>
+  <article class="panel">
+    <div class="panel-head">
+      <div><span class="eyebrow">OWNER SAMPLE</span><h2>Worker 与容量</h2></div>
+      <span class="status-badge {{ 'ok' if owner.connected else 'bad' }}"
+            data-owner-connected>{{ 'CONNECTED' if owner.connected else 'OFFLINE' }}</span>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>执行 worker</dt><dd data-owner-workers>{{ owner.execution_workers if owner.execution_workers is not none else '未知' }}</dd></div>
+      <div><dt>owner active</dt><dd data-owner-active>{{ owner.active_count }}</dd></div>
+      <div><dt>队列容量</dt><dd data-owner-capacity>{{ owner.capacity_used }} / {{ owner.dispatch_capacity if owner.dispatch_capacity is not none else '未知' }}</dd></div>
+      <div><dt>采样时间</dt><dd data-owner-sampled>{{ owner.owner_sampled_at|datetime(timezone) }}</dd></div>
+    </dl>
+    <p class="muted">{{ owner.consistency_note }}</p>
+    <details>
+      <summary>owner active tasks</summary>
+      {% if owner.active_tasks %}
+        <div class="active-task-list" data-owner-active-tasks>
+          {% for run_id, kind in owner.active_tasks.items() %}
+            {% if kind in ['feature','event','composite','phenomenon'] %}
+              <a href="{{ detail_url(run_id) }}"><code>{{ run_id }}</code><small>{{ kind|task_kind_label }}</small></a>
+            {% else %}
+              <div><code>{{ run_id }}</code><small>{{ kind|task_kind_label }} · 不在本 Scheduler 范围</small></div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% else %}<div class="active-task-list" data-owner-active-tasks><p class="muted">当前 owner 内存快照没有 active task。</p></div>{% endif %}
+    </details>
+  </article>
+
+  <article class="panel">
+    <div class="panel-head">
+      <div><span class="eyebrow">RECOVERY</span><h2>恢复状态</h2></div>
+      <span class="muted" data-owner-recovery-updated>{{ owner.recovery.updated_at|datetime(timezone) }}</span>
+    </div>
+    <dl class="meta-grid recovery-grid">
+      <div><dt>Phase</dt><dd><code data-owner-recovery-phase>{{ owner.recovery.phase or '未知' }}</code></dd></div>
+      <div><dt>候选 Run</dt><dd data-owner-candidate-runs>{{ owner.recovery.candidate_runs if owner.recovery.candidate_runs is not none else '未知' }}</dd></div>
+      <div><dt>已恢复 Run</dt><dd data-owner-runs-recovered>{{ owner.recovery.runs_recovered if owner.recovery.runs_recovered is not none else '未知' }}</dd></div>
+      <div><dt>扫描文件</dt><dd data-owner-files-scanned>{{ owner.recovery.files_scanned if owner.recovery.files_scanned is not none else '未知' }}</dd></div>
+    </dl>
+    <div class="notice bad" data-owner-recovery-error{% if not owner.recovery.error %} hidden{% endif %}>
+      <strong data-owner-recovery-error-code>{{ owner.recovery.error.code if owner.recovery.error else '' }}</strong>
+      <p data-owner-recovery-error-message>{{ owner.recovery.error.message if owner.recovery.error else '' }}</p>
+    </div>
+  </article>
+</section>
+
+<nav class="tabs scheduler-tabs" aria-label="调度视图">
+  {% for key, label in view_labels.items() %}
+    <a class="{{ 'active' if filters.get('view', 'all') == key else '' }}"
+       href="{{ view_url(key) }}"
+       {% if filters.get('view', 'all') == key %}aria-current="page"{% endif %}>{{ label }}</a>
+  {% endfor %}
+</nav>
+
+<form class="panel scheduler-filter" method="get" action="/scheduler" data-scheduler-filter>
+  <input type="hidden" name="view" value="{{ filters.get('view', 'all') }}">
+  {% if filters.get('tz') %}<input type="hidden" name="tz" value="{{ filters.get('tz') }}">{% endif %}
+  <div class="filter-grid">
+    <label><span>任务类型</span>
+      <select name="task_kind">
+        {% for value, label in [('all','全部'),('feature','Feature'),('event','Event'),('composite','Composite'),('phenomenon','Phenomenon')] %}
+          <option value="{{ value }}" {{ 'selected' if filters.get('task_kind', 'all') == value else '' }}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label><span>Dispatch 状态</span>
+      <select name="dispatch_status">
+        <option value="">全部</option>
+        {% for value in ['NOT_QUEUED','QUEUED','RUNNING','DONE','FAILED','UNKNOWN'] %}
+          <option value="{{ value }}" {{ 'selected' if filters.get('dispatch_status') == value else '' }}>{{ value }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label><span>Run 状态</span>
+      <input name="run_status" value="{{ filters.get('run_status', '') }}" placeholder="例如 COMPLETE">
+    </label>
+    <label><span>Run ID 精确匹配</span>
+      <input name="run_id" value="{{ filters.get('run_id', '') }}" autocomplete="off">
+    </label>
+    <label><span>Run ID 前缀</span>
+      <input name="run_id_prefix" value="{{ filters.get('run_id_prefix', '') }}" autocomplete="off">
+    </label>
+    <label><span>创建起（ISO，含时区）</span>
+      <input name="created_from" value="{{ filters.get('created_from', '') }}" placeholder="2026-01-01T00:00:00Z">
+    </label>
+    <label><span>创建止（不含）</span>
+      <input name="created_to" value="{{ filters.get('created_to', '') }}" placeholder="2026-02-01T00:00:00Z">
+    </label>
+    <label><span>每页行数</span>
+      <input type="number" name="limit" min="1" max="100" value="{{ filters.get('limit', 50) }}">
+    </label>
+  </div>
+  <div class="form-actions">
+    <button class="button primary" type="submit">应用筛选</button>
+    <a class="button secondary" href="{{ clear_url }}">清除筛选</a>
+    <span class="muted">筛选变更会回到第一页；Run ID 与前缀不能同时提交。</span>
+  </div>
+</form>
+
+<section id="scheduler-tasks" class="panel scheduler-table-panel" data-scheduler-tasks>
+  <div class="panel-head">
+    <div><span class="eyebrow">TASKS</span><h2>当前筛选结果</h2></div>
+    <span class="muted">本页采样：<span data-scheduler-table-queried>{{ page.queried_at|datetime(timezone) }}</span></span>
+  </div>
+  <span class="stale-badge" data-scheduler-table-stale hidden>STALE · 保留上次成功数据</span>
+  <div data-scheduler-table-mount>
+  {% if page["items"] %}
+    <div class="table-wrap">
+      <table class="scheduler-table">
+        <thead>
+          <tr>
+            {% if filters.get('view') == 'queued' %}<th>队列位置</th>{% endif %}
+            <th>Run ID</th><th>类型</th><th>Run 状态</th><th>Dispatch</th>
+            <th>当前阶段</th><th>创建</th><th>最近入队</th><th>Dispatch 更新</th>
+            <th>Attempt</th><th>明细</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in page["items"] %}
+            <tr>
+              {% if filters.get('view') == 'queued' %}<td><strong>#{{ item.queue_position if item.queue_position is not none else '未知' }}</strong></td>{% endif %}
+              <td class="run-identity">
+                <a href="{{ detail_url(item.run_id) }}"><code>{{ item.run_id }}</code></a>
+                {% if item.integrity_warnings %}
+                  <div class="flag-list">
+                    {% for warning in item.integrity_warnings %}<span class="flag">{{ warning }}</span>{% endfor %}
+                  </div>
+                {% endif %}
+              </td>
+              <td>{{ item.task_kind|task_kind_label }}{% if item.raw_task_kind and item.raw_task_kind != item.task_kind %}<small>raw {{ item.raw_task_kind }}</small>{% endif %}</td>
+              <td>{{ run_status(item.run_status) }}</td>
+              <td>{{ dispatch_status(item.dispatch_status) }}{% if item.raw_dispatch_status and item.raw_dispatch_status != item.dispatch_status %}<small>raw {{ item.raw_dispatch_status }}</small>{% endif %}</td>
+              <td>
+                {% if item.stage_summary %}
+                  <strong>{{ item.stage_summary.name or '未命名阶段' }}</strong>
+                  {{ status(item.stage_summary.status) }}
+                  <small>stage attempt {{ item.stage_summary.attempt }} · <code>{{ item.stage_summary.stage_run_id }}</code></small>
+                {% else %}<span class="null-value">未提供</span>{% endif %}
+              </td>
+              <td>{{ item.created_at|datetime(timezone) if item.created_at else '未知' }}</td>
+              <td>{{ item.dispatch_requested_at|datetime(timezone) if item.dispatch_requested_at else '未记录' }}</td>
+              <td>{{ item.dispatch_updated_at|datetime(timezone) if item.dispatch_updated_at else '未记录' }}</td>
+              <td>{{ item.dispatch_attempt if item.dispatch_attempt is not none else '—' }}</td>
+              <td><a class="button secondary compact-button" href="{{ detail_url(item.run_id) }}">查看</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {{ pagination(page, request) }}
+  {% else %}
+    {{ empty('当前筛选没有任务', '这是 owner 成功查询后的空结果；孤立的未入队任务不会因该视图而被隐藏。') }}
+  {% endif %}
+  </div>
+</section>
+</div>
+{% endblock %}

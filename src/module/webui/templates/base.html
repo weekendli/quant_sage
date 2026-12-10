@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{{ page_title }} · QuantSage</title>
+  <link rel="icon" href="{{ url_for('static', path='/favicon.svg') }}" type="image/svg+xml">
+  {% block head_styles %}{% endblock %}
+  <link rel="stylesheet" href="{{ url_for('static', path='/app.css') }}">
+  {% block head_scripts %}{% endblock %}
+  <script src="{{ url_for('static', path='/app.js') }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="shell">
+    <aside class="sidebar" aria-label="主导航">
+      <a class="brand" href="/">
+        <span class="brand-mark">QS</span>
+        <span><strong>QuantSage</strong><small>Research Observatory</small></span>
+      </a>
+      <nav class="nav-list">
+        {% set items = [
+          ('home', '/', '总览'),
+          ('features', '/features', 'Features'),
+          ('calculators', '/calculators', '统计计算器'),
+          ('horizons', '/horizons', '时间规则'),
+          ('datasets', '/datasets', 'Datasets'),
+          ('studies', '/studies', 'Studies'),
+          ('feature-sets', '/feature-sets', 'FeatureSets'),
+          ('scheduler', '/scheduler', 'Scheduler')
+        ] %}
+        {% for key, href, label in items %}
+          <a href="{{ href }}" class="{{ 'active' if active_nav == key else '' }}"
+             {% if active_nav == key %}aria-current="page"{% endif %}>
+            <span class="nav-dot"></span>{{ label }}
+          </a>
+        {% endfor %}
+      </nav>
+      <div class="sidebar-foot">
+        <span class="eyebrow">只读界面</span>
+        <p>浏览器不连接 DuckDB，也不提供 SQL 或任意文件访问。</p>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
+          菜单
+        </button>
+        <div class="connection" data-owner-connection>
+          <span class="status-dot {{ 'offline' if connection_state == 'offline' else 'online' }}"
+                data-owner-connection-dot></span>
+          <span data-owner-connection-label>{{ 'owner 离线' if connection_state == 'offline' else 'owner 已连接' }}</span>
+        </div>
+        <div class="topbar-actions">
+          <span class="timezone-label">显示时区</span>
+          <a class="timezone-switch {{ 'active' if timezone_key == 'utc' else '' }}"
+             href="{{ request.url.include_query_params(tz='utc') }}">UTC</a>
+          <a class="timezone-switch {{ 'active' if timezone_key == 'shanghai' else '' }}"
+             href="{{ request.url.include_query_params(tz='shanghai') }}">Asia/Shanghai</a>
+        </div>
+      </header>
+
+      <nav id="mobile-nav" class="mobile-nav" aria-label="移动导航">
+        <a href="/">总览</a>
+        <a href="/features">Features</a>
+        <a href="/calculators">统计计算器</a>
+        <a href="/horizons">时间规则</a>
+        <a href="/datasets">Datasets</a>
+        <a href="/studies">Studies</a>
+        <a href="/feature-sets">FeatureSets</a>
+        <a href="/scheduler">Scheduler</a>
+      </nav>
+
+      <main id="main" class="main">
+        <div class="loading-bar" aria-hidden="true"></div>
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+</body>
+</html>

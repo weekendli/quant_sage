@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status, pagination, empty, page_header, hash %}
+{% block head_styles %}
+  <link rel="stylesheet" href="{{ url_for('static', path='/katex/katex.min.css') }}">
+{% endblock %}
+{% block head_scripts %}
+  <script src="{{ url_for('static', path='/katex/katex.min.js') }}" defer></script>
+  <script src="{{ url_for('static', path='/katex/auto-render.min.js') }}" defer></script>
+  <script src="{{ url_for('static', path='/formula-render.js') }}" defer></script>
+{% endblock %}
+{% block content %}
+{{ page_header('CAPABILITY CATALOG', 'Features',
+  '公式模板与已登记具体定义是两个独立目录。缺失公式保持“未提供”，不会根据名称猜测。',
+  page|count_hint) }}
+
+<nav class="tabs" aria-label="Feature 视图">
+  <a href="{{ request.url.remove_query_params('cursor').include_query_params(tab='templates') }}"
+     class="{{ 'active' if tab == 'templates' else '' }}">公式模板</a>
+  <a href="{{ request.url.remove_query_params('cursor').include_query_params(tab='registered') }}"
+     class="{{ 'active' if tab == 'registered' else '' }}">已登记具体定义</a>
+</nav>
+
+<form class="filter-bar" method="get" action="/features" data-loading-form>
+  <input type="hidden" name="tab" value="{{ tab }}">
+  <label>搜索<input name="q" value="{{ q or '' }}" placeholder="ID / name" maxlength="128"></label>
+  <label>类别
+    <select name="kind">
+      <option value="">全部</option>
+      {% for option in ['primitive', 'business', 'statistical'] %}
+        <option value="{{ option }}" {{ 'selected' if kind == option else '' }}>{{ option }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>状态
+    <select name="status">
+      <option value="">全部</option>
+      {% for option in ['ready', 'pending_semantics', 'retired'] %}
+        <option value="{{ option }}" {{ 'selected' if status == option else '' }}>{{ option }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button class="button primary" type="submit">应用筛选</button>
+</form>
+
+{% if page["items"] %}
+  <div class="table-wrap card-table">
+    <table class="features-table">
+      <thead>
+        <tr class="feature-data-row">
+          <th>对象</th><th>类别 / 版本</th><th>状态</th><th>登记状态</th><th>来源</th><th>含义 / LaTeX 公式</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for item in page["items"] %}
+        {% set resource = item|capability_document %}
+        {% set guide = item|feature_guide %}
+        <tr>
+          <td>
+            <strong>{{ item.name or item.ref }}</strong>
+            <small><code>{{ item.ref }}</code></small>
+          </td>
+          <td>{{ item.kind }}<small>v{{ item.version }}</small></td>
+          <td>{{ status(item.implementation_status) }}</td>
+          <td>
+            {% if tab == 'templates' %}{{ status(item.registration_status) }}
+            {% else %}{{ status(item.status) }}{% endif %}
+          </td>
+          <td><code class="source-ref">{{ item.origin_ref or 'registry' }}</code></td>
+          <td>
+            <p class="feature-meaning">{{ guide.meaning or guide.explanation }}</p>
+            {% if guide.available %}
+              <button class="formula-toggle" type="button"
+                      data-formula-toggle
+                      data-formula-label="查看公式与符号"
+                      data-formula-close-label="收起公式"
+                      aria-expanded="false"
+                      aria-controls="feature-formula-{{ loop.index }}">
+                查看公式与符号
+              </button>
+            {% else %}
+              <span class="formula-unavailable">公式未提供</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% if guide.available %}
+          <tr id="feature-formula-{{ loop.index }}" class="feature-formula-row" hidden>
+            <td colspan="6">
+              <section class="formula-sheet" aria-label="{{ item.name or item.ref }} 的 LaTeX 公式">
+                <header class="formula-sheet-head">
+                  <div>
+                    <span class="eyebrow">LATEX FORMULA · FULL WIDTH</span>
+                    <strong class="formula-sheet-title">{{ item.name or item.ref }}</strong>
+                  </div>
+                  <code>{{ resource.formula_ref or '公式 ref 未提供' }}</code>
+                </header>
+                <div class="math-block prominent" data-latex="{{ guide.formula_latex }}">
+                  \[{{ guide.formula_latex }}\]
+                </div>
+                <div class="formula-sheet-body">
+                  <div>
+                    {% if guide.variables %}<p class="formula-note">{{ guide.variables }}</p>{% endif %}
+                    {% if guide.reading %}<p class="formula-note"><strong>阅读方式：</strong>{{ guide.reading }}</p>{% endif %}
+                    <p class="formula-source">公式参考：<code>{{ guide.source_ref }}</code></p>
+                  </div>
+                  <dl class="mini-meta">
+                    <div><dt>Unit</dt><dd>{{ resource.unit or item.unit or '未知' }}</dd></div>
+                    <div><dt>Step</dt><dd>{{ resource.step or item.step or '未知' }}</dd></div>
+                    <div><dt>Formula ref</dt><dd><code>{{ resource.formula_ref or '未提供' }}</code></dd></div>
+                    <div><dt>Definition hash</dt><dd>{{ hash(item.definition_hash) }}</dd></div>
+                  </dl>
+                </div>
+                {% if guide.caveat %}<p class="formula-caveat">{{ guide.caveat }}</p>{% endif %}
+                <details class="formula-source-details">
+                  <summary>查看 LaTeX 源文本与技术定义</summary>
+                  <pre>{{ guide.formula_latex }}</pre>
+                  <pre>{{ resource|prettyjson }}</pre>
+                </details>
+              </section>
+            </td>
+          </tr>
+        {% endif %}
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {{ pagination(page, request) }}
+{% else %}
+  {{ empty(empty_title, empty_hint) }}
+{% endif %}
+{% endblock %}

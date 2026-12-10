@@ -1,0 +1,96 @@
+{
+  "schema_version": "holding_multiday_event_rules_proposal_v1",
+  "status": "design_only_cross_day_features_and_executor_not_implemented",
+  "executable": false,
+  "holding_horizon": {
+    "primary_trading_days": 3,
+    "comparison_trading_days": [
+      2,
+      5
+    ]
+  },
+  "daily_history": {
+    "minimum_trading_days": 20,
+    "preferred_trading_days": 60,
+    "fit_and_thresholds": "authorized_past_only",
+    "minimum_is_unvalidated": true
+  },
+  "required_features": [
+    {
+      "item": "return_1d_3d_5d",
+      "definition": "Point-in-time same-contract price changes over frozen trading-day endpoints; no continuous-contract splice."
+    },
+    {
+      "item": "daily_variation_5d",
+      "definition": "Past intraday fixed-grid increments aggregated by complete authorized days; freeze overnight versus intraday treatment."
+    },
+    {
+      "item": "position_in_prior_5d_range",
+      "definition": "Current price relative to previous completed trading-day range; exclude current-day future extrema."
+    },
+    {
+      "item": "open_gap_vs_previous_close",
+      "definition": "First valid continuous-session quote versus prior completed close, with explicit open/close timestamp and quality definitions."
+    },
+    {
+      "item": "liquidity_vs_past_same_time",
+      "definition": "Intraday depth/cost relative to prior authorized days in comparable time-of-day buckets."
+    },
+    {
+      "item": "cross_day_pressure_summary",
+      "definition": "Completed-day pressure summaries; current-day partial observation stored separately with coverage, never treated as completed day."
+    }
+  ],
+  "rules": [
+    {
+      "type": "daily_direction_change",
+      "confirmation": "at_completed_daily_observation",
+      "description": "1d/3d/5d direction consistency or conflict with frozen magnitude rules."
+    },
+    {
+      "type": "prior_range_breakout_candidate",
+      "confirmation": "intraday_persistence_to_be_frozen",
+      "description": "Price crosses prior completed-day range; no label of successful breakout using later prices."
+    },
+    {
+      "type": "overnight_gap",
+      "confirmation": "first_valid_open_evidence",
+      "description": "Separate ordinary session restart from actual gap relative to prior close; detect only when both endpoints valid."
+    },
+    {
+      "type": "multiday_volatility_expansion",
+      "confirmation": "completed_day",
+      "description": "Recent daily variation relative to longer prior-day reference."
+    },
+    {
+      "type": "persistent_liquidity_deterioration",
+      "confirmation": "across_comparable_past_day_summaries",
+      "description": "Separate same-time seasonality, expiry and contract activity from liquidity degradation."
+    },
+    {
+      "type": "multiday_pressure_price_divergence_proxy",
+      "confirmation": "completed_day",
+      "description": "Sustained day-level pressure without price response; proxy only."
+    }
+  ],
+  "intraday_executable_profiles": [
+    "entry_1m.yaml",
+    "risk_10s.yaml"
+  ],
+  "boundaries": [
+    "event_engine_v1 resets at session boundaries; it does not implement multi-day state or these daily rules.",
+    "Daily summaries become eligible only after the day/session is complete and evidence is available. No EOD fields used intraday.",
+    "Holding across days requires a separate execution/risk design, overnight risk and expiry/roll policy.",
+    "Use actual contracts and explicit mapping; do not fabricate continuous-contract returns.",
+    "Q1 2512 has only11 observed days and cannot supply a20-day baseline; earlier data or skip required.",
+    "At source end, incomplete future holding outcomes are censored; they are never used in event construction."
+  ],
+  "common_rules": [
+    "All proposed rules use only historical/current valid evidence; no future outcome labels.",
+    "Use per actual instrument/session/split states. Missing or stale observations interrupt confirmation; do not count as flat prices or normal liquidity.",
+    "A longer holding horizon does not authorize older input. Sampling and staleness are independent.",
+    "All thresholds, persistence and observation windows are uncalibrated research starting values.",
+    "For Step7-relative labels join only the state confirmed and available at the decision; otherwise retain an unknown label.",
+    "No automatic positions, orders, stop-loss or take-profit are implemented by event_engine_v1."
+  ]
+}

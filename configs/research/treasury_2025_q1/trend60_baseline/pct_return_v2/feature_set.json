@@ -1,0 +1,408 @@
+{
+  "schema_version": "feature_set_v1",
+  "feature_set_id": "treasury_trend60_pct_return_v2",
+  "version": 1,
+  "name": "60m market context with signed mid returns",
+  "description": "Original trend baseline and signed 15m/30m simple mid returns in percent.",
+  "items": [
+    {
+      "item_id": "mid_now",
+      "alias": "mid_now",
+      "recipe": {
+        "template_ref": "l2_mid@2.0.0",
+        "step": 3,
+        "parameters": {}
+      }
+    },
+    {
+      "item_id": "dep_tick",
+      "alias": "dep_tick",
+      "recipe": {
+        "template_ref": "l2_tick_size@2.0.0",
+        "step": 3,
+        "parameters": {}
+      }
+    },
+    {
+      "item_id": "dep_obi_d5",
+      "alias": "dep_obi_d5",
+      "recipe": {
+        "template_ref": "l2_obi_snapshot@2.0.0",
+        "step": 3,
+        "parameters": {
+          "space": "d5"
+        }
+      }
+    },
+    {
+      "item_id": "depth_now",
+      "alias": "depth_now",
+      "recipe": {
+        "template_ref": "l2_depth_ref_5@2.0.0",
+        "step": 3,
+        "parameters": {}
+      }
+    },
+    {
+      "item_id": "spread_now",
+      "alias": "spread_now",
+      "recipe": {
+        "template_ref": "l2_spread_ticks@2.0.0",
+        "step": 3,
+        "parameters": {}
+      }
+    },
+    {
+      "item_id": "quote_interval_now",
+      "alias": "quote_interval_now",
+      "recipe": {
+        "template_ref": "l2_quote_interarrival@2.0.0",
+        "step": 3,
+        "parameters": {}
+      }
+    },
+    {
+      "item_id": "obi_touch_now",
+      "alias": "obi_touch_now",
+      "recipe": {
+        "template_ref": "l2_obi_snapshot@2.0.0",
+        "step": 3,
+        "parameters": {
+          "space": "d0"
+        }
+      }
+    },
+    {
+      "item_id": "dep_coverage",
+      "alias": "dep_coverage",
+      "recipe": {
+        "template_ref": "l2_min_coverage_snapshot@2.0.0",
+        "step": 3,
+        "parameters": {
+          "space": "d2",
+          "size": "q50"
+        }
+      }
+    },
+    {
+      "item_id": "dep_size_cost",
+      "alias": "dep_size_cost",
+      "recipe": {
+        "template_ref": "l2_size_spread_snapshot@2.0.0",
+        "step": 3,
+        "parameters": {
+          "size": "q50"
+        }
+      }
+    },
+    {
+      "item_id": "price_move_1m",
+      "alias": "price_move_1m",
+      "recipe": {
+        "template_ref": "business_mid_move_ticks@3.0.0",
+        "step": 4,
+        "parameters": {},
+        "lookback": "1m",
+        "inputs": {
+          "mid": {
+            "item_id": "mid_now"
+          },
+          "tick": {
+            "item_id": "dep_tick"
+          }
+        },
+        "max_endpoint_age": "5s"
+      }
+    },
+    {
+      "item_id": "price_move_5m",
+      "alias": "price_move_5m",
+      "recipe": {
+        "template_ref": "business_mid_move_ticks@3.0.0",
+        "step": 4,
+        "parameters": {},
+        "lookback": "5m",
+        "inputs": {
+          "mid": {
+            "item_id": "mid_now"
+          },
+          "tick": {
+            "item_id": "dep_tick"
+          }
+        },
+        "max_endpoint_age": "5s"
+      }
+    },
+    {
+      "item_id": "price_move_15m",
+      "alias": "price_move_15m",
+      "recipe": {
+        "template_ref": "business_mid_move_ticks@3.0.0",
+        "step": 4,
+        "parameters": {},
+        "lookback": "15m",
+        "inputs": {
+          "mid": {
+            "item_id": "mid_now"
+          },
+          "tick": {
+            "item_id": "dep_tick"
+          }
+        },
+        "max_endpoint_age": "5s"
+      }
+    },
+    {
+      "item_id": "price_move_30m",
+      "alias": "price_move_30m",
+      "recipe": {
+        "template_ref": "business_mid_move_ticks@3.0.0",
+        "step": 4,
+        "parameters": {},
+        "lookback": "30m",
+        "inputs": {
+          "mid": {
+            "item_id": "mid_now"
+          },
+          "tick": {
+            "item_id": "dep_tick"
+          }
+        },
+        "max_endpoint_age": "5s"
+      }
+    },
+    {
+      "item_id": "obi_broad_mean_5m",
+      "alias": "obi_broad_mean_5m",
+      "recipe": {
+        "template_ref": "business_obi@3.0.0",
+        "step": 4,
+        "parameters": {
+          "space": "d5"
+        },
+        "lookback": "5m",
+        "input": {
+          "item_id": "dep_obi_d5"
+        }
+      }
+    },
+    {
+      "item_id": "coverage_3s",
+      "alias": "coverage_3s",
+      "recipe": {
+        "template_ref": "business_min_coverage@3.0.0",
+        "step": 4,
+        "parameters": {
+          "space": "d2",
+          "size": "q50"
+        },
+        "lookback": "3s",
+        "input": {
+          "item_id": "dep_coverage"
+        }
+      }
+    },
+    {
+      "item_id": "size_cost_3s",
+      "alias": "size_cost_3s",
+      "recipe": {
+        "template_ref": "business_size_spread@3.0.0",
+        "step": 4,
+        "parameters": {
+          "size": "q50"
+        },
+        "lookback": "3s",
+        "input": {
+          "item_id": "dep_size_cost"
+        }
+      }
+    },
+    {
+      "item_id": "price_move_dispersion_15m",
+      "alias": "price_move_dispersion_15m",
+      "recipe": {
+        "template_ref": "statistical_trailing@3.0.0",
+        "step": 5,
+        "parameters": {},
+        "input": {
+          "item_id": "price_move_1m"
+        },
+        "profile_window": "15m",
+        "sampling": {
+          "axis": "clock_time",
+          "interval": "5s",
+          "evaluation_stride": "5s",
+          "max_feature_age": "5s"
+        },
+        "validity": {
+          "min_samples": 180
+        },
+        "metrics": [
+          "stat.std@3.0.0"
+        ]
+      }
+    },
+    {
+      "item_id": "depth_median_5m",
+      "alias": "depth_median_5m",
+      "recipe": {
+        "template_ref": "statistical_trailing@3.0.0",
+        "step": 5,
+        "parameters": {},
+        "input": {
+          "item_id": "depth_now"
+        },
+        "profile_window": "5m",
+        "sampling": {
+          "axis": "clock_time",
+          "interval": "5s",
+          "evaluation_stride": "5s",
+          "max_feature_age": "5s"
+        },
+        "validity": {
+          "min_samples": 60
+        },
+        "metrics": [
+          "stat.median@3.0.0"
+        ]
+      }
+    },
+    {
+      "item_id": "depth_iqr_15m",
+      "alias": "depth_iqr_15m",
+      "recipe": {
+        "template_ref": "statistical_trailing@3.0.0",
+        "step": 5,
+        "parameters": {},
+        "input": {
+          "item_id": "depth_now"
+        },
+        "profile_window": "15m",
+        "sampling": {
+          "axis": "clock_time",
+          "interval": "5s",
+          "evaluation_stride": "5s",
+          "max_feature_age": "5s"
+        },
+        "validity": {
+          "min_samples": 180
+        },
+        "metrics": [
+          "stat.iqr@3.0.0"
+        ]
+      }
+    },
+    {
+      "item_id": "positive_move_share_15m",
+      "alias": "positive_move_share_15m",
+      "recipe": {
+        "template_ref": "statistical_trailing@3.0.0",
+        "step": 5,
+        "parameters": {},
+        "input": {
+          "item_id": "price_move_1m"
+        },
+        "profile_window": "15m",
+        "sampling": {
+          "axis": "clock_time",
+          "interval": "5s",
+          "evaluation_stride": "5s",
+          "max_feature_age": "5s"
+        },
+        "validity": {
+          "min_samples": 180
+        },
+        "metrics": [
+          "stat.positive_ratio@3.0.0"
+        ]
+      }
+    },
+    {
+      "item_id": "mid_min_30m",
+      "alias": "mid_min_30m",
+      "recipe": {
+        "template_ref": "statistical_trailing@3.0.0",
+        "step": 5,
+        "parameters": {},
+        "input": {
+          "item_id": "mid_now"
+        },
+        "profile_window": "30m",
+        "sampling": {
+          "axis": "clock_time",
+          "interval": "5s",
+          "evaluation_stride": "5s",
+          "max_feature_age": "5s"
+        },
+        "validity": {
+          "min_samples": 360
+        },
+        "metrics": [
+          "stat.min@3.0.0"
+        ]
+      }
+    },
+    {
+      "item_id": "mid_max_30m",
+      "alias": "mid_max_30m",
+      "recipe": {
+        "template_ref": "statistical_trailing@3.0.0",
+        "step": 5,
+        "parameters": {},
+        "input": {
+          "item_id": "mid_now"
+        },
+        "profile_window": "30m",
+        "sampling": {
+          "axis": "clock_time",
+          "interval": "5s",
+          "evaluation_stride": "5s",
+          "max_feature_age": "5s"
+        },
+        "validity": {
+          "min_samples": 360
+        },
+        "metrics": [
+          "stat.max@3.0.0"
+        ]
+      }
+    },
+    {
+      "item_id": "mid_return_pct_15m",
+      "alias": "mid_return_pct_15m",
+      "recipe": {
+        "template_ref": "business_mid_return_pct@3.0.0",
+        "step": 4,
+        "parameters": {},
+        "lookback": "15m",
+        "inputs": {
+          "mid": {
+            "item_id": "mid_now"
+          }
+        },
+        "max_endpoint_age": "5s"
+      }
+    },
+    {
+      "item_id": "mid_return_pct_30m",
+      "alias": "mid_return_pct_30m",
+      "recipe": {
+        "template_ref": "business_mid_return_pct@3.0.0",
+        "step": 4,
+        "parameters": {},
+        "lookback": "30m",
+        "inputs": {
+          "mid": {
+            "item_id": "mid_now"
+          }
+        },
+        "max_endpoint_age": "5s"
+      }
+    }
+  ],
+  "created_by": {
+    "kind": "agent",
+    "id": "codex"
+  },
+  "change_reason": "Compare signed percent return as an additional HMM observation."
+}

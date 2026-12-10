@@ -1,0 +1,104 @@
+{
+  "phenomenon_discovery": {
+    "schema_version": "phenomenon_discovery_v1",
+    "enabled": true,
+    "split_ref": {
+      "uri": "file:///data/src/quant_sage/configs/research/treasury_2025_q1/split_all.json",
+      "content_hash": "sha256:18e899dcb2d986a73c8ad2217ebec22a231759403bdd60dd4a0af73064aba2b3",
+      "split_id": "treasury_2025_q1_research_v1"
+    },
+    "scope": {
+      "instruments": [
+        "T2503"
+      ],
+      "start": "2025-01-02T01:30:00Z",
+      "end": "2025-01-02T03:30:00Z",
+      "session_filter": [
+        "CN_STOCK:2025-01-02:continuous_morning"
+      ]
+    },
+    "inputs": [
+      {
+        "observable_id": "depth_level_now",
+        "role": "feature",
+        "item_id": "depth_level_now",
+        "artifact_ref": {
+          "artifact_id": "art_c7146033e63678f3e240b73c70627bfe826942d8a067c4e655ad39349c54dd56",
+          "artifact_type": "feature_values",
+          "schema_version": "feature_values_v1",
+          "uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_bfdc7761e66c46c7aeed22b68c5a5fc0/stages/stage_338e50bd9ca64d249743b984b73d23a2-attempt-1/artifacts/result/payload",
+          "content_hash": "sha256:c7146033e63678f3e240b73c70627bfe826942d8a067c4e655ad39349c54dd56",
+          "manifest_uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_bfdc7761e66c46c7aeed22b68c5a5fc0/stages/stage_338e50bd9ca64d249743b984b73d23a2-attempt-1/artifacts/result/manifest.json",
+          "partition_keys": {
+            "exchange": "CFFEX",
+            "instrument_id": "T2503",
+            "trade_date": "2025-01-02",
+            "session_id": "CN_STOCK:2025-01-02:continuous_morning"
+          },
+          "row_count": 10602,
+          "time_min": "2025-01-02T01:30:00.400000+00:00",
+          "time_max": "2025-01-02T03:29:59.400000+00:00",
+          "run_id": "run_bfdc7761e66c46c7aeed22b68c5a5fc0",
+          "stage_run_id": "stage_338e50bd9ca64d249743b984b73d23a2",
+          "stage_name": "research_step_3",
+          "stage_version": "l2_snapshot_primitives_v4",
+          "cache_key": "sha256:c4482dcab09732f6609dcf82675c4366debb6cd5b95a3a13e228bd5d0954b8f8"
+        }
+      },
+      {
+        "observable_id": "price_move_fast",
+        "role": "feature",
+        "item_id": "price_move_fast",
+        "artifact_ref": {
+          "artifact_id": "art_f39849b137a1037c797c62e8417b923ed41fcd865f4fc66c5c877ea51ffb74a1",
+          "artifact_type": "feature_values",
+          "schema_version": "feature_values_v1",
+          "uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_bfdc7761e66c46c7aeed22b68c5a5fc0/stages/stage_8a378aa437a5425db1dd771bd2177f37-attempt-1/artifacts/result/payload",
+          "content_hash": "sha256:f39849b137a1037c797c62e8417b923ed41fcd865f4fc66c5c877ea51ffb74a1",
+          "manifest_uri": "file:///data/src/quant_sage/artifacts/research/artifacts/runs/run_bfdc7761e66c46c7aeed22b68c5a5fc0/stages/stage_8a378aa437a5425db1dd771bd2177f37-attempt-1/artifacts/result/manifest.json",
+          "partition_keys": {
+            "exchange": "CFFEX",
+            "instrument_id": "T2503",
+            "trade_date": "2025-01-02",
+            "session_id": "CN_STOCK:2025-01-02:continuous_morning"
+          },
+          "row_count": 10602,
+          "time_min": "2025-01-02T01:30:00.400000+00:00",
+          "time_max": "2025-01-02T03:29:59.400000+00:00",
+          "run_id": "run_bfdc7761e66c46c7aeed22b68c5a5fc0",
+          "stage_run_id": "stage_8a378aa437a5425db1dd771bd2177f37",
+          "stage_name": "research_step_4",
+          "stage_version": "business_windows_v3",
+          "cache_key": "sha256:e23e2d424f51f2f29b7ba6e7959a651aee313b9b9b52468922b715931edaafb2"
+        }
+      }
+    ],
+    "detectors": [
+      {
+        "detector_id": "t2503-depth-down-price-flat-uncalibrated",
+        "kind": "divergence",
+        "left_observable": "depth_level_now",
+        "right_observable": "price_move_fast",
+        "left_operator": "le",
+        "left_threshold": 500.0,
+        "right_abs_max": 0.0,
+        "min_consecutive_grids": 4,
+        "max_alignment_gap": "1s",
+        "max_gap": "1s"
+      }
+    ],
+    "deduplication": {
+      "overlap_fraction": 0.5,
+      "merge_gap": "2s"
+    },
+    "minimum_independent_days": 1,
+    "availability_mode": "research_only",
+    "unknown_availability_policy": "event_time_replay",
+    "missing_dependencies": "error",
+    "resource_budget": {
+      "max_rows": 50000,
+      "max_candidates": 100,
+      "max_evidence_members": 5000
+    }
+  }
+}

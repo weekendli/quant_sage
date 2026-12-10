@@ -1,0 +1,57 @@
+{
+  "schema_version": "event_run_request_v1",
+  "config_ref": {
+    "uri": "file:///data/src/quant_sage/configs/research/treasury_2025_q1/events/runs/q1_events_20261113_v2/holding_multiday_entry_1m/full_2506_2509/g05.yaml",
+    "content_hash": "sha256:7fc716b3295c4a9778f1acbe3f3dc70d5b00f685bdea4b35788a9531efdc85ad"
+  },
+  "request_key": "q1-20261113-v2-holding_multiday_entry_1m-full_2506_2509-g05",
+  "created_by": {
+    "kind": "agent",
+    "id": "codex-q1-event-batch-v2"
+  },
+  "execution_context": {
+    "source_refs": [
+      "cffex_treasury_l2_2025_q1@1"
+    ],
+    "split_ref": {
+      "uri": "file:///data/src/quant_sage/configs/research/treasury_2025_q1/split_all.json",
+      "content_hash": "sha256:18e899dcb2d986a73c8ad2217ebec22a231759403bdd60dd4a0af73064aba2b3",
+      "split_id": "treasury_2025_q1_research_v1"
+    },
+    "scope": {
+      "instruments": [
+        "TS2509"
+      ],
+      "start": "2025-01-02T01:30:00.000000+00:00",
+      "end": "2025-03-20T07:15:00.000000+00:00",
+      "session_filter": [
+        "CN_STOCK:2025-01-02:continuous_morning",
+        "CN_STOCK:2025-01-03:continuous_afternoon",
+        "CN_STOCK:2025-01-09:continuous_morning",
+        "CN_STOCK:2025-01-10:continuous_afternoon",
+        "CN_STOCK:2025-01-13:continuous_afternoon",
+        "CN_STOCK:2025-01-20:continuous_morning",
+        "CN_STOCK:2025-01-22:continuous_afternoon",
+        "CN_STOCK:2025-01-24:continuous_morning",
+        "CN_STOCK:2025-01-27:continuous_afternoon",
+        "CN_STOCK:2025-02-05:continuous_morning",
+        "CN_STOCK:2025-02-10:continuous_afternoon",
+        "CN_STOCK:2025-02-12:continuous_afternoon",
+        "CN_STOCK:2025-02-12:continuous_morning",
+        "CN_STOCK:2025-02-14:continuous_morning",
+        "CN_STOCK:2025-02-17:continuous_afternoon",
+        "CN_STOCK:2025-02-17:continuous_morning",
+        "CN_STOCK:2025-03-05:continuous_morning",
+        "CN_STOCK:2025-03-07:continuous_afternoon",
+        "CN_STOCK:2025-03-11:continuous_morning",
+        "CN_STOCK:2025-03-12:continuous_morning",
+        "CN_STOCK:2025-03-19:continuous_morning",
+        "CN_STOCK:2025-03-20:continuous_afternoon"
+      ]
+    },
+    "authorization_note": "User requested all Q1 event profiles be converted to scheduler Runs. Request scope is the maximal session intersection with complete selected-item coverage; omitted sessions are recorded in the batch manifest."
+  },
+  "runtime_options": {
+    "score_batch_rows": 4096
+  }
+}

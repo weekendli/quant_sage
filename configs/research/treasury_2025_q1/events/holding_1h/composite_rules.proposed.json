@@ -1,0 +1,101 @@
+{
+  "schema_version": "holding_1h_event_rules_proposal_v1",
+  "status": "design_only_composite_executor_not_implemented",
+  "executable": false,
+  "holding_horizon": "60m",
+  "comparison_horizons": [
+    "30m",
+    "120m"
+  ],
+  "rules": [
+    {
+      "type": "persistent_directional_pressure",
+      "inputs": [
+        "obi_broad",
+        "price_move_slow"
+      ],
+      "confirmation": "3m",
+      "description": "Same raw-sign pressure and price context sustained; keep relative-baseline changes separately. Exact raw magnitude thresholds must be frozen before execution."
+    },
+    {
+      "type": "liquidity_contraction",
+      "inputs": [
+        "depth_level_now",
+        "coverage_stress",
+        "size_cost",
+        "spread_now"
+      ],
+      "confirmation": "1m",
+      "coincidence_window": "1m",
+      "minimum_distinct_items": 2,
+      "stress_directions": {
+        "depth_level_now": "lower",
+        "coverage_stress": "lower",
+        "size_cost": "upper",
+        "spread_now": "upper"
+      }
+    },
+    {
+      "type": "price_shock_and_persistence",
+      "inputs": [
+        "price_move_fast",
+        "price_move_slow",
+        "price_dispersion"
+      ],
+      "confirmation": "1m",
+      "description": "Fast shock is immediate evidence; persistence confirmation is a later related event. price_move_fast is supplied by the existing core_1s profile; this proposal is not self-contained in context_10s."
+    },
+    {
+      "type": "pressure_price_divergence_proxy",
+      "inputs": [
+        "obi_broad",
+        "price_move_slow"
+      ],
+      "confirmation": "3m",
+      "description": "Pressure persists without corresponding signed price movement; absence of a shock is not zero movement. Not verified trade absorption."
+    },
+    {
+      "type": "visible_liquidity_recovery_proxy",
+      "inputs": [
+        "depth_level_now",
+        "coverage_stress",
+        "size_cost",
+        "spread_now"
+      ],
+      "confirmation": "2m",
+      "description": "Require prior contraction and recovery relative to its frozen pre-event baseline; preserve parent event ID. Does not prove new-order replenishment."
+    },
+    {
+      "type": "activity_change",
+      "inputs": [
+        "quote_interval_now"
+      ],
+      "confirmation": "2m",
+      "description": "Sustained faster/slower snapshot updates, not order-arrival intensity."
+    },
+    {
+      "type": "cross_scale_price_divergence",
+      "inputs": [
+        "price_move_5m",
+        "price_move_15m",
+        "price_move_30m"
+      ],
+      "confirmation": "3m",
+      "status": "needs_trend60_feature_results_and_new_binding",
+      "description": "These item IDs belong to trend60_supported, not the original @2 FeatureSet; do not inject them into the executable YAMLs."
+    }
+  ],
+  "common_rules": [
+    "All proposed rules use only historical/current valid evidence; no future outcome labels.",
+    "Use per actual instrument/session/split states. Missing or stale observations interrupt confirmation; do not count as flat prices or normal liquidity.",
+    "A longer holding horizon does not authorize older input. Sampling and staleness are independent.",
+    "All thresholds, persistence and observation windows are uncalibrated research starting values.",
+    "For Step7-relative labels join only the state confirmed and available at the decision; otherwise retain an unknown label.",
+    "No automatic positions, orders, stop-loss or take-profit are implemented by event_engine_v1."
+  ],
+  "missing_hour_structure": [
+    "path_efficiency_30m",
+    "depth_relative_iqr_15m",
+    "range_position_30m"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "falsification_run_request_v1",
+  "request_key": "step11-real-shared-owner-v1",
+  "created_by": {
+    "kind": "agent",
+    "id": "step11-completion"
+  },
+  "config_ref": {
+    "uri": "file:///data/src/quant_sage/docs/steps/11_falsification_and_validation/real_integration.json",
+    "content_hash": "sha256:518513572cc1ea7f375f3add708ecff214dc10946bc2c82521c3c7a73051b029"
+  }
+}

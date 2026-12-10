@@ -1,0 +1,178 @@
+event_engine:
+  schema_version: event_engine_v1
+  enabled: true
+  feature_set_ref: treasury_low_redundancy_v1@2
+  input_run_refs:
+  - run_bfdc7761e66c46c7aeed22b68c5a5fc0
+  - run_88733f15a4b6490f9f5f0ffae74a066e
+  split_ref:
+    uri: file:///data/src/quant_sage/configs/research/treasury_2025_q1/split_all.json
+    content_hash: sha256:18e899dcb2d986a73c8ad2217ebec22a231759403bdd60dd4a0af73064aba2b3
+    split_id: treasury_2025_q1_research_v1
+  scope:
+    instruments:
+    - T2503
+    - TL2503
+    start: '2025-01-02T00:00:00+08:00'
+    end: '2025-03-14T00:00:00+08:00'
+    session_filter:
+    - CN_STOCK:2025-01-02:continuous_afternoon
+    - CN_STOCK:2025-01-02:continuous_morning
+    - CN_STOCK:2025-01-03:continuous_afternoon
+    - CN_STOCK:2025-01-03:continuous_morning
+    - CN_STOCK:2025-01-06:continuous_afternoon
+    - CN_STOCK:2025-01-06:continuous_morning
+    - CN_STOCK:2025-01-07:continuous_afternoon
+    - CN_STOCK:2025-01-07:continuous_morning
+    - CN_STOCK:2025-01-08:continuous_afternoon
+    - CN_STOCK:2025-01-08:continuous_morning
+    - CN_STOCK:2025-01-09:continuous_afternoon
+    - CN_STOCK:2025-01-09:continuous_morning
+    - CN_STOCK:2025-01-10:continuous_afternoon
+    - CN_STOCK:2025-01-10:continuous_morning
+    - CN_STOCK:2025-01-13:continuous_afternoon
+    - CN_STOCK:2025-01-13:continuous_morning
+    - CN_STOCK:2025-01-14:continuous_afternoon
+    - CN_STOCK:2025-01-14:continuous_morning
+    - CN_STOCK:2025-01-15:continuous_afternoon
+    - CN_STOCK:2025-01-15:continuous_morning
+    - CN_STOCK:2025-01-16:continuous_afternoon
+    - CN_STOCK:2025-01-16:continuous_morning
+    - CN_STOCK:2025-01-17:continuous_afternoon
+    - CN_STOCK:2025-01-17:continuous_morning
+    - CN_STOCK:2025-01-20:continuous_afternoon
+    - CN_STOCK:2025-01-20:continuous_morning
+    - CN_STOCK:2025-01-21:continuous_afternoon
+    - CN_STOCK:2025-01-21:continuous_morning
+    - CN_STOCK:2025-01-22:continuous_afternoon
+    - CN_STOCK:2025-01-22:continuous_morning
+    - CN_STOCK:2025-01-23:continuous_afternoon
+    - CN_STOCK:2025-01-23:continuous_morning
+    - CN_STOCK:2025-01-24:continuous_afternoon
+    - CN_STOCK:2025-01-24:continuous_morning
+    - CN_STOCK:2025-01-27:continuous_afternoon
+    - CN_STOCK:2025-01-27:continuous_morning
+    - CN_STOCK:2025-02-05:continuous_afternoon
+    - CN_STOCK:2025-02-05:continuous_morning
+    - CN_STOCK:2025-02-06:continuous_afternoon
+    - CN_STOCK:2025-02-06:continuous_morning
+    - CN_STOCK:2025-02-07:continuous_afternoon
+    - CN_STOCK:2025-02-07:continuous_morning
+    - CN_STOCK:2025-02-10:continuous_afternoon
+    - CN_STOCK:2025-02-10:continuous_morning
+    - CN_STOCK:2025-02-11:continuous_afternoon
+    - CN_STOCK:2025-02-11:continuous_morning
+    - CN_STOCK:2025-02-12:continuous_afternoon
+    - CN_STOCK:2025-02-12:continuous_morning
+    - CN_STOCK:2025-02-13:continuous_afternoon
+    - CN_STOCK:2025-02-13:continuous_morning
+    - CN_STOCK:2025-02-14:continuous_afternoon
+    - CN_STOCK:2025-02-14:continuous_morning
+    - CN_STOCK:2025-02-17:continuous_afternoon
+    - CN_STOCK:2025-02-17:continuous_morning
+    - CN_STOCK:2025-02-18:continuous_afternoon
+    - CN_STOCK:2025-02-18:continuous_morning
+    - CN_STOCK:2025-02-19:continuous_afternoon
+    - CN_STOCK:2025-02-19:continuous_morning
+    - CN_STOCK:2025-02-20:continuous_afternoon
+    - CN_STOCK:2025-02-20:continuous_morning
+    - CN_STOCK:2025-02-21:continuous_afternoon
+    - CN_STOCK:2025-02-21:continuous_morning
+    - CN_STOCK:2025-02-24:continuous_afternoon
+    - CN_STOCK:2025-02-24:continuous_morning
+    - CN_STOCK:2025-02-25:continuous_afternoon
+    - CN_STOCK:2025-02-25:continuous_morning
+    - CN_STOCK:2025-02-26:continuous_afternoon
+    - CN_STOCK:2025-02-26:continuous_morning
+    - CN_STOCK:2025-02-27:continuous_afternoon
+    - CN_STOCK:2025-02-27:continuous_morning
+    - CN_STOCK:2025-02-28:continuous_afternoon
+    - CN_STOCK:2025-02-28:continuous_morning
+    - CN_STOCK:2025-03-03:continuous_afternoon
+    - CN_STOCK:2025-03-03:continuous_morning
+    - CN_STOCK:2025-03-04:continuous_afternoon
+    - CN_STOCK:2025-03-04:continuous_morning
+    - CN_STOCK:2025-03-05:continuous_afternoon
+    - CN_STOCK:2025-03-05:continuous_morning
+    - CN_STOCK:2025-03-06:continuous_afternoon
+    - CN_STOCK:2025-03-06:continuous_morning
+    - CN_STOCK:2025-03-07:continuous_afternoon
+    - CN_STOCK:2025-03-07:continuous_morning
+    - CN_STOCK:2025-03-10:continuous_afternoon
+    - CN_STOCK:2025-03-10:continuous_morning
+    - CN_STOCK:2025-03-11:continuous_afternoon
+    - CN_STOCK:2025-03-11:continuous_morning
+    - CN_STOCK:2025-03-12:continuous_afternoon
+    - CN_STOCK:2025-03-12:continuous_morning
+    - CN_STOCK:2025-03-13:continuous_afternoon
+    - CN_STOCK:2025-03-13:continuous_morning
+  missing_dependencies: error
+  availability_mode: research_only
+  unknown_availability_policy: event_time_replay
+  sampling:
+    interval: 1s
+    grid_origin: session_start
+    alignment: backward_asof
+    max_feature_age: 5s
+    on_gap: reset
+    on_session_boundary: reset
+  robust_z:
+    baseline_window: 5m
+    min_obs: 100
+    scale: MAD
+    scale_multiplier: 1.4826
+    event_threshold: 3.0
+    strong_event_threshold: 4.0
+    mad_zero_policy: discrete_change
+  cusum:
+    input: robust_z
+    k: 0.5
+    h: 5.0
+    reset_threshold: 0.5
+    reset_duration: 3s
+  items:
+  - item_id: spread_now
+    direction: two_sided
+    detectors:
+    - robust_z
+    - cusum
+  - item_id: obi_touch_now
+    direction: two_sided
+    detectors:
+    - robust_z
+    - cusum
+  - item_id: depth_level_now
+    direction: two_sided
+    detectors:
+    - robust_z
+    - cusum
+  - item_id: quote_interval_now
+    direction: two_sided
+    detectors:
+    - robust_z
+    - cusum
+  - item_id: obi_broad
+    direction: two_sided
+    detectors:
+    - robust_z
+    - cusum
+  - item_id: coverage_stress
+    direction: two_sided
+    detectors:
+    - robust_z
+    - cusum
+  - item_id: size_cost
+    direction: two_sided
+    detectors:
+    - robust_z
+    - cusum
+  - item_id: price_move_fast
+    direction: two_sided
+    detectors:
+    - robust_z
+    - cusum
+  - item_id: price_move_slow
+    direction: two_sided
+    detectors:
+    - robust_z
+    - cusum

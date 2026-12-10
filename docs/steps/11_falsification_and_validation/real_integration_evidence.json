@@ -1,0 +1,125 @@
+{
+  "schema_version": "falsification_real_integration_evidence_v2",
+  "status": "complete_shared_registry_owner_report_only_real_upstream",
+  "does_not_claim": [
+    "future outcome evaluation",
+    "market significance",
+    "holdout validation",
+    "predictive validity",
+    "tradability",
+    "production deployment"
+  ],
+  "request": {
+    "path": "docs/steps/11_falsification_and_validation/real_integration_request.json",
+    "file_hash": "sha256:31a9986e74467ddd84d96eec5a6ced84554c96cda58718f047d1a914dc037d01",
+    "request_key": "step11-real-shared-owner-v1",
+    "request_hash": "sha256:d49f23d5efeb30883d24196abbd2e877d75e9fa043dc2bf4cc3428341f9d8205"
+  },
+  "config": {
+    "path": "docs/steps/11_falsification_and_validation/real_integration.json",
+    "file_hash": "sha256:518513572cc1ea7f375f3add708ecff214dc10946bc2c82521c3c7a73051b029",
+    "config_hash": "sha256:bf65361c6474cfdb645f08b115a0f2dd9d2c3141c8a66cc6294b6551f4783354"
+  },
+  "shared_registry": {
+    "database": "/tmp/quantsage-step11-shared-owner-v1/research.duckdb",
+    "socket": "/tmp/quantsage-step11-shared-owner-v1/owner.sock",
+    "task_kind": "falsification",
+    "dispatch_attempt": 1,
+    "dispatch_status": "DONE",
+    "owner_rpc_methods": [
+      "falsifications.validate",
+      "falsifications.submit",
+      "runs.execute",
+      "runs.get",
+      "runs.list",
+      "falsifications.get"
+    ],
+    "cli_validation": {
+      "run_id": "run_falsification_27ec3b125b1b5ded429a0c98ebb3ee01",
+      "status": "COMPLETE",
+      "dispatch_status": "DONE",
+      "submit_reused": true,
+      "cache_reused": true,
+      "list_schema": "falsification_run_list_v1",
+      "list_count": 1
+    }
+  },
+  "input": {
+    "cube_run_id": "run_discovery_cube_0d84cdd5f4251b2a5612fe16348060e5",
+    "cube_manifest_hash": "sha256:ebaf3a9369340ea293f07969d1d9691909148ba1c93b3c6d84f396ba45749190",
+    "cube_trials_hash": "sha256:a5cdefe093c19bd227e7dbf56bc042afc55959b0c8907cf9236acde04fada205",
+    "cube_cells_hash": "sha256:ba5879ea204bfaf9832377e2f3822e8474c0b3a91891cc936cc9c63c33323c44",
+    "cube_results_hash": "sha256:750b9c9cb28cba9a674a89eeeaa80e5f7281aae2b05660bda85540adb6237b1c",
+    "cube_evidence_hash": "sha256:5e119813d9b16221373e554d7cf42499fc4400f2e2686418fff0db7100270753",
+    "hypothesis_ids": [
+      "H-773063daefb8",
+      "H-b191498c76a4"
+    ],
+    "split_id": "treasury_2025_q1_research_v1",
+    "split_hash": "sha256:18e899dcb2d986a73c8ad2217ebec22a231759403bdd60dd4a0af73064aba2b3"
+  },
+  "run": {
+    "run_id": "run_falsification_27ec3b125b1b5ded429a0c98ebb3ee01",
+    "stage_run_id": "stage_falsification_27ec3b125b1b5ded429a0c98ebb3ee01",
+    "run_identity_hash": "sha256:27ec3b125b1b5ded429a0c98ebb3ee01921424c8df6af08263c7b9d797da2cf1",
+    "code_revision": "falsification_validation_v1+source:e984e724c0a82894",
+    "evaluation_mode": "report_only",
+    "status": "COMPLETE",
+    "stage_status": "SUCCEEDED",
+    "counts": {
+      "reports": 2,
+      "tests": 8,
+      "evidence": 0,
+      "not_testable": 2
+    },
+    "report_statuses": [
+      {
+        "hypothesis_id": "H-773063daefb8",
+        "status": "NOT_TESTABLE",
+        "status_reason": "EVALUATION_NOT_REQUESTED",
+        "n_trials_in_family": 24
+      },
+      {
+        "hypothesis_id": "H-b191498c76a4",
+        "status": "NOT_TESTABLE",
+        "status_reason": "EVALUATION_NOT_REQUESTED",
+        "n_trials_in_family": 24
+      }
+    ],
+    "artifacts": {
+      "registry": "sha256:61375c6994fb1e9d00481ce394e554334c1bf39529b26665d5a48695a343cc67",
+      "reports": "sha256:e76a6bdf0a25ad03b72d75b7fa12c9c66ecb7b05a32f67f54811e0c1cbb8fb09",
+      "tests": "sha256:202389cf43ebe5a0af7724b744cb54e39dd263717a7a55d057066968d956f1b9",
+      "evidence": "sha256:62c9cc4444feab88b02252843bfbb23e06eab0b18fcbbc31aa8fcc0d075abb89",
+      "holdout_ledger": "sha256:3bdfa811af9fe1eb8405af9d4bdde445265027f66188a5c9b0ad262617c32caf",
+      "quality": "sha256:6d332c4b56a871fda4f7b485299c15165eb22cd275029e3eea1992323b81707e",
+      "manifest": "sha256:32e26b7c7fe33c24a13df878ec8c6ed6a20c93662967ccb4c95acd650abf46ab"
+    }
+  },
+  "verification": {
+    "all_upstream_hashes_verified": true,
+    "all_output_schemas_verified": true,
+    "registry_artifacts_reopened_and_verified": true,
+    "idempotent_submit_verified": true,
+    "cached_rerun_verified": true,
+    "owner_socket_and_rpc_verified": true,
+    "cli_validate_submit_execute_get_list_verified": true,
+    "holdout_accessed": false,
+    "holdout_claim_recorded": false,
+    "final_holdout_claim_made": false,
+    "main_registry_modified": false,
+    "main_owner_touched": false
+  },
+  "resource": {
+    "wall_seconds": 0.564,
+    "stage_elapsed_ms": 61.326,
+    "core_elapsed_ms": 29.698
+  },
+  "limitations": [
+    "The real Step10 run is plan_only and has no evaluated outcomes.",
+    "Both real reports are correctly NOT_TESTABLE with EVALUATION_NOT_REQUESTED.",
+    "Synthetic serialized fixtures cover supported, failed replication, multiple-testing null, invalid data, split leakage, placebo falsification, exact holdout-claim rejection and crash recovery.",
+    "The shared Registry claim protects full-mode holdout use within one Registry; a prior ledger artifact is still required for holdout use outside that Registry.",
+    "No production migration, production owner restart or Step12 execution was performed."
+  ]
+}

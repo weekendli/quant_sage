@@ -1,5 +1,7 @@
 # QuantSage 简化领域模型
 
+Step 08–12 自动研究的领域扩展见 [Auto Research 领域模型](AUTO_RESEARCH_DOMAIN_MODEL.md)。
+
 实现方案见 [IMPLEMENTATION_DESIGN.md](IMPLEMENTATION_DESIGN.md)：统一 DuckDB 元数据/运行/结果索引，Parquet 存数值。
 
 

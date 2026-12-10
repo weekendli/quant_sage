@@ -1,0 +1,85 @@
+{
+  "schema_version": "cube_real_integration_evidence_v1",
+  "status": "complete_for_bounded_real_plan_only_run",
+  "does_not_claim": [
+    "future outcome evaluation",
+    "empirical significance",
+    "holdout validation",
+    "predictive validity",
+    "tradability",
+    "production deployment"
+  ],
+  "config": {
+    "path": "docs/steps/10_discovery_cube/real_integration.json",
+    "file_hash": "sha256:03039918035840108b749206a5401b9164fc7267afc050a103a149fdfcd87e29"
+  },
+  "input": {
+    "hypothesis_run_id": "run_hypothesis_f4ab61137fcf7860a600c326b50841a2",
+    "hypothesis_registry_artifact_id": "art_6dd7cb000c2c8b32256c558224f573413e5748abd2eac9046cb421bc2a5c32d1",
+    "hypothesis_registry_content_hash": "sha256:6dd7cb000c2c8b32256c558224f573413e5748abd2eac9046cb421bc2a5c32d1",
+    "hypothesis_ids": [
+      "H-773063daefb8",
+      "H-b191498c76a4"
+    ],
+    "split_id": "treasury_2025_q1_research_v1",
+    "split_hash": "sha256:18e899dcb2d986a73c8ad2217ebec22a231759403bdd60dd4a0af73064aba2b3",
+    "instrument_id": "T2503",
+    "session_id": "CN_STOCK:2025-01-02:continuous_morning",
+    "discovery_scope": {
+      "start": "2025-01-02T01:30:00+00:00",
+      "end": "2025-01-02T03:30:00+00:00"
+    }
+  },
+  "run": {
+    "artifact_root": "/tmp/quantsage-step10-real",
+    "run_id": "run_discovery_cube_0d84cdd5f4251b2a5612fe16348060e5",
+    "stage_run_id": "stage_discovery_cube_0d84cdd5f4251b2a5612fe16348060e5",
+    "run_identity_hash": "sha256:0d84cdd5f4251b2a5612fe16348060e51011b211316fb6f2c5c3b5f02410fe40",
+    "config_hash": "sha256:c0033a857247e24be647ac5d02cd1b8f24210767c48e48ef3503b33a9e13b8ae",
+    "code_revision": "discovery_cube_v1+source:5f064f359dd1831a",
+    "evaluation_mode": "plan_only",
+    "status": "COMPLETE",
+    "cached_on_retry": true,
+    "counts": {
+      "hypotheses": 2,
+      "proposed_trials": 24,
+      "accepted_trials": 8,
+      "budget_rejected_trials": 16,
+      "registered_cells": 8,
+      "result_rows": 8,
+      "evidence_rows": 8
+    },
+    "artifacts": {
+      "registry": "sha256:490fbc3810fcf585f2a070602ff5ed3c77ef018fe66417373585f6990c86a499",
+      "cells": "sha256:ba5879ea204bfaf9832377e2f3822e8474c0b3a91891cc936cc9c63c33323c44",
+      "trials": "sha256:a5cdefe093c19bd227e7dbf56bc042afc55959b0c8907cf9236acde04fada205",
+      "results": "sha256:750b9c9cb28cba9a674a89eeeaa80e5f7281aae2b05660bda85540adb6237b1c",
+      "evidence": "sha256:5e119813d9b16221373e554d7cf42499fc4400f2e2686418fff0db7100270753",
+      "quality": "sha256:95caffad18a3cdd18c0bd0f7f535e4440cca26b5b69de2641e0ccfd5e0d48531",
+      "manifest": "sha256:ebaf3a9369340ea293f07969d1d9691909148ba1c93b3c6d84f396ba45749190"
+    }
+  },
+  "verification": {
+    "all_input_hashes_verified": true,
+    "all_arrow_schemas_verified": true,
+    "all_cells_unique": true,
+    "all_trials_retained": true,
+    "holdout_used_for_candidate_generation": false,
+    "future_outcome_evaluation_executed": false,
+    "cached_rerun_verified": true,
+    "main_registry_modified": false,
+    "main_owner_touched": false
+  },
+  "resource": {
+    "wall_seconds": 0.36,
+    "core_elapsed_ms": 125.503,
+    "max_rss_kib": 148360,
+    "swap": false
+  },
+  "limitations": [
+    "The real run is plan_only because no frozen future-outcome price series was selected for Step10 evaluation.",
+    "This validates cell planning, budget accounting and artifact lineage, not predictive efficacy.",
+    "Only clock-time horizons are supported in this increment.",
+    "Shared Registry Run/stage, owner queue and runs.* RPC integration remain pending."
+  ]
+}

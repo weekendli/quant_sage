@@ -96,7 +96,7 @@ H = {1s,3s,1m,5m,10m,15m,30m,60m}
 | F09 `active_flow_imb` | 累计主动买/卖量及 reset 标记 | `(B_h-S_h)/(B_h+S_h)` | H / 8 |
 | F10 `volume_to_depth` | `trade_volume_interval`, `depth_ref` | `sum_h(trade_volume_interval)/Dbar_h` | H / 8 |
 | F11 `mid_move_ticks` | `mid`, `tick_size` | `M_h`，起点取原规格指定的过去有效快照 | H / 8 |
-| F12 `flow_impact_eff` | 与 F09/F10/F11 共享依赖 | `sign(NF_h)*M_h/(abs(NF_h)/Dbar_h+epsilon)`，`NF_h=B_h-S_h` | H / 8 |
+| F12 `flow_impact_eff` | 累计主动买/卖量及 reset、`depth_ref`、`mid`、`tick_size` | `sign(NF_h)*M_h/(abs(NF_h)/Dbar_h+epsilon)`，`NF_h=B_h-S_h` | H / 8 |
 | **合计** | | 定义数，不保证每个快照有 432 个有效值 | **432** |
 
 本 pack 具有三种分解，不能一律实现成同名 primitive 的窗口均值：
@@ -125,7 +125,28 @@ F11 = M_h
 F12 = sign(NF_h) * M_h / (abs(NF_h)/Dbar_h + epsilon)
 ```
 
+显式配方 `business_mid_return_pct@3.0.0` 复用 F11 的端点、session 和缺口规则，
+输入仅为 mid，输出 `100 × (mid(t) − mid(t−L)) / mid(t−L)`，单位为 percent。
+两个端点必须有限且为正，零分母和无效价格返回空值并记录原因。
+
+新版 F12 的必需角色严格为
+`buy, sell, buy_reset, sell_reset, depth, mid, tick`；原公式不使用区间
+`trade_volume_interval`，因此 F12 的模板、recipe、依赖闭包、执行读取和 gap
+检查均不得要求 volume。F10 仍独立依赖 volume。
+
+单位契约：F10 是两个同源 size 量相除，输出 `dimensionless`；F12 描述每单位
+normalized-flow 的 tick 位移，输出 `ticks`；因 F12 epsilon 与
+`abs(NF_h)/Dbar_h` 相加，epsilon 为 `dimensionless`。数值公式及默认 epsilon
+`1e-12` 不变。
+
 累计量和 mid 使用统一 backward as-of 规则：各自在同 session 内取满足 `event_time <= t-L` 的最近有效观察；因有效掩码不同，实际命中的记录可以不同，须保存各自源 ID/时间。`max_endpoint_age=(t-L)-matched_time` 的上限须显式配置并冻结，超限输出 NA；未配置则拒绝相关定义执行。端点无效、历史不足、窗口内 reset/相关缺口、零分母或无有效深度都按依赖规则传播 NA；仅 F12 使用原公式中的 epsilon。
+
+F09 的 buy/sell、F11 的 mid、F12 的 buy/sell/mid 除检查名义窗口
+`(t-L,t]` 外，还须检查实际命中时间 `m <= t-L` 到名义起点之间的
+`(m,t-L]` 字段相关 gap。bridge 与名义窗口证据去重合并；命中记录与同时间
+gap 证据冲突时保守输出 NA。该检查不改变原窗口样本集合、as-of 方向、
+session、endpoint age 或授权历史边界。reset 检查从各自实际累计端点开始，
+因此端点之前已建立的新累计基准不会永久阻断，端点之后的 reset 仍使窗口失效。
 
 命名严格沿原规格 §7，例如 `obi__d0__h3s`、`min_coverage__d3__q50__h10m`。参数保存数值/语义枚举，序列化时只加一次 `d/q/h` 前缀；不得输出 `dd0/qq50`。
 
@@ -145,7 +166,12 @@ F12 = sign(NF_h) * M_h / (abs(NF_h)/Dbar_h + epsilon)
 
 窗口内累计量 reset 导致相关 flow factors 为 NA；不能只比较端点来漏掉中途重置。F06 有效均值必须同时输出总快照数、实际可完成快照数与比例，避免 NA 筛选后丢失可见深度不足的信息。
 
-成交量未验证及对账不一致仅警告，保留原生区间量并传递原因/计数，不单独使 F09/F10/F12 失效。缺少行情推荐按 [gap_policy_v1](../../IMPLEMENTATION_DESIGN.md#64-缺少行情的推荐处理机制) 处理：影响依赖的已知缺口/超限观察间隔使窗口 NA，重新积累完整 L 后恢复；F06 的不可完成快照仍按原公式有效均值处理，不等同于源行情缺口。输出按 exchange/instrument_id/trade_date 分区。
+成交量未验证及对账不一致仅警告，保留其依赖场景中的原生区间量并传递原因/计数；F12 不因该警告或任何区间 volume 状态失效，F10 仍按自己的 volume 质量规则处理。缺少行情推荐按 [gap_policy_v1](../../IMPLEMENTATION_DESIGN.md#64-缺少行情的推荐处理机制) 处理：影响依赖的已知缺口/超限观察间隔使窗口 NA，重新积累完整 L 后恢复；F06 的不可完成快照仍按原公式有效均值处理，不等同于源行情缺口。输出按 exchange/instrument_id/trade_date 分区。
+
+`business_window_audit_v3` 新增 `count_basis`。F12 的 `n_total`/`n_valid`
+表示 `(t-L,t]` 内窗口深度观察的总数/有限值数，`valid_ratio=n_valid/n_total`；
+不能沿用区间成交量计数，也不能用最终值是否非空替代窗口质量计数。窗口 gap
+lineage 独立保留，不因分母计数改变而丢失。
 
 输出原规格 §8 的 factor 表字段，并按共同契约增加 `session_id,event_time,available_time,availability_status,feature_id,input_artifact_ids` 和有效样本/窗口信息。语义待明确与输入数据不足是不同状态，不能用同一个 NA 原因混淆。
 

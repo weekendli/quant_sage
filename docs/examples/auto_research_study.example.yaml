@@ -1,0 +1,42 @@
+# 统一入口设计样例。方法与协议引用是拟议 ID，需完成实现和绑定后才能执行。
+schema_version: auto_research_study_v1
+study_id: depth_shock_spread_by_volatility
+search_family_id: liquidity_resiliency_v1
+hypothesis:
+  mechanism: 深度骤降削弱流动性缓冲，高波动背景下报价恢复可能更慢。
+  prediction: 高波动层的冲击后价差扩大超额概率高于低波动层。
+  rival: 开收盘效应或冲击前盘口差异可解释观察到的差距。
+  falsifier: 匹配并控制时段后，独立分区交互效应的置信区间上界仍低于预定实质门槛。区间跨越门槛则判为不确定。
+data:
+  # Q1 study 用于回放与标识特征口径。后续分区分别解析和绑定同口径产物。
+  feature_event_reference_study: treasury_2025_q1_low_redundancy
+  trend_reference_study: treasury_2025_q1_trend60_supported_v1
+  split_manifest_ref: TO_BIND
+  smoke_availability: research_only
+  inference_availability: strict
+discovery:
+  trigger: {item: depth_level_now, event: POINT_SHOCK, direction: lower}
+  context_ref: confirmed_volatility_before_shock@1
+  method_ref: fixed_horizon_contrast@1
+  control_ref: pre_shock_matched_controls@1
+  outcome_ref: spread_widening_from_pre_shock_ge_one_tick@1
+  # 固定一个主要窗口，另两个探索窗口计入同家族试验账本。
+  primary_horizon_seconds: 60
+  exploratory_horizons_seconds: [30, 120]
+  max_cells: 12
+development:
+  protocol_ref: chronological_walk_forward_with_placebo@1
+validation:
+  # 示例预算。实际日期、功效与合格交易日要求须在读取验证结果前冻结。
+  protocol_ref: one_shot_later_calendar_holdout@1
+  min_calendar_months: 6
+  require_longer_than_discovery: true
+  min_matched_trading_days: 20
+  estimator: matched_risk_difference_interaction
+  null_upper_bound_pp: 5
+  direction: greater
+  multiplicity: benjamini_yekutieli
+  alpha: 0.05
+execution:
+  runtime_llm_calls: 0
+  seed: 42

@@ -36,6 +36,10 @@ class ResearchService:
         self._registry = registry
         self._repository = ResearchRepository(registry)
         self._catalog = FeatureCatalog(registry)
+        self._discovery_instance = None
+        self._scheduler_queries_instance = None
+        self._recovery_executor_instance = None
+        self._recovery_executor_fault_hook = None
 
     def register_provider(self, document: Mapping[str, Any]) -> dict[str, Any]:
         return self._catalog.register_provider(document)
@@ -82,6 +86,134 @@ class ResearchService:
         """Return a bounded, stable page of registered Feature definitions."""
         return self._catalog.list_feature_page(filters, limit=limit, cursor=cursor)
 
+    def list_capabilities(self, *, category: str | None = None, kind: str | None = None,
+                          q: str | None = None, status: str | None = None,
+                          origin: str | None = None, limit: int = 50,
+                          cursor: str | None = None) -> dict[str, Any]:
+        return self._discovery().capabilities(
+            category=category, kind=kind, q=q, status=status, origin=origin,
+            limit=limit, cursor=cursor,
+        )
+
+    def get_environment(self, *, probe: bool = False) -> dict[str, Any]:
+        return self._discovery().environment(probe=probe)
+
+    def list_sources(self, *, q: str | None = None, source_id: str | None = None,
+                     limit: int = 50, cursor: str | None = None) -> dict[str, Any]:
+        return self._discovery().list_sources(
+            q=q, source_id=source_id, limit=limit, cursor=cursor,
+        )
+
+    def list_studies(self, *, q: str | None = None, status: str | None = None,
+                     source_ref: str | None = None, limit: int = 50,
+                     cursor: str | None = None) -> dict[str, Any]:
+        return self._discovery().list_studies(
+            q=q, status=status, source_ref=source_ref, limit=limit, cursor=cursor,
+        )
+
+    def list_study_history(self, *, study_id: str, limit: int = 50,
+                           cursor: str | None = None) -> dict[str, Any]:
+        return self._discovery().study_history(
+            study_id=study_id, limit=limit, cursor=cursor,
+        )
+
+    def list_feature_sets(self, *, q: str | None = None, study_id: str | None = None,
+                          feature_set_id: str | None = None, status: str | None = None,
+                          limit: int = 50, cursor: str | None = None) -> dict[str, Any]:
+        return self._discovery().list_feature_sets(
+            q=q, study_id=study_id, feature_set_id=feature_set_id, status=status,
+            limit=limit, cursor=cursor,
+        )
+
+    def list_research_runs(self, *, study_id: str | None = None,
+                           feature_set_ref: str | None = None, status: str | None = None,
+                           source_ref: str | None = None, instrument_id: str | None = None,
+                           start: str | None = None, end: str | None = None,
+                           limit: int = 50,
+                           cursor: str | None = None) -> dict[str, Any]:
+        return self._discovery().list_runs(
+            study_id=study_id, feature_set_ref=feature_set_ref, status=status,
+            source_ref=source_ref, instrument_id=instrument_id, start=start, end=end,
+            limit=limit, cursor=cursor,
+        )
+
+    def result_lineage(self, *, result_id: str, study_id: str, limit: int = 50,
+                       cursor: str | None = None) -> dict[str, Any]:
+        return self._discovery().result_lineage(
+            result_id=result_id, study_id=study_id, limit=limit, cursor=cursor,
+        )
+
+    def scheduler_summary(self, *, owner: Mapping[str, Any] | None = None) -> dict[str, Any]:
+        """Return global task/queue counts plus a bounded owner evidence sample."""
+        return self._scheduler_queries().summary(owner=owner)
+
+    def scheduler_tasks(
+        self,
+        *,
+        view: str | None = None,
+        task_kind: str | None = None,
+        dispatch_status: str | None = None,
+        run_status: str | None = None,
+        run_id: str | None = None,
+        run_id_prefix: str | None = None,
+        created_from: str | None = None,
+        created_to: str | None = None,
+        limit: int = 50,
+        cursor: str | None = None,
+    ) -> dict[str, Any]:
+        """Return a bounded, keyset-paginated page of unified Scheduler tasks."""
+        return self._scheduler_queries().list_tasks(
+            view=view,
+            task_kind=task_kind,
+            dispatch_status=dispatch_status,
+            run_status=run_status,
+            run_id=run_id,
+            run_id_prefix=run_id_prefix,
+            created_from=created_from,
+            created_to=created_to,
+            limit=limit,
+            cursor=cursor,
+        )
+
+    def scheduler_task(
+        self,
+        run_id: str,
+        *,
+        owner: Mapping[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        """Return one bounded Scheduler detail without a heavy Run reconstruction."""
+        return self._scheduler_queries().detail(run_id, owner=owner)
+
+    def scheduler_task_stages(
+        self,
+        run_id: str,
+        *,
+        limit: int = 50,
+        cursor: str | None = None,
+    ) -> dict[str, Any]:
+        """Return one bounded stage page for a Scheduler task."""
+        return self._scheduler_queries().stages(
+            run_id,
+            limit=limit,
+            cursor=cursor,
+        )
+
+    def scheduler_task_refs(
+        self,
+        run_id: str,
+        *,
+        section: str,
+        limit: int = 50,
+        cursor: str | None = None,
+    ) -> dict[str, Any]:
+        """Return one bounded input or artifact reference page."""
+        return self._scheduler_queries().refs(
+            run_id,
+            section=section,
+            limit=limit,
+            cursor=cursor,
+        )
+
     def plan_run(self, request: Mapping[str, Any]) -> dict[str, Any]:
         return self._run_planner().plan_run(request)
 
@@ -92,16 +224,185 @@ class ResearchService:
         )
 
     def get_run(self, run_id: str) -> dict[str, Any]:
+        task_kind = self._registry.get_run_task_kind(run_id)
+        if task_kind == "event":
+            from .event_scheduling import get_event_run
+
+            return get_event_run(self._registry, run_id)
+        if task_kind == "composite":
+            from .composite_scheduling import get_composite_run
+
+            return get_composite_run(self._registry, run_id)
+        if task_kind == "phenomenon":
+            from .phenomenon_scheduling import get_phenomenon_run
+
+            return get_phenomenon_run(self._registry, run_id)
+        if task_kind == "falsification":
+            from .falsification_scheduling import get_falsification_run
+
+            return get_falsification_run(self._registry, run_id)
         return self._run_planner().get_run(run_id)
 
     def execute_run(self, run_id: str, *, fault_hook=None) -> dict[str, Any]:
+        task_kind = self._registry.get_run_task_kind(run_id)
+        if task_kind == "event":
+            from .event_scheduling import execute_event_run
+
+            return execute_event_run(
+                self._registry, run_id, fault_hook=fault_hook,
+            )
+        if task_kind == "composite":
+            from .composite_scheduling import execute_composite_run
+
+            return execute_composite_run(
+                self._registry, run_id, fault_hook=fault_hook,
+            )
+        if task_kind == "phenomenon":
+            from .phenomenon_scheduling import execute_phenomenon_run
+
+            return execute_phenomenon_run(
+                self._registry, run_id, fault_hook=fault_hook,
+            )
+        if task_kind == "falsification":
+            from .falsification_scheduling import execute_falsification_run
+
+            return execute_falsification_run(
+                self._registry, run_id, fault_hook=fault_hook,
+            )
         return self._run_executor(fault_hook=fault_hook).execute_run(run_id)
 
     def resume_run(self, run_id: str, *, fault_hook=None) -> dict[str, Any]:
+        task_kind = self._registry.get_run_task_kind(run_id)
+        if task_kind == "event":
+            from .event_scheduling import execute_event_run
+
+            return execute_event_run(
+                self._registry, run_id, fault_hook=fault_hook,
+            )
+        if task_kind == "composite":
+            from .composite_scheduling import execute_composite_run
+
+            return execute_composite_run(
+                self._registry, run_id, fault_hook=fault_hook,
+            )
+        if task_kind == "phenomenon":
+            from .phenomenon_scheduling import execute_phenomenon_run
+
+            return execute_phenomenon_run(
+                self._registry, run_id, fault_hook=fault_hook,
+            )
+        if task_kind == "falsification":
+            from .falsification_scheduling import execute_falsification_run
+
+            return execute_falsification_run(
+                self._registry, run_id, fault_hook=fault_hook,
+            )
         return self._run_executor(fault_hook=fault_hook).resume_run(run_id)
 
     def recover_runs(self, run_id: str | None = None) -> dict[str, Any]:
+        if run_id is not None and self._registry.get_run_task_kind(run_id) != "feature":
+            return self.get_run(run_id)
         return self._run_executor().recover(run_id)
+
+    def recover_startup_candidates(self) -> dict[str, Any]:
+        return self._recovery_executor(None).recover_startup_candidates()
+
+    def recover_historical_run_page(
+        self,
+        *,
+        max_runs: int = 1,
+        fault_hook=None,
+    ) -> dict[str, Any]:
+        return self._recovery_executor(fault_hook).recover_historical_run_page(
+            max_runs=max_runs,
+        )
+
+    def scan_orphan_receipts(
+        self,
+        *,
+        known_run_ids: set[str] | None = None,
+        max_files: int = 4096,
+        fault_hook=None,
+    ) -> dict[str, Any]:
+        return self._recovery_executor(fault_hook).scan_orphan_receipts(
+            known_run_ids=known_run_ids,
+            max_files=max_files,
+        )
+
+    def list_task_runs(
+        self,
+        *,
+        task_kind: str,
+        offset: int = 0,
+        limit: int = 50,
+    ) -> dict[str, Any]:
+        """Bounded typed Run listing over the shared Registry truth."""
+        if task_kind == "event":
+            from .event_scheduling import list_event_runs
+
+            return list_event_runs(self._registry, offset=offset, limit=limit)
+        if task_kind == "composite":
+            from .composite_scheduling import list_composite_runs
+
+            return list_composite_runs(
+                self._registry, offset=offset, limit=limit,
+            )
+        if task_kind == "phenomenon":
+            from .phenomenon_scheduling import list_phenomenon_runs
+
+            return list_phenomenon_runs(
+                self._registry, offset=offset, limit=limit,
+            )
+        if task_kind == "falsification":
+            from .falsification_scheduling import list_falsification_runs
+
+            return list_falsification_runs(
+                self._registry, offset=offset, limit=limit,
+            )
+        if task_kind != "all":
+            raise ResearchValidationError(
+                "task_kind must be feature, event, composite, phenomenon, "
+                "falsification, or all"
+            )
+        run_ids, truncated = self._registry.list_task_runs(
+            task_kind="all", offset=offset, limit=limit,
+        )
+        items = []
+        for run_id in run_ids:
+            kind = self._registry.get_run_task_kind(run_id)
+            if kind == "event":
+                from .event_scheduling import get_event_run
+
+                items.append(get_event_run(
+                    self._registry, run_id, verify_artifacts=False,
+                ))
+            elif kind == "composite":
+                from .composite_scheduling import get_composite_run
+
+                items.append(get_composite_run(
+                    self._registry, run_id, verify_artifacts=False,
+                ))
+            elif kind == "phenomenon":
+                from .phenomenon_scheduling import get_phenomenon_run
+
+                items.append(get_phenomenon_run(
+                    self._registry, run_id, verify_artifacts=False,
+                ))
+            elif kind == "falsification":
+                from .falsification_scheduling import get_falsification_run
+
+                items.append(get_falsification_run(
+                    self._registry, run_id, verify_artifacts=False,
+                ))
+            else:
+                items.append(self.get_run(run_id))
+        return {
+            "schema_version": "task_run_list_v1",
+            "items": items,
+            "offset": offset,
+            "next_offset": offset + len(items) if truncated else None,
+            "truncated": truncated,
+        }
 
     def list_results(self, filters: Mapping[str, Any] | None = None, *, limit: int = 100,
                      cursor: str | None = None, verify: bool = True) -> dict[str, Any]:
@@ -150,6 +451,22 @@ class ResearchService:
             ArtifactStore(self._registry.path.parent / "artifacts"),
         )
 
+    def _discovery(self):
+        if self._discovery_instance is None:
+            from .discovery import ResearchDiscovery
+
+            self._discovery_instance = ResearchDiscovery(
+                self._registry, self._repository,
+            )
+        return self._discovery_instance
+
+    def _scheduler_queries(self):
+        if self._scheduler_queries_instance is None:
+            from .scheduler_queries import SchedulerQueries
+
+            self._scheduler_queries_instance = SchedulerQueries(self._registry)
+        return self._scheduler_queries_instance
+
     def _run_executor(self, *, fault_hook=None):
         from .execution import ResearchExecutor
 
@@ -157,6 +474,17 @@ class ResearchService:
             self._registry, ArtifactStore(self._registry.path.parent / "artifacts"),
             self._catalog, fault_hook=fault_hook,
         )
+
+    def _recovery_executor(self, fault_hook):
+        if (
+            self._recovery_executor_instance is None
+            or self._recovery_executor_fault_hook is not fault_hook
+        ):
+            self._recovery_executor_instance = self._run_executor(
+                fault_hook=fault_hook,
+            )
+            self._recovery_executor_fault_hook = fault_hook
+        return self._recovery_executor_instance
 
     def _run_planner(self):
         from .planner import RunPlanner

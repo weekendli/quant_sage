@@ -37,6 +37,19 @@ from quantsage_discovery.core.types import (
 )
 from quantsage_discovery.core.utils import canonical_json
 
+from .audit_storage import exception_audit, write_audit_parquet
+from .business_windows import (
+    BUSINESS_AUDIT_SCHEMA,
+    BUSINESS_AUDIT_SCHEMA_VERSION,
+    BUSINESS_AUDIT_SCHEMA_VERSION_V2,
+    BUSINESS_AUDIT_TYPE,
+    SUPPORTED_BUSINESS_AUDIT_SCHEMA_VERSIONS,
+    UnsupportedBusinessImplementationError,
+    compute_business_window,
+    ensure_dispatch_supported,
+    validate_business_audit_parquet,
+    validate_business_audit_parquet_v2,
+)
 from .catalog import FeatureCatalog
 from .errors import (
     PlanChangedError,
@@ -46,6 +59,16 @@ from .errors import (
     UnknownReferenceError,
 )
 from .execution_view import active_linked_result
+from .gap_policy import GAP_POLICY_VERSION
+from .l2_primitives import (
+    L2_PRIMITIVE_AUDIT_SCHEMA,
+    L2_PRIMITIVE_AUDIT_SCHEMA_VERSION,
+    L2_PRIMITIVE_AUDIT_TYPE,
+    compute_l2_primitive,
+    primitive_source_fields,
+    validate_l2_primitive_audit_parquet,
+)
+from .onboarding_adapter import OnboardingDataSourceReader
 from .planner import RunPlanner
 from .providers import (
     FEATURE_VALUES_ARTIFACT_TYPE,
@@ -57,10 +80,31 @@ from .providers import (
 )
 from .repository import ResearchRepository
 from .schemas import parse_versioned_ref
+from .statistical_windows import (
+    STATISTICAL_AUDIT_SCHEMA,
+    STATISTICAL_AUDIT_SCHEMA_VERSION,
+    STATISTICAL_AUDIT_SCHEMA_VERSION_V2,
+    STATISTICAL_AUDIT_TYPE,
+    SUPPORTED_STATISTICAL_AUDIT_SCHEMA_VERSIONS,
+    UnsupportedStatisticalImplementationError,
+    compute_statistical_window,
+    validate_statistical_audit_parquet,
+    validate_statistical_audit_parquet_v2,
+    validate_statistical_input,
+)
+from .statistical_windows import (
+    ensure_dispatch_supported as ensure_statistical_dispatch_supported,
+)
 
 _SAFE_PATH_PART = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*$")
 _DURATION_NS = re.compile(r"^(\d+)ns$")
 _RECEIPT_SCHEMA = "publication_receipt_v1"
+_ORPHAN_SCAN_SCHEMA = "research_orphan_receipt_scan_v1"
+_ORPHAN_SCAN_FILE = "research_orphan_receipts.json"
+_HISTORICAL_RECOVERY_SCHEMA = "research_historical_recovery_v1"
+_HISTORICAL_RECOVERY_FILE = "research_historical_runs.json"
+_RECEIPT_INVENTORY_SCHEMA = "research_receipt_inventory_v1"
+_RECEIPT_INVENTORY_FILE = "research_receipt_inventory.json"
 
 
 def _now() -> str:
@@ -112,10 +156,37 @@ class ResearchExecutor:
         if fault_hook is not None and not callable(fault_hook):
             raise TypeError("fault_hook must be callable or None")
         self._fault_hook = fault_hook
+        self._source_reader_cache: dict[tuple[str, int], OnboardingDataSourceReader] = {}
+        self._receipt_inventory_cache: dict[str, Any] | None = None
         self._store.register_validator(
             FEATURE_VALUES_ARTIFACT_TYPE,
             FEATURE_VALUES_SCHEMA_VERSION,
             validate_feature_values_parquet,
+        )
+        self._store.register_validator(
+            L2_PRIMITIVE_AUDIT_TYPE,
+            L2_PRIMITIVE_AUDIT_SCHEMA_VERSION,
+            validate_l2_primitive_audit_parquet,
+        )
+        self._store.register_validator(
+            BUSINESS_AUDIT_TYPE,
+            BUSINESS_AUDIT_SCHEMA_VERSION,
+            validate_business_audit_parquet,
+        )
+        self._store.register_validator(
+            BUSINESS_AUDIT_TYPE,
+            BUSINESS_AUDIT_SCHEMA_VERSION_V2,
+            validate_business_audit_parquet_v2,
+        )
+        self._store.register_validator(
+            STATISTICAL_AUDIT_TYPE,
+            STATISTICAL_AUDIT_SCHEMA_VERSION,
+            validate_statistical_audit_parquet,
+        )
+        self._store.register_validator(
+            STATISTICAL_AUDIT_TYPE,
+            STATISTICAL_AUDIT_SCHEMA_VERSION_V2,
+            validate_statistical_audit_parquet_v2,
         )
 
     def find_verified_result(self, run_context_dict: dict[str, Any], work: dict[str, Any],
@@ -261,7 +332,7 @@ class ResearchExecutor:
                 ),
             })
         identity = {
-            "schema_version": "feature_computation_identity_v1",
+            "schema_version": "feature_computation_identity_v2",
             "feature_ref": work["feature_ref"],
             "definition_hash": work["definition_hash"],
             "source_ref": work["source_ref"],
@@ -272,6 +343,9 @@ class ResearchExecutor:
             },
             "partition_scope": work["partition_scope"],
             "required_history": work["required_history"],
+            "read_scope": work.get("read_scope"),
+            "gap_policy_version": GAP_POLICY_VERSION,
+            "gap_manifest_ref": self._source(work["source_ref"]).get("gap_manifest_ref"),
             "input_result_refs": dependency_identity,
             "implementation": feature.get("implementation", {}),
             "runtime": {
@@ -344,8 +418,12 @@ class ResearchExecutor:
             raise WorkflowError(f"FeatureResult {result_id} input feature lineage does not match")
 
         artifacts = self._verify_result_artifacts(result)
-        if sum(ref.row_count or 0 for ref in artifacts) != n_total:
-            raise WorkflowError(f"FeatureResult {result_id} row count does not match artifacts")
+        primary_rows = sum(
+            ref.row_count or 0 for ref in artifacts
+            if ref.artifact_type == FEATURE_VALUES_ARTIFACT_TYPE
+        )
+        if primary_rows != n_total:
+            raise WorkflowError(f"FeatureResult {result_id} row count does not match value artifacts")
         for input_result in input_results:
             self._verify_stored_result(input_result, seen)
         return artifacts
@@ -371,14 +449,27 @@ class ResearchExecutor:
         if not isinstance(descriptors, list) or not descriptors:
             raise WorkflowError("FeatureResult artifacts must be a non-empty array")
         refs = []
+        primary_refs = []
         for descriptor in descriptors:
             if not isinstance(descriptor, dict) or not isinstance(descriptor.get("artifact_ref"), dict):
                 raise WorkflowError("FeatureResult artifact descriptor is malformed")
             ref = ArtifactRef.from_dict(descriptor["artifact_ref"])
             if descriptor.get("hash") != ref.content_hash:
                 raise WorkflowError("FeatureResult artifact descriptor hash does not match its ref")
-            if (ref.artifact_type != FEATURE_VALUES_ARTIFACT_TYPE
-                    or ref.schema_version != FEATURE_VALUES_SCHEMA_VERSION):
+            supported = (
+                ref.artifact_type == FEATURE_VALUES_ARTIFACT_TYPE
+                and ref.schema_version == FEATURE_VALUES_SCHEMA_VERSION
+            ) or (
+                ref.artifact_type == L2_PRIMITIVE_AUDIT_TYPE
+                and ref.schema_version == L2_PRIMITIVE_AUDIT_SCHEMA_VERSION
+            ) or (
+                ref.artifact_type == BUSINESS_AUDIT_TYPE
+                and ref.schema_version in SUPPORTED_BUSINESS_AUDIT_SCHEMA_VERSIONS
+            ) or (
+                ref.artifact_type == STATISTICAL_AUDIT_TYPE
+                and ref.schema_version in SUPPORTED_STATISTICAL_AUDIT_SCHEMA_VERSIONS
+            )
+            if not supported:
                 raise WorkflowError("FeatureResult artifact has an unsupported schema")
             expected = {
                 "run_id": result["producer_run_id"],
@@ -389,10 +480,14 @@ class ResearchExecutor:
                 "split_id": result["split_ref"]["split_id"],
             }
             self._store.verify(ref, expected=expected)
-            if ref.row_count != result["quality"]["n_total"]:
-                raise WorkflowError("FeatureResult quality count does not match artifact row count")
+            if ref.artifact_type == FEATURE_VALUES_ARTIFACT_TYPE:
+                primary_refs.append(ref)
             refs.append(ref)
-        validate_feature_result_payload(refs, result)
+        if not primary_refs:
+            raise WorkflowError("FeatureResult has no primary feature_values artifact")
+        if sum(ref.row_count or 0 for ref in primary_refs) != result["quality"]["n_total"]:
+            raise WorkflowError("FeatureResult quality count does not match value artifacts")
+        validate_feature_result_payload(primary_refs, result)
         return refs
 
     def _record_result_health(self, result: dict[str, Any], reason: str) -> dict[str, Any] | None:
@@ -451,11 +546,40 @@ class ResearchExecutor:
         """Resume the original frozen work graph after recovering durable publications."""
         return self.execute_run(run_id)
 
+    def recover_startup_candidates(self) -> dict[str, Any]:
+        """Repair interrupted stage markers without reconstructing frozen plans."""
+        run_ids = self._registry.list_recovery_run_ids()
+        reconciled = []
+        for run_id in run_ids:
+            stage_ids = self._registry.list_running_stage_ids(run_id)
+            for stage_run_id in stage_ids:
+                self._registry.set_research_work_pending(
+                    stage_run_id,
+                    reason="Executor stopped while this attempt was marked RUNNING",
+                )
+            reconciled.append({
+                "run_id": run_id,
+                "stage_runs_reconciled": len(stage_ids),
+            })
+        return {
+            "schema_version": "run_startup_recovery_v1",
+            "candidate_run_ids": run_ids,
+            "runs": reconciled,
+        }
+
     def recover(self, run_id: str | None = None) -> dict[str, Any]:
         """Repair receipt/index mismatches without dispatching unfinished numerical work."""
-        run_ids = [run_id] if run_id is not None else [
-            run["run_id"] for run in self._registry.list_research_runs()
-        ]
+        run_ids = (
+            [run_id] if run_id is not None
+            else self._registry.list_research_run_ids()
+        )
+        recovered = self._recover_run_ids(run_ids)
+        if run_id is not None:
+            return recovered[0]
+        self.scan_orphan_receipts(known_run_ids=set(run_ids))
+        return {"schema_version": "run_recovery_v1", "runs": recovered}
+
+    def _recover_run_ids(self, run_ids: list[str]) -> list[dict[str, Any]]:
         recovered = []
         for candidate_run_id in run_ids:
             with self._run_lock(candidate_run_id):
@@ -464,20 +588,391 @@ class ResearchExecutor:
                 self._reconcile_running_work(candidate_run_id)
                 self._update_run_summary(candidate_run_id)
                 recovered.append(self._planner.get_run(candidate_run_id))
-        if run_id is not None:
-            return recovered[0]
-        receipt_root = self._store.root / ".receipts" / "research"
-        if receipt_root.exists():
-            known_runs = set(run_ids)
-            for path in sorted(receipt_root.rglob("*.json")):
-                if path.name.endswith(".reason.json"):
+        return recovered
+
+    def _orphan_scan_path(self) -> Path:
+        return self._store.root / ".recovery" / _ORPHAN_SCAN_FILE
+
+    def _receipt_inventory_path(self) -> Path:
+        return self._store.root / ".recovery" / _RECEIPT_INVENTORY_FILE
+
+    def _load_orphan_scan_state(self) -> dict[str, Any]:
+        path = self._orphan_scan_path()
+        if not path.is_file():
+            return {}
+        try:
+            value = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return {}
+        return value if isinstance(value, dict) else {}
+
+    def _historical_recovery_path(self) -> Path:
+        return self._store.root / ".recovery" / _HISTORICAL_RECOVERY_FILE
+
+    def _load_historical_recovery_state(self) -> dict[str, Any]:
+        path = self._historical_recovery_path()
+        if not path.is_file():
+            return {}
+        try:
+            value = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return {}
+        return value if isinstance(value, dict) else {}
+
+    def recover_historical_run_page(self, *, max_runs: int = 1) -> dict[str, Any]:
+        """Repair all research Run receipts in bounded pages after socket startup."""
+        if type(max_runs) is not int or max_runs < 1:
+            raise ResearchValidationError("max_runs must be a positive integer")
+        run_ids = self._registry.list_research_run_ids()
+        state = self._load_historical_recovery_state()
+        processed = state.get("processed_run_ids")
+        if isinstance(processed, list) and all(
+            isinstance(run_id, str) for run_id in processed
+        ):
+            processed_run_ids = set(processed)
+        else:
+            # Compatibility with the first bounded cursor format. A cursor
+            # sorted after all processed IDs proves those IDs were handled.
+            previous_cursor = state.get("last_run_id")
+            processed_run_ids = (
+                {run_id for run_id in run_ids if run_id <= previous_cursor}
+                if isinstance(previous_cursor, str)
+                else set()
+            )
+        candidates = [
+            run_id for run_id in run_ids if run_id not in processed_run_ids
+        ]
+        if not candidates and state.get("completed_at") is not None:
+            return {
+                "schema_version": _HISTORICAL_RECOVERY_SCHEMA,
+                "complete": True,
+                "skipped_complete": True,
+                "runs_recovered": 0,
+                "cursor": None,
+                "total_runs": len(run_ids),
+            }
+        page_run_ids = candidates[:max_runs]
+        recovered = self._recover_run_ids(page_run_ids)
+        processed_run_ids.update(page_run_ids)
+        complete = len(processed_run_ids) >= len(run_ids)
+        cursor = page_run_ids[-1] if page_run_ids else None
+        now = _now()
+        update = {
+            "schema_version": _HISTORICAL_RECOVERY_SCHEMA,
+            "last_run_id": cursor,
+            "processed_run_ids": sorted(processed_run_ids),
+            "processed_this_pass": len(processed_run_ids),
+            "total_at_pass_start": len(run_ids),
+            "updated_at": now,
+        }
+        if complete:
+            update["completed_at"] = now
+        durable_write_json(self._historical_recovery_path(), update)
+        result = {
+            "schema_version": _HISTORICAL_RECOVERY_SCHEMA,
+            "complete": complete,
+            "skipped_complete": False,
+            "runs_recovered": len(recovered),
+            "cursor": cursor,
+            "total_runs": len(run_ids),
+        }
+        if self._fault_hook is not None:
+            self._fault_hook("after_historical_recovery_batch", dict(result))
+        return result
+
+    @staticmethod
+    def _valid_receipt_inventory(value: Any, receipt_root: Path) -> bool:
+        if not isinstance(value, dict):
+            return False
+        paths = value.get("paths")
+        directories = value.get("directories")
+        return (
+            value.get("schema_version") == _RECEIPT_INVENTORY_SCHEMA
+            and value.get("receipt_root") == str(receipt_root.resolve())
+            and isinstance(paths, list)
+            and all(isinstance(path, str) for path in paths)
+            and isinstance(directories, dict)
+            and all(
+                isinstance(key, str) and type(mtime) is int
+                for key, mtime in directories.items()
+            )
+            and isinstance(value.get("inventory_id"), str)
+        )
+
+    @staticmethod
+    def _scan_receipt_subtree(
+        receipt_root: Path,
+        relative_root: str,
+    ) -> tuple[list[str], dict[str, int]]:
+        target = receipt_root / relative_root if relative_root else receipt_root
+        paths: list[str] = []
+        directories: dict[str, int] = {}
+        try:
+            directories[relative_root] = target.stat().st_mtime_ns
+        except OSError:
+            return paths, directories
+        for current, dirnames, filenames in os.walk(target):
+            dirnames.sort()
+            current_path = Path(current)
+            current_relative = (
+                current_path.relative_to(receipt_root).as_posix()
+                if current_path != receipt_root
+                else ""
+            )
+            try:
+                directories[current_relative] = current_path.stat().st_mtime_ns
+            except OSError:
+                continue
+            for name in sorted(filenames):
+                if not name.endswith(".json") or name.endswith(".reason.json"):
                     continue
-                relative = path.relative_to(receipt_root)
-                if not relative.parts or relative.parts[0] not in known_runs:
-                    self._quarantine_receipt(
-                        path, "receipt belongs to an unregistered Run", None
-                    )
-        return {"schema_version": "run_recovery_v1", "runs": recovered}
+                path = current_path / name
+                paths.append(path.relative_to(receipt_root).as_posix())
+        return sorted(paths), directories
+
+    def _write_receipt_inventory(
+        self,
+        receipt_root: Path,
+        paths: list[str],
+        directories: dict[str, int],
+    ) -> dict[str, Any]:
+        normalized_paths = sorted(set(paths))
+        document = {
+            "schema_version": _RECEIPT_INVENTORY_SCHEMA,
+            "receipt_root": str(receipt_root.resolve()),
+            "inventory_id": _hash_json(normalized_paths),
+            "paths": normalized_paths,
+            "directories": dict(sorted(directories.items())),
+            "updated_at": _now(),
+        }
+        durable_write_json(
+            self._receipt_inventory_path(),
+            document,
+        )
+        self._receipt_inventory_cache = document
+        return document
+
+    def _load_receipt_inventory(
+        self,
+        receipt_root: Path,
+        *,
+        refresh: bool,
+    ) -> tuple[dict[str, Any], list[str]]:
+        cached = self._receipt_inventory_cache
+        if not self._valid_receipt_inventory(cached, receipt_root):
+            cached = {}
+            path = self._receipt_inventory_path()
+            if path.is_file():
+                try:
+                    candidate = json.loads(path.read_text(encoding="utf-8"))
+                except (OSError, json.JSONDecodeError):
+                    candidate = {}
+                if self._valid_receipt_inventory(candidate, receipt_root):
+                    cached = candidate
+        current_paths = {
+            path for path in cached.get("paths", []) if isinstance(path, str)
+        }
+        if not current_paths and not cached:
+            paths, directories = self._scan_receipt_subtree(receipt_root, "")
+            document = self._write_receipt_inventory(
+                receipt_root, paths, directories,
+            )
+            return document, list(document["paths"])
+        if not refresh:
+            self._receipt_inventory_cache = cached
+            return cached, []
+
+        directories = {
+            str(key): int(value)
+            for key, value in cached["directories"].items()
+        }
+        changed_top_levels: set[str] = set()
+        for relative_dir, previous_mtime in directories.items():
+            if relative_dir == "":
+                continue
+            path = receipt_root / relative_dir
+            try:
+                current_mtime = path.stat().st_mtime_ns
+            except OSError:
+                changed_top_levels.add(relative_dir.split("/", 1)[0])
+                continue
+            if current_mtime != previous_mtime:
+                changed_top_levels.add(relative_dir.split("/", 1)[0])
+        try:
+            root_mtime = receipt_root.stat().st_mtime_ns
+        except OSError:
+            root_mtime = -1
+        root_changed = directories.get("", -1) != root_mtime
+        if not root_changed and not changed_top_levels:
+            self._receipt_inventory_cache = cached
+            return cached, []
+
+        if root_changed:
+            try:
+                for entry in os.scandir(receipt_root):
+                    if entry.is_dir(follow_symlinks=False):
+                        changed_top_levels.add(entry.name)
+            except OSError:
+                pass
+
+        paths = set(current_paths)
+        for top_level in changed_top_levels:
+            prefix = f"{top_level}/"
+            paths = {path for path in paths if not path.startswith(prefix)}
+            directories = {
+                key: value
+                for key, value in directories.items()
+                if key != top_level and not key.startswith(prefix)
+            }
+            child_paths, child_directories = self._scan_receipt_subtree(
+                receipt_root, top_level,
+            )
+            paths.update(child_paths)
+            directories.update(child_directories)
+        if root_changed:
+            paths = {path for path in paths if "/" in path}
+            root_paths, _ = self._scan_receipt_subtree(receipt_root, "")
+            paths.update(path for path in root_paths if "/" not in path)
+            directories[""] = root_mtime
+
+        document = self._write_receipt_inventory(
+            receipt_root, sorted(paths), directories,
+        )
+        added = sorted(set(document["paths"]) - current_paths)
+        return document, added
+
+    def scan_orphan_receipts(
+        self,
+        *,
+        known_run_ids: set[str] | None = None,
+        max_files: int = 4096,
+    ) -> dict[str, Any]:
+        """Scan unregistered receipt directories in bounded, resumable pages."""
+        if type(max_files) is not int or max_files < 1:
+            raise ResearchValidationError("max_files must be a positive integer")
+        receipt_root = self._store.root / ".receipts" / "research"
+        if not receipt_root.exists():
+            return {
+                "schema_version": _ORPHAN_SCAN_SCHEMA,
+                "complete": True,
+                "skipped_complete": False,
+                "files_scanned": 0,
+                "files_quarantined": 0,
+                "cursor": None,
+                "inventory_ready": True,
+                "inventory_page": 0,
+                "total_files": 0,
+            }
+        known = (
+            set(known_run_ids)
+            if known_run_ids is not None
+            else set(self._registry.list_research_run_ids())
+        )
+        state = self._load_orphan_scan_state()
+        completed = state.get("completed_at") is not None
+        inventory, added = self._load_receipt_inventory(
+            receipt_root, refresh=completed or not state,
+        )
+        if completed:
+            if not added:
+                return {
+                    "schema_version": _ORPHAN_SCAN_SCHEMA,
+                    "complete": True,
+                    "skipped_complete": True,
+                    "files_scanned": 0,
+                    "files_quarantined": 0,
+                    "cursor": None,
+                    "inventory_ready": True,
+                    "inventory_page": int(state.get("inventory_page", 0)),
+                    "total_files": len(inventory["paths"]),
+                }
+            pending_paths = added
+            next_index = 0
+            state = {
+                **state,
+                "completed_at": None,
+                "pending_paths": pending_paths,
+                "inventory_id": inventory["inventory_id"],
+                "inventory_page": 0,
+            }
+        elif (
+            state.get("inventory_id") != inventory["inventory_id"]
+            or not isinstance(state.get("pending_paths"), list)
+        ):
+            pending_paths = list(inventory["paths"])
+            next_index = 0
+        else:
+            pending_paths = [
+                path for path in state["pending_paths"]
+                if isinstance(path, str)
+            ]
+            next_index = int(state.get("next_index", 0))
+        if completed and added:
+            pending_paths = added
+            next_index = 0
+
+        end = min(len(pending_paths), next_index + max_files)
+        scanned = 0
+        quarantined = 0
+        for relative in pending_paths[next_index:end]:
+            scanned += 1
+            first_part = Path(relative).parts[0] if Path(relative).parts else ""
+            if first_part not in known:
+                self._quarantine_receipt(
+                    receipt_root / relative,
+                    "receipt belongs to an unregistered Run",
+                    None,
+                )
+                quarantined += 1
+        complete = end >= len(pending_paths)
+        if complete:
+            refreshed_inventory, added_during_pass = self._load_receipt_inventory(
+                receipt_root, refresh=True,
+            )
+            if added_during_pass:
+                pending_set = set(pending_paths)
+                pending_paths.extend(
+                    path for path in added_during_pass if path not in pending_set
+                )
+                inventory = refreshed_inventory
+                complete = False
+        cursor = pending_paths[end - 1] if pending_paths and not complete else None
+        now = _now()
+        processed_this_pass = int(state.get("processed_this_pass", 0)) + scanned
+        update = {
+            "schema_version": _ORPHAN_SCAN_SCHEMA,
+            "last_path": cursor,
+            "processed_this_pass": processed_this_pass,
+            "total_at_pass_start": len(pending_paths),
+            "inventory_id": inventory["inventory_id"],
+            "inventory_page": int(state.get("inventory_page", 0)) + 1,
+            "next_index": end,
+            "pending_paths": pending_paths,
+            "complete_passes": int(state.get("complete_passes", 0)) + (
+                1 if complete else 0
+            ),
+            "updated_at": now,
+        }
+        if complete:
+            update["completed_at"] = now
+            update["last_path"] = None
+            update["pending_paths"] = []
+            update["next_index"] = 0
+        durable_write_json(self._orphan_scan_path(), update)
+        result = {
+            "schema_version": _ORPHAN_SCAN_SCHEMA,
+            "complete": complete,
+            "skipped_complete": False,
+            "files_scanned": scanned,
+            "files_quarantined": quarantined,
+            "cursor": cursor,
+            "inventory_ready": True,
+            "inventory_page": update["inventory_page"],
+            "total_files": len(pending_paths),
+        }
+        if self._fault_hook is not None:
+            self._fault_hook("after_orphan_receipt_batch", dict(result))
+        return result
 
     def _execute_frozen_graph(self, context: dict[str, Any]) -> None:
         run_id = context["run_id"]
@@ -595,6 +1090,27 @@ class ResearchExecutor:
             visiting.remove(work_key)
             return None
 
+        feature = self._catalog.get_feature(work["feature_ref"])
+        if feature.get("implementation", {}).get("provider_key") == "builtin.business_windows":
+            try:
+                ensure_dispatch_supported(feature)
+            except UnsupportedBusinessImplementationError as exc:
+                self._mark_blocked(stage, f"{exc.code}: {exc}")
+                completed[work_key] = None
+                visiting.remove(work_key)
+                return None
+        if (
+            feature.get("implementation", {}).get("provider_key")
+            == "builtin.statistical_windows"
+        ):
+            try:
+                ensure_statistical_dispatch_supported(feature)
+            except UnsupportedStatisticalImplementationError as exc:
+                self._mark_blocked(stage, f"{exc.code}: {exc}")
+                completed[work_key] = None
+                visiting.remove(work_key)
+                return None
+
         dependency_results: dict[str, dict[str, Any]] = {}
         for dependency_key in sorted(work.get("dependency_work_keys", [])):
             dependency_work = work_by_key.get(dependency_key)
@@ -611,7 +1127,6 @@ class ResearchExecutor:
                 return None
             dependency_results[dependency_key] = result
 
-        feature = self._catalog.get_feature(work["feature_ref"])
         expected_input_refs = feature.get("input_feature_refs", [])
         results_by_feature: dict[str, list[dict[str, Any]]] = {}
         for result in dependency_results.values():
@@ -635,11 +1150,20 @@ class ResearchExecutor:
         fingerprint = self._computation_fingerprint(context, work, input_result_refs)
         input_artifacts: dict[str, ArtifactRef] = {}
         input_tables: list[pa.Table] = []
+        input_tables_by_role: dict[str, dict[str, Any]] = {}
+        bindings = feature.get("input_bindings") or [
+            {"role": f"input_{index}", "feature_ref": ref}
+            for index, ref in enumerate(expected_input_refs)
+        ]
         for index, result in enumerate(ordered_inputs):
             refs = self._result_artifact_map(result)
-            if len(refs) != 1:
-                raise WorkflowError("synthetic provider requires one verified value artifact per input")
-            ref = next(iter(refs.values()))
+            value_refs = [
+                ref for role, ref in refs.items()
+                if role == "feature_values" or ref.artifact_type == FEATURE_VALUES_ARTIFACT_TYPE
+            ]
+            if len(value_refs) != 1:
+                raise WorkflowError("provider requires exactly one verified value artifact per input")
+            ref = value_refs[0]
             input_artifacts[f"input_{index}"] = ref
             table = pq.read_table(artifact_path(ref.uri))
             dependency_scope = {
@@ -647,9 +1171,38 @@ class ResearchExecutor:
                 **(work.get("read_scope") or {}),
             }
             input_tables.append(self._filter_feature_table(table, dependency_scope))
+            if index < len(bindings):
+                audit_table_for_input = None
+                for audit_role, audit_ref in refs.items():
+                    if audit_role in {"window_audit", "statistical_audit", "primitive_audit"}:
+                        audit_table_for_input = pq.read_table(artifact_path(audit_ref.uri))
+                        break
+                input_tables_by_role[bindings[index]["role"]] = {
+                    "table": input_tables[-1],
+                    "audit": audit_table_for_input,
+                    "result": result,
+                }
 
         source = self._source(work["source_ref"])
-        if input_tables:
+        implementation = feature.get("implementation", {})
+        provider_key = implementation.get("metric_provider_key") or implementation.get("provider_key")
+        l2_provider = provider_key == "builtin.l2_primitives"
+        business_provider = provider_key == "builtin.business_windows"
+        statistical_provider = provider_key == "builtin.statistical_windows"
+        window_context = None
+        if business_provider or statistical_provider:
+            window_context = self._window_gap_context(
+                source=source,
+                work=work,
+                input_tables_by_role=input_tables_by_role,
+            )
+        if l2_provider or business_provider or statistical_provider:
+            if l2_provider and input_tables:
+                raise ArtifactValidationError(
+                    "Step 03-A L2 primitives do not accept dependency value tables"
+                )
+            raw_inputs = None
+        elif input_tables:
             if len(input_tables) > 1:
                 tables = [table for table in input_tables if table.num_rows]
                 raw_inputs = pa.concat_tables(tables) if tables else input_tables[0].slice(0, 0)
@@ -713,18 +1266,78 @@ class ResearchExecutor:
             publication_id=publication_id,
         )
         try:
-            implementation = feature.get("implementation", {})
-            provider_key = implementation.get("metric_provider_key") or implementation.get("provider_key")
-            transformed, provider_reasons = transform_values(provider_key, feature, raw_inputs)
+            l2_output = None
+            business_output = None
+            source_evidence = None
+            audit_table = None
+            audit_type = None
+            audit_schema_version = None
+            audit_columns = None
+            if l2_provider:
+                reader = self._l2_reader(work["source_ref"], source)
+                l2_output = compute_l2_primitive(
+                    reader,
+                    source,
+                    feature,
+                    work["partition_scope"],
+                    work.get("read_scope") or work["partition_scope"],
+                )
+                transformed = l2_output.values
+                provider_reasons = l2_output.provider_reasons
+                source_evidence = l2_output.source_evidence
+                audit_table = l2_output.audit
+                audit_type = L2_PRIMITIVE_AUDIT_TYPE
+                audit_schema_version = L2_PRIMITIVE_AUDIT_SCHEMA_VERSION
+                audit_columns = list(L2_PRIMITIVE_AUDIT_SCHEMA.names)
+            elif business_provider or statistical_provider:
+                if statistical_provider:
+                    input_feature = self._catalog.get_feature(expected_input_refs[0])
+                    validate_statistical_input(input_feature, [feature["metric_ref"]])
+                    business_output = compute_statistical_window(
+                        feature,
+                        input_tables_by_role.get("input"),
+                        work["partition_scope"],
+                        work.get("read_scope") or {},
+                        input_feature,
+                        input_audit=input_tables_by_role.get("input", {}).get("audit"),
+                        gap_context=window_context,
+                    )
+                    audit_type = STATISTICAL_AUDIT_TYPE
+                    audit_schema_version = STATISTICAL_AUDIT_SCHEMA_VERSION
+                    audit_columns = list(STATISTICAL_AUDIT_SCHEMA.names)
+                else:
+                    business_output = compute_business_window(
+                        feature, input_tables_by_role, work["partition_scope"],
+                        context=window_context,
+                    )
+                    audit_type = BUSINESS_AUDIT_TYPE
+                    audit_schema_version = BUSINESS_AUDIT_SCHEMA_VERSION
+                    audit_columns = list(BUSINESS_AUDIT_SCHEMA.names)
+                transformed = business_output.values
+                provider_reasons = business_output.provider_reasons
+                audit_table = business_output.audit
+            else:
+                transformed, provider_reasons = transform_values(provider_key, feature, raw_inputs)
             output = self._filter_feature_table(transformed, partition)
             n_total = output.num_rows
             values = output["value"].to_pylist()
             n_valid = sum(value is not None and math.isfinite(value) for value in values)
-            invalid_counts = {"NA_VALUE": n_total - n_valid} if n_total > n_valid else {}
-            quality_flags = []
+            invalid_counts = (
+                dict(l2_output.invalid_reason_counts) if l2_output is not None
+                else (
+                    dict(business_output.invalid_reason_counts)
+                    if business_output is not None
+                    else ({"NA_VALUE": n_total - n_valid} if n_total > n_valid else {})
+                )
+            )
+            quality_flags = (
+                list(l2_output.quality_flags) if l2_output is not None
+                else (list(business_output.quality_flags) if business_output is not None else [])
+            )
             if n_total == 0:
-                quality_flags.append("ZERO_OBSERVATIONS")
-            elif n_valid == 0:
+                if "ZERO_OBSERVATIONS" not in quality_flags:
+                    quality_flags.append("ZERO_OBSERVATIONS")
+            elif n_valid == 0 and "ALL_NA" not in quality_flags:
                 quality_flags.append("ALL_NA")
             metrics = {
                 "n_total": n_total,
@@ -742,18 +1355,39 @@ class ResearchExecutor:
             )
             pq.write_table(output, output_path, compression="zstd", version="2.6")
             pending_ref = transaction.register_output("result")
+            pending_audit_ref = None
+            if audit_table is not None:
+                audit_table = exception_audit(audit_table)
+                audit_time_min, audit_time_max = self._time_bounds(audit_table)
+                audit_path = transaction.reserve_output(
+                    "audit",
+                    artifact_type=audit_type,
+                    schema_version=audit_schema_version,
+                    partition_keys=partition,
+                    row_count=audit_table.num_rows,
+                    time_min=audit_time_min,
+                    time_max=audit_time_max,
+                    quality_flags=tuple(quality_flags),
+                )
+                write_audit_parquet(audit_table, audit_path)
+                pending_audit_ref = transaction.register_output("audit")
+            stage_artifacts = {"result": pending_ref}
+            if pending_audit_ref is not None:
+                stage_artifacts["audit"] = pending_audit_ref
             stage_result = StageResult(
-                artifacts={"result": pending_ref},
+                artifacts=stage_artifacts,
                 metrics=metrics,
                 warnings=tuple(sorted(provider_reasons)),
             )
             prepared = transaction.prepare(stage_result, run_context.code_revision)
             result_ref = prepared["result"]
+            audit_ref = prepared.get("audit")
             result_doc = self._make_feature_result(
                 context=context,
                 work=work,
                 feature=feature,
                 result_ref=result_ref,
+                audit_ref=audit_ref,
                 fingerprint=fingerprint,
                 input_result_refs=input_result_refs,
                 attempt=attempt,
@@ -766,9 +1400,15 @@ class ResearchExecutor:
                 invalid_reason_counts=invalid_counts,
                 quality_flags=quality_flags,
                 output=output,
+                source_evidence=source_evidence,
+                audit_schema_version=audit_schema_version,
+                audit_columns=audit_columns,
             )
+            prepared_refs = [result_ref]
+            if audit_ref is not None:
+                prepared_refs.append(audit_ref)
             receipt = self._make_receipt(
-                context, work, result_doc, result_ref, attempt, stage_run_id,
+                context, work, result_doc, prepared_refs, attempt, stage_run_id,
                 transaction.final_root,
             )
             receipt_path = self._receipt_path(run_id, work_key, attempt)
@@ -789,6 +1429,9 @@ class ResearchExecutor:
             self._inject_fault("before_db_commit", fault_context)
             result_doc["artifacts"][0]["artifact_ref"] = published["result"].to_dict()
             result_doc["artifacts"][0]["hash"] = published["result"].content_hash
+            if audit_ref is not None:
+                result_doc["artifacts"][1]["artifact_ref"] = published["audit"].to_dict()
+                result_doc["artifacts"][1]["hash"] = published["audit"].content_hash
             self._validate_result_for_work(result_doc, context, work, set())
             self._registry.commit_research_result(
                 run_id=run_id, work_key=work_key, stage_run_id=stage_run_id,
@@ -854,12 +1497,90 @@ class ResearchExecutor:
             "invalid_reason_counts": quality.get("invalid_reason_counts", {}),
         }
 
+    def _window_gap_context(
+        self,
+        *,
+        source: dict[str, Any],
+        work: dict[str, Any],
+        input_tables_by_role: dict[str, dict[str, Any]],
+    ) -> dict[str, Any]:
+        read_scope = work.get("read_scope") or {}
+        session_start = read_scope.get("session_start")
+        authorized_start = read_scope.get("start")
+        if session_start is None or authorized_start is None:
+            raise ArtifactValidationError(
+                "window execution requires planner read_scope.start and session_start"
+            )
+        dependency_fields: dict[str, set[str]] = {}
+        warning_flags: dict[str, list[str]] = {}
+        for role, input_data in input_tables_by_role.items():
+            result = input_data["result"]
+            input_feature = self._catalog.get_feature(result["feature_ref"])
+            dependency_fields[role] = sorted(
+                self._feature_source_fields(input_feature, frozenset()),
+            )
+            source_evidence = (
+                result.get("time_metadata", {}).get("source_evidence", {})
+            )
+            warning_flags[role] = sorted(set(
+                source_evidence.get("warning_flags", [])
+            ))
+        events: list[dict[str, Any]] = []
+        if source.get("format") == "l2_onboarding_source_v1":
+            partition = work["partition_scope"]
+            reader = self._l2_reader(work["source_ref"], source)
+            events = reader.gap_events(
+                instrument_id=partition["instrument_id"],
+                trade_date=partition["trade_date"],
+                session_id=partition["session_id"],
+            ).to_pylist()
+        return {
+            "session_start": session_start,
+            "authorized_start": authorized_start,
+            "dependency_fields": dependency_fields,
+            "gap_events": events,
+            "gap_manifest_ref": source.get("gap_manifest_ref"),
+            "warning_flags": warning_flags,
+        }
+
+    def _feature_source_fields(
+        self,
+        feature: dict[str, Any],
+        visiting: frozenset[str],
+    ) -> set[str]:
+        feature_ref = f"{feature['feature_id']}@{feature['version']}"
+        if feature_ref in visiting:
+            raise WorkflowError("cyclic Feature dependencies in source-field resolution")
+        if feature["step"] == 3:
+            primitive_id = feature.get("source_requirements", {}).get("primitive_id")
+            return set(primitive_source_fields(primitive_id))
+        fields: set[str] = set()
+        for dependency_ref in feature.get("input_feature_refs", []):
+            dependency = self._catalog.get_feature(dependency_ref)
+            fields.update(self._feature_source_fields(
+                dependency, visiting | {feature_ref},
+            ))
+        return fields
+
     def _source(self, source_ref: str) -> dict[str, Any]:
         source_id, version = parse_versioned_ref(source_ref, "work.source_ref")
         source = self._repository.get_source(source_id, version)
         if source is None:
             raise UnknownReferenceError(f"unknown DataSource ref: {source_ref}")
         return source
+
+    def _l2_reader(self, source_ref: str, source: dict[str, Any]) -> OnboardingDataSourceReader:
+        if source.get("format") != "l2_onboarding_source_v1":
+            raise ArtifactValidationError(
+                "builtin.l2_primitives requires format l2_onboarding_source_v1"
+            )
+        source_id, version = parse_versioned_ref(source_ref, "work.source_ref")
+        key = (source_id, version)
+        reader = self._source_reader_cache.get(key)
+        if reader is None:
+            reader = OnboardingDataSourceReader(source)
+            self._source_reader_cache[key] = reader
+        return reader
 
     def _read_source_values(self, source: dict[str, Any], work: dict[str, Any]) -> pa.Table:
         if str(source.get("format", "")).lower() not in {"parquet", "parquet_v1"}:
@@ -979,16 +1700,21 @@ class ResearchExecutor:
 
     def _make_feature_result(self, *, context: dict[str, Any], work: dict[str, Any],
                              feature: dict[str, Any], result_ref: ArtifactRef,
+                             audit_ref: ArtifactRef | None,
                              fingerprint: str, input_result_refs: list[str], attempt: int,
                              stage_run_id: str, stage_name: str, stage_version: str,
                              source: dict[str, Any], n_total: int, n_valid: int,
                              invalid_reason_counts: dict[str, int], quality_flags: list[str],
-                             output: pa.Table) -> dict[str, Any]:
+                             output: pa.Table,
+                             source_evidence: dict[str, Any] | None = None,
+                             audit_schema_version: str | None = None,
+                             audit_columns: list[str] | None = None) -> dict[str, Any]:
         scope = dict(work["partition_scope"])
         time_min, time_max = self._time_bounds(output)
         result_seed = {
             "computation_fingerprint": fingerprint,
             "artifact_hash": result_ref.content_hash,
+            "audit_artifact_hash": None if audit_ref is None else audit_ref.content_hash,
             "producer_run_id": context["run_id"],
             "producer_work_key": work["work_key"],
             "attempt": attempt,
@@ -1005,6 +1731,24 @@ class ResearchExecutor:
             ],
             "row_count": n_total,
         }
+        descriptors = [descriptor]
+        if audit_ref is not None:
+            descriptors.append({
+                "artifact_role": (
+                    "window_audit"
+                    if audit_schema_version == BUSINESS_AUDIT_SCHEMA_VERSION
+                    else (
+                        "statistical_audit"
+                        if audit_schema_version == STATISTICAL_AUDIT_SCHEMA_VERSION
+                        else "primitive_audit"
+                    )
+                ),
+                "artifact_ref": audit_ref.to_dict(),
+                "hash": audit_ref.content_hash,
+                "schema": audit_ref.schema_version,
+                "columns": audit_columns or [],
+                "row_count": audit_ref.row_count,
+            })
         split_ref = {**context["request"]["split_ref"],
                      "split_id": context["plan"]["split_id"]}
         availability_mode = source.get("availability_mode", "research_only")
@@ -1038,7 +1782,7 @@ class ResearchExecutor:
             "producer_stage_version": stage_version,
             "producer_attempt": attempt,
             "computation_fingerprint": fingerprint,
-            "artifacts": [descriptor],
+            "artifacts": descriptors,
             "coverage": {
                 "processed_complete": True,
                 "processed_intervals": [dict(scope)],
@@ -1069,12 +1813,13 @@ class ResearchExecutor:
                 "sampling": feature.get("sampling", {}),
                 "time_min": time_min,
                 "time_max": time_max,
+                **({"source_evidence": source_evidence} if source_evidence is not None else {}),
             },
             "created_at": _now(),
         }
 
     def _make_receipt(self, context: dict[str, Any], work: dict[str, Any],
-                      result: dict[str, Any], result_ref: ArtifactRef, attempt: int,
+                      result: dict[str, Any], result_refs: list[ArtifactRef], attempt: int,
                       stage_run_id: str, final_root: Path) -> dict[str, Any]:
         attempt_id = f"{stage_run_id}:attempt:{attempt}"
         receipt_id = "receipt_" + hashlib.sha256(
@@ -1092,7 +1837,7 @@ class ResearchExecutor:
             "attempt_id": attempt_id,
             "computation_fingerprint": result["computation_fingerprint"],
             "result": result,
-            "artifact_refs": [result_ref.to_dict()],
+            "artifact_refs": [ref.to_dict() for ref in result_refs],
             "final_bundle_uri": final_root.as_uri(),
             "created_at": _now(),
         }
@@ -1274,14 +2019,15 @@ class ResearchExecutor:
 
     def _recover_receipts(self, context: dict[str, Any]) -> None:
         receipt_root = self._store.root / ".receipts" / "research"
-        if not receipt_root.exists():
+        run_root = receipt_root / context["run_id"]
+        if not run_root.is_dir():
             return
         run_id = context["run_id"]
-        for path in sorted(receipt_root.rglob("*.json")):
+        for path in sorted(run_root.rglob("*.json")):
             if path.name.endswith(".reason.json"):
                 continue
-            if path.parent != receipt_root / run_id:
-                if path.is_relative_to(receipt_root / run_id):
+            if path.parent != run_root:
+                if path.is_relative_to(run_root):
                     self._quarantine_receipt(
                         path, "receipt is not at the registered Run receipt path", run_id
                     )

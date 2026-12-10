@@ -1,0 +1,113 @@
+{
+  "budgets": {
+    "p95_seconds": 2.0,
+    "response_bytes": 524288
+  },
+  "environment": {
+    "cpu": "AMD Ryzen 7 7840HS w/ Radeon 780M Graphics",
+    "cpu_count": 16,
+    "duckdb": "1.5.5",
+    "hostname": "brighton",
+    "platform": "Linux-6.17.0-1032-oem-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "fixture": {
+    "database_bytes": 16789504,
+    "large_run_stages": 30000,
+    "measured_samples_per_case": 20,
+    "owner_dispatcher": "disabled_to_keep_fixture_metadata_stable",
+    "reference_stages": 150,
+    "runs": 10000,
+    "serial_requests": true,
+    "setup_seconds": 17.098631129600108,
+    "warmups_per_case": 20
+  },
+  "measured_at": "2026-11-13T17:38:54+00:00",
+  "notes": [
+    "HTTP -> ResearchReader -> same-user Unix socket -> temporary owner",
+    "The Web process was created with the socket adapter and did not open the fixture database.",
+    "The temporary owner's dispatcher and background recovery threads were paused so synthetic tasks were not executed.",
+    "DB callbacks count Registry scheduler_read callbacks, not individual SQL statements."
+  ],
+  "passed": true,
+  "results": [
+    {
+      "db_callbacks_per_request": 2,
+      "max_bytes": 53890,
+      "max_seconds": 0.06544349621981382,
+      "name": "scheduler_page",
+      "p50_seconds": 0.060249289497733116,
+      "p95_bytes": 53890.0,
+      "p95_seconds": 0.06481998227536678,
+      "path": "/scheduler",
+      "samples": 20
+    },
+    {
+      "db_callbacks_per_request": 1,
+      "max_bytes": 1657,
+      "max_seconds": 0.02168977726250887,
+      "name": "summary_api",
+      "p50_seconds": 0.020062655676156282,
+      "p95_bytes": 1657.0,
+      "p95_seconds": 0.021471768617630005,
+      "path": "/api/scheduler/summary",
+      "samples": 20
+    },
+    {
+      "db_callbacks_per_request": 1,
+      "max_bytes": 21168,
+      "max_seconds": 0.0485217310488224,
+      "name": "tasks_all_api",
+      "p50_seconds": 0.041147428564727306,
+      "p95_bytes": 21168.0,
+      "p95_seconds": 0.0439660269767046,
+      "path": "/api/scheduler/tasks?limit=50",
+      "samples": 20
+    },
+    {
+      "db_callbacks_per_request": 1,
+      "max_bytes": 21380,
+      "max_seconds": 0.033201441168785095,
+      "name": "tasks_queued_api",
+      "p50_seconds": 0.030843150801956654,
+      "p95_bytes": 21380.0,
+      "p95_seconds": 0.03318220470100641,
+      "path": "/api/scheduler/tasks?view=queued&limit=50",
+      "samples": 20
+    },
+    {
+      "db_callbacks_per_request": 1,
+      "max_bytes": 3117,
+      "max_seconds": 0.030966141261160374,
+      "name": "detail_large_api",
+      "p50_seconds": 0.027704058680683374,
+      "p95_bytes": 3117.0,
+      "p95_seconds": 0.02998219709843397,
+      "path": "/api/scheduler/tasks/run_feature_00000",
+      "samples": 20
+    },
+    {
+      "db_callbacks_per_request": 1,
+      "max_bytes": 15501,
+      "max_seconds": 0.020507902838289738,
+      "name": "stages_large_api",
+      "p50_seconds": 0.018659007735550404,
+      "p95_bytes": 15501.0,
+      "p95_seconds": 0.020330443046987057,
+      "path": "/api/scheduler/tasks/run_feature_00000/stages?limit=50",
+      "samples": 20
+    },
+    {
+      "db_callbacks_per_request": 1,
+      "max_bytes": 16911,
+      "max_seconds": 0.025247279554605484,
+      "name": "refs_large_api",
+      "p50_seconds": 0.02189323538914323,
+      "p95_bytes": 16911.0,
+      "p95_seconds": 0.023982317186892033,
+      "path": "/api/scheduler/tasks/run_feature_00000/refs?section=inputs&limit=50",
+      "samples": 20
+    }
+  ],
+  "schema_version": "scheduler_performance_v1"
+}

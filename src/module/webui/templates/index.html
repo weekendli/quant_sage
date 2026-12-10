@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status %}
+{% block content %}
+<header class="hero">
+  <div>
+    <span class="eyebrow">QUANTSAGE / READ-ONLY RESEARCH</span>
+    <h1>从“能算什么”走到<br><em>“已经算出了什么”</em></h1>
+    <p>统一浏览权威能力目录、精确 DataSource 版本、Study 配置、FeatureSet 定义与运行记录。能力、登记和运行状态保持分离。</p>
+  </div>
+  <div class="hero-orbit" aria-hidden="true">
+    <div class="orbit-ring"></div>
+    <div class="orbit-core">L2</div>
+    <span class="orbit-node one"></span>
+    <span class="orbit-node two"></span>
+    <span class="orbit-node three"></span>
+  </div>
+</header>
+
+<section class="metric-grid">
+  {% for label, page, href in [
+    ('公式模板', capability_counts.template, '/features'),
+    ('统计方法', capability_counts.metric, '/calculators'),
+    ('已登记数据源', sources, '/datasets'),
+    ('Studies', studies, '/studies')
+  ] %}
+    <a class="metric-card" href="{{ href }}">
+      <span>{{ label }}</span>
+      <strong>{{ page|count_hint }}</strong>
+      <small>{{ '继续翻页获取更多' if page.truncated else '当前可浏览' }}</small>
+    </a>
+  {% endfor %}
+</section>
+
+<section class="scheduler-entry">
+  <div>
+    <span class="eyebrow">SCHEDULER</span>
+    <h2>从研究记录查看队列、worker 与当前进度</h2>
+    <p>统一浏览已有 Feature、Event、Composite、Phenomenon 任务；未入队、待执行、执行中与已结束调度保持分开。</p>
+  </div>
+  <a class="button primary" href="/scheduler">打开 Scheduler</a>
+</section>
+
+<section class="grid two">
+  <article class="panel">
+    <div class="panel-head">
+      <div><span class="eyebrow">ENVIRONMENT</span><h2>后端证据</h2></div>
+      <button class="button secondary" type="button" data-probe-environment>检查后端</button>
+    </div>
+    <p class="muted">基础加载只读已有状态；显式检查会运行固定、5 秒上限的版本探测，不登记 provider。</p>
+    <div class="backend-list" data-environment-list>
+      {% for item in environment["items"] %}
+        <div class="backend-row">
+          <div><strong>{{ item.backend_id }}</strong><small>{{ item.kind }}</small></div>
+          {{ status(item.status) }}
+          <span class="muted">{{ item.version or '版本未知' }}</span>
+        </div>
+      {% endfor %}
+    </div>
+    <pre id="probe-result" class="result-snippet" hidden></pre>
+  </article>
+
+  <article class="panel">
+    <div class="panel-head">
+      <div><span class="eyebrow">RESEARCH MAP</span><h2>当前研究</h2></div>
+      <a class="button secondary" href="/studies">查看全部</a>
+    </div>
+    <div class="summary-strip">
+      <div><span>FeatureSets</span><strong>{{ feature_sets|count_hint }}</strong></div>
+      <div><span>Time horizons</span><strong>{{ capability_counts.horizon|count_hint }}</strong></div>
+      <div><span>Providers</span><strong>{{ capability_counts.provider|count_hint }}</strong></div>
+    </div>
+    <div class="callout">
+      <strong>范围边界</strong>
+      <p>H（未来响应）与 L/W/sampling 分开。当前 unavailable 的规划不会被计入可执行能力。</p>
+    </div>
+  </article>
+</section>
+{% endblock %}

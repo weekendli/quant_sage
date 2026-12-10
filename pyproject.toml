@@ -7,21 +7,48 @@ name = "quantsage-discovery"
 version = "0.1.0"
 description = "A reproducible workflow engine for empirical discovery"
 requires-python = ">=3.11"
-dependencies = ["PyYAML>=6.0,<7", "duckdb>=1.1,<2", "pyarrow>=18,<27"]
+dependencies = [
+  "PyYAML>=6.0,<7",
+  "duckdb>=1.1,<2",
+  "pyarrow>=18,<27",
+  "pycatch22==0.4.5",
+]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.6"]
+webui = [
+  "fastapi>=0.115,<0.137",
+  "jinja2>=3.1,<4",
+  "starlette>=0.40,<1",
+  "uvicorn>=0.30,<1",
+]
+dev = [
+  "pytest>=8",
+  "ruff>=0.6",
+  "httpx>=0.27,<1",
+]
 
 [project.scripts]
 quantsage = "quantsage_discovery.cli:main"
 quantsage-onboard = "quantsage_discovery.onboarding:main"
+quantsage-webui = "module.webui.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["quantsage_discovery*"]
+where = [".", "src"]
+include = ["quantsage_discovery*", "module*"]
+
+[tool.setuptools.package-data]
+"module.webui" = [
+  "templates/*.html",
+  "templates/scheduler/*.html",
+  "static/*",
+  "static/katex/*",
+  "static/katex/fonts/*",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+pythonpath = ["src"]
 
 [tool.ruff]
 line-length = 100

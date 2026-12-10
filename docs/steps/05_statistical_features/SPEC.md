@@ -92,6 +92,12 @@ Step 06 events / Step 07 regimes
 
 - 已计算业务 features 的采样也使用明确的 backward as-of、max_feature_age 与有效性政策；不重算其原窗口，不将无效值填成有效，不以源 timestamp 冒充 available_time。
 - book state 用 backward as-of；候选快照的 `event_time ≤ grid_time`，在线用途还必须满足可用时间约束。禁止 nearest join、未来插值或 backfill。
+- 对采样点 `u` 的实际命中输入时间 `m ≤ u`，除检查原采样格
+  `(u-Δ,u]` 外，还须检查 `(m,u]` 的字段相关 bridge gap。两者证据取并集，
+  不得只保留最后一格；同一命中时刻的 finite value 与 gap 证据冲突时保守输出 NA。
+- 父业务 audit 已记录 `KNOWN_SOURCE_GAP` 或 gap/evidence ID 时，即使子采样自身的
+  source context 也有 gap，父 lineage 仍须并入最终 audit。完整 W 中任一采样槽失败，
+  mean/std/quantile/catch22/tsfeatures 共用同一无效网格结论，后端不得被调用。
 - `max_quote_age` 必须由配置明确给定，结合 onboarding 的覆盖情况在训练期确定并冻结；未声明则该视图不可运行。没有新快照不自动等价于盘口仍然可信。
 - 不对成交量/计数做 book-state 式 forward fill。区间成交量以其记录端点落入 `(g-1s,g]` 分桶；区间可能跨 bin，保留端点归属近似和真实区间跨度。无法验证可靠归属时禁用该细粒度视图，不能按比例虚构成交时间。
 - 成交零值仅在数据源覆盖可信、没有 reset/缺口影响时成立；未知记 NA。计数 0 只表示该 bin 未观察到快照，保留 feed coverage 状态。
@@ -286,6 +292,15 @@ catch22 内部标准化、样本中位数 crossing、谱估计等使用当前**�
 ## 9. 输出与可复现契约
 
 持久化 `StatisticalFingerprintTable`（long Parquet）、FeatureResult 与输入视图定义；Atlas/BaselineManifest 只在以后启用相应扩展时提供；遵守 [COMMON_CONTRACTS](../../COMMON_CONTRACTS.md)。
+
+`source_unit` 是多态占位符，不是冻结输出单位。freeze 时必须解析为唯一绑定输入的
+具体单位并写入 Feature definition；audit 的 `input_unit`/`output_unit` 保存解析后的
+单位。当前 F10 输入为 `dimensionless`，F12 输入为 `ticks`；旧错误单位定义不得通过
+`step05_input_whitelist@3`。
+
+`statistical_window_audit_v3` 增加 `count_basis=window_sample_slots`。`n_total`
+是完整 W 所需的采样槽数，`n_valid` 是实际获得有限样本的槽数，
+`valid_ratio=n_valid/n_total`；最终 metric 是否非空不替代该质量计数。
 
 | 字段组 | 必需内容 |
 |---|---|

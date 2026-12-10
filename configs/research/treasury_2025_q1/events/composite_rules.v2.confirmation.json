@@ -1,0 +1,28 @@
+{
+  "schema_version": "composite_rule_user_confirmation_v1",
+  "recorded_at": "2026-11-12T16:02:16.991163+00:00",
+  "confirmation_source": "Explicit user decisions in this conversation",
+  "approved_configuration": {
+    "uri": "file:///data/src/quant_sage/configs/research/treasury_2025_q1/events/composite_rules.v2.uncalibrated.json",
+    "content_hash": "sha256:c0839d8a151274a17d28c23ffbacb314613ccbf481aa700d74d1cd0f67812db5"
+  },
+  "reviewed_recommendation": {
+    "uri": "file:///data/src/quant_sage/configs/research/treasury_2025_q1/events/composite_rules.recommended.v2.json",
+    "content_hash": "sha256:ebb2d8d53a8523125f83987c94372cfe08a755244a0f4c83b6aff07a64520212"
+  },
+  "decisions": {
+    "primary_profile": "holding_1h",
+    "comparison_profile": "fast",
+    "thresholds_and_windows": "accepted_as_uncalibrated_baseline",
+    "liquidity_contraction": "capacity_and_cost_groups_both_required",
+    "flow_extensions": "disabled",
+    "cross_day_events": "out_of_scope_for_now",
+    "mechanical_semantics": "accepted_for_implementation_under_existing_contract"
+  },
+  "does_not_claim": [
+    "parameters empirically calibrated",
+    "composite executor implemented",
+    "actual source/audit/detector inputs frozen for a run",
+    "any task submitted or any composite event computed"
+  ]
+}

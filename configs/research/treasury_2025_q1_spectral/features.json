@@ -1,0 +1,335 @@
+{
+  "schema_version": "treasury_spectral_feature_spec_v1",
+  "status": "specified_not_implemented",
+  "native_feature_set_ref": "treasury_spectral_inputs_v1@1",
+  "native_input_item_ids": [
+    "mid_now",
+    "tick_now",
+    "spread_now",
+    "quote_interval_now"
+  ],
+  "sampling": {
+    "axis": "clock_time",
+    "grid_origin": "session_start",
+    "interval_seconds": [
+      1,
+      5
+    ],
+    "alignment": "backward_asof",
+    "maximum_quote_age_seconds": 5,
+    "endpoint_policy": "both_valid_grid_endpoints_required",
+    "boundaries": [
+      "instrument",
+      "session",
+      "split",
+      "source_gap",
+      "invalid_or_stale",
+      "tick_change"
+    ],
+    "missing_policy": "split_into_contiguous_blocks_no_interpolation_no_zero_fill",
+    "duplicate_policy": "use_source_verified_total_order_else_reject_ambiguous_timestamp",
+    "valid_quote": "finite positive bid1/ask1; bid1 <= ask1; positive verified tick",
+    "coarse_grid_policy": "resample_mid_then_difference; not decimation_of_1s_returns; coarse_returns_are_a_different_horizon_not_identical_spectra",
+    "availability_mode": "research_only",
+    "unknown_availability_policy": "event_time_replay_with_flag_not_asserted_online"
+  },
+  "series": [
+    {
+      "item_id": "mid_tick_increment_1s",
+      "input_ids": [
+        "mid_now",
+        "tick_now"
+      ],
+      "sampling_interval_seconds": 1,
+      "formula": "(mid[t] - mid[t-delta]) / tick[t]",
+      "unit": "tick",
+      "interpretation": "price_change",
+      "status": "specified_not_implemented"
+    },
+    {
+      "item_id": "mid_log_return_1s",
+      "input_ids": [
+        "mid_now"
+      ],
+      "sampling_interval_seconds": 1,
+      "formula": "log(mid[t] / mid[t-delta])",
+      "unit": "log_return",
+      "interpretation": "price_change",
+      "status": "specified_not_implemented"
+    },
+    {
+      "item_id": "abs_mid_tick_increment_1s",
+      "input_ids": [
+        "mid_tick_increment_1s"
+      ],
+      "sampling_interval_seconds": 1,
+      "formula": "abs(mid_tick_increment)",
+      "unit": "tick",
+      "interpretation": "volatility_proxy",
+      "status": "specified_not_implemented"
+    },
+    {
+      "item_id": "abs_mid_log_return_1s",
+      "input_ids": [
+        "mid_log_return_1s"
+      ],
+      "sampling_interval_seconds": 1,
+      "formula": "abs(mid_log_return)",
+      "unit": "log_return",
+      "interpretation": "volatility_proxy",
+      "status": "specified_not_implemented"
+    },
+    {
+      "item_id": "squared_mid_log_return_1s",
+      "input_ids": [
+        "mid_log_return_1s"
+      ],
+      "sampling_interval_seconds": 1,
+      "formula": "mid_log_return ** 2",
+      "unit": "log_return_squared",
+      "interpretation": "volatility_proxy",
+      "status": "specified_not_implemented"
+    },
+    {
+      "item_id": "mid_tick_increment_5s",
+      "input_ids": [
+        "mid_now",
+        "tick_now"
+      ],
+      "sampling_interval_seconds": 5,
+      "formula": "(mid[t] - mid[t-delta]) / tick[t]",
+      "unit": "tick",
+      "interpretation": "price_change",
+      "status": "specified_not_implemented"
+    },
+    {
+      "item_id": "mid_log_return_5s",
+      "input_ids": [
+        "mid_now"
+      ],
+      "sampling_interval_seconds": 5,
+      "formula": "log(mid[t] / mid[t-delta])",
+      "unit": "log_return",
+      "interpretation": "price_change",
+      "status": "specified_not_implemented"
+    },
+    {
+      "item_id": "abs_mid_tick_increment_5s",
+      "input_ids": [
+        "mid_tick_increment_5s"
+      ],
+      "sampling_interval_seconds": 5,
+      "formula": "abs(mid_tick_increment)",
+      "unit": "tick",
+      "interpretation": "volatility_proxy",
+      "status": "specified_not_implemented"
+    },
+    {
+      "item_id": "abs_mid_log_return_5s",
+      "input_ids": [
+        "mid_log_return_5s"
+      ],
+      "sampling_interval_seconds": 5,
+      "formula": "abs(mid_log_return)",
+      "unit": "log_return",
+      "interpretation": "volatility_proxy",
+      "status": "specified_not_implemented"
+    },
+    {
+      "item_id": "squared_mid_log_return_5s",
+      "input_ids": [
+        "mid_log_return_5s"
+      ],
+      "sampling_interval_seconds": 5,
+      "formula": "mid_log_return ** 2",
+      "unit": "log_return_squared",
+      "interpretation": "volatility_proxy",
+      "status": "specified_not_implemented"
+    }
+  ],
+  "estimators": {
+    "welch": {
+      "method": "mean_of_modified_periodograms",
+      "window": "periodic_hann",
+      "detrend": "constant_per_segment",
+      "scaling": "density",
+      "return_onesided": true,
+      "overlap_fraction": 0.5,
+      "nfft_policy": "nfft_equals_nperseg_no_zero_padding",
+      "fs_hz": "1 / sampling_interval_seconds",
+      "profiles": [
+        {
+          "profile_id": "welch_20m",
+          "segment_seconds": 1200,
+          "min_segments": 3
+        },
+        {
+          "profile_id": "welch_60m",
+          "segment_seconds": 3600,
+          "min_segments": 2
+        }
+      ],
+      "nperseg": "segment_seconds / sampling_interval_seconds (must be integer)",
+      "short_block_policy": "skip_profile_and_record_insufficient_data_never_shrink_segment",
+      "dc_policy": "persist_f0_and_power; omit_f0_from_normalized_shape_and_peak_search",
+      "block_aggregation": "within same instrument/session/series/profile, average PSDs weighted by complete Welch segment counts; never concatenate blocks"
+    },
+    "fft_parseval_control": {
+      "window": "boxcar",
+      "detrend": "subtract_block_mean",
+      "scope": "each_valid_contiguous_block",
+      "nfft": "block_sample_count",
+      "formula": "P[k]=c[k]*abs(rfft(x-mean(x)))[k]**2/(fs*N); c=1 at DC and even-N Nyquist, otherwise 2",
+      "purpose": "Exact finite-sample variance accounting; full-block frequency grid differs by block length, so no direct cross-block bin averaging"
+    }
+  },
+  "derived_features": [
+    {
+      "item_id": "psd_curve",
+      "formula": "one_sided_Pxx",
+      "unit": "input_unit_squared/Hz"
+    },
+    {
+      "item_id": "spectral_bin_power",
+      "formula": "Pxx[k]*df",
+      "unit": "input_unit_squared"
+    },
+    {
+      "item_id": "spectral_bin_share",
+      "formula": "bin_power[k]/sum(bin_power[f>0]) for f>0",
+      "unit": "fraction"
+    },
+    {
+      "item_id": "spectral_cumulative_share",
+      "formula": "cumsum(bin_share) in ascending positive frequency",
+      "unit": "fraction"
+    },
+    {
+      "item_id": "spectral_total_power",
+      "formula": "sum(Pxx)*df including DC",
+      "unit": "input_unit_squared"
+    },
+    {
+      "item_id": "spectral_positive_power",
+      "formula": "sum(Pxx[f>0])*df",
+      "unit": "input_unit_squared"
+    },
+    {
+      "item_id": "spectral_f50_hz",
+      "formula": "first positive frequency with cumulative_share >= 0.5",
+      "unit": "Hz"
+    },
+    {
+      "item_id": "spectral_f90_hz",
+      "formula": "first positive frequency with cumulative_share >= 0.9",
+      "unit": "Hz"
+    },
+    {
+      "item_id": "spectral_power_per_log_frequency",
+      "formula": "f*Pxx for f>0",
+      "unit": "input_unit_squared"
+    },
+    {
+      "item_id": "spectral_peak_candidates",
+      "formula": "strict interior local maxima of Pxx; rank by PSD desc then frequency asc; top 5; retain prominence",
+      "unit": "Hz_and_input_unit_squared/Hz",
+      "interpretation": "descriptive_candidates_not_significance"
+    }
+  ],
+  "normalization": {
+    "zero_positive_power": "shares_quantiles_and_peaks_null_with_NO_SPECTRAL_POWER",
+    "frequency_zero_period": "period_seconds=null; never infinity in JSON",
+    "frequency_period_relation": "period_seconds=1/frequency_hz for f>0",
+    "integration": "discrete_bin_sum_times_df; not trapezoid endpoint_half_weight",
+    "parseval_target": "boxcar FFT: mean((x-mean(x))**2)",
+    "welch_target": "mean over accepted segments of sum(w**2*(x-mean_segment(x))**2)/sum(w**2)",
+    "warning": "Welch total power is taper-weighted segment variance, not exact whole-session variance; positive-only shares exclude DC leakage; report DC share separately"
+  },
+  "interpretation": {
+    "preselected_bands": [],
+    "target_periods": [],
+    "frequency_range": "all estimator bins from DC to Nyquist",
+    "low_cycle_flag": "f*segment_seconds < 5 for Welch; f*block_duration_seconds < 5 for FFT control",
+    "dominant_frequency": "not_required; no significant_periodicity_claim",
+    "comparison": "compare only same series/horizon/profile/common frequency support; log-binned displays must integrate linear-frequency bin powers",
+    "price_vs_volatility": "return PSD decomposes price-change variance; absolute/squared-return PSD describes proxy variance, not original return variance",
+    "rate_yield": "futures price returns; no cash bond yield/basis-point conversion",
+    "holdout": "Q1 exploratory only; post-hoc bands/peaks need separately frozen out-of-sample validation"
+  },
+  "output_contract": {
+    "identity_columns": [
+      "study_id",
+      "instrument",
+      "trade_date",
+      "session_id",
+      "series_id",
+      "estimator",
+      "profile_id",
+      "sampling_interval_seconds",
+      "scope_start",
+      "scope_end"
+    ],
+    "curve_columns": [
+      "frequency_hz",
+      "period_seconds",
+      "psd",
+      "bin_power",
+      "bin_share",
+      "cumulative_share",
+      "power_per_log_frequency",
+      "low_cycle_flag"
+    ],
+    "summary_columns": [
+      "n_samples",
+      "n_segments",
+      "n_blocks",
+      "df_hz",
+      "nyquist_hz",
+      "total_power",
+      "positive_power",
+      "dc_share",
+      "f50_hz",
+      "f90_hz",
+      "parseval_absolute_error",
+      "status",
+      "quality_flags"
+    ],
+    "quality_columns": [
+      "grid_total",
+      "grid_valid",
+      "quote_age_p50_s",
+      "quote_age_p95_s",
+      "zero_increment_share",
+      "source_gap_count",
+      "invalid_quote_count",
+      "skipped_block_count",
+      "valid_seconds",
+      "retained_seconds",
+      "retained_seconds_definition_union_of_accepted_segment_support"
+    ],
+    "provenance": [
+      "input_artifact_refs_and_hashes",
+      "source_ref",
+      "split_ref",
+      "config_hash",
+      "code_revision",
+      "numpy_version",
+      "scipy_version",
+      "event_time",
+      "available_time"
+    ],
+    "storage": "curves/series Parquet; summaries/quality Parquet; manifests JSON; no numeric blobs in registry",
+    "publication_time": "retrospective_scope_end_or_later; unknown available_time=null with research_only flag",
+    "cross_day_aggregation": "same instrument/session_phase/series/profile: daily median and IQR of shares plus separate absolute power; report contributing days; no instrument pooling or peak significance from overlapping Welch segments"
+  },
+  "implementation_requirements": [
+    "clock_grid_adjacent_price_transforms",
+    "full_psd_curve_and_summary_artifacts",
+    "gap_safe_session_aggregation_and_quality",
+    "framework_registration_and_execution_adapter"
+  ],
+  "references": [
+    "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.welch.html",
+    "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.periodogram.html"
+  ]
+}

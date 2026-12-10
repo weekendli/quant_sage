@@ -1,0 +1,48 @@
+{
+  "schema_version": "event_real_integration_evidence_v1",
+  "run_id": "run_event_4628c8bce68d6fa41aeeb93ca873f8d0",
+  "stage_run_id": "stage_event_4628c8bce68d6fa41aeeb93ca873f8d0",
+  "status": "COMPLETE",
+  "config_hash": "sha256:18899fa07bee3348b4b9adf3e57d920ab8b238a14d8131cb6c551de1d5a31467",
+  "identity_hash": "sha256:cdab6919e706e30ef50870f3385ebf1bfcca208cb64b30f9291bde6c414c1a23",
+  "workspace": "/tmp/quantsage-step06-real-fresh-r3-20261110",
+  "input_results": [
+    {
+      "result_id": "result_53604bb678f50fb2e292d705821bfe2d",
+      "feature_ref": "feature_7d5820782df4f43302263c57@1",
+      "definition_hash": "sha256:7d5820782df4f43302263c574468f00b302bf41aa527a7ccf8a8d6f4337a6c6b",
+      "value_hash": "sha256:b4e0f14bd9592f79600485fc6c48b5cc1a84cb66befdd9c6b9f0ce7a6b756330",
+      "audit_hash": "sha256:405872cb554b850bd2ec4c587000d7fc54c82254fd6216bc47c73694218b481f",
+      "n_total": 12255,
+      "n_valid": 12195
+    }
+  ],
+  "counts": {
+    "scores": 7200,
+    "triggers": 329,
+    "episodes": 102,
+    "new_episodes": 102,
+    "left_truncated_episodes": 0,
+    "right_censored_episodes": 4
+  },
+  "artifacts": {
+    "scores": "sha256:00c045e4fe65f5b5abef042d11eb66b20396e94f077a23101798ad9279135589",
+    "triggers": "sha256:32df74e9fda2a2b3cc65271382dd7e13b7a4707c8735517aea762b8e6d7b4cce",
+    "episodes": "sha256:d7714e635c6d190aaf89cfa2c68a156f0cd9224da8a0e7c2836f5dfab6fa08d3",
+    "quality": "sha256:d98afab46140c7583a0d5a801af26edc1f3a64ac06edd303f35c094aaeb9b954",
+    "checkpoint": "sha256:1d156999d68ea85b410df6e3ca06b5c9b5f19c3b7881bb26c384ef86001be3b2",
+    "manifest": "sha256:a5cb85de96ce0e8382b6e18d23604aafd5acefd8910c6978ed3e79570a4cf9c"
+  },
+  "quality_flags": [
+    "availability_unverified",
+    "event_time_assumed_replay",
+    "research_only"
+  ],
+  "resource": {
+    "wall_seconds": 1.14,
+    "user_cpu_seconds": 1.88,
+    "system_cpu_seconds": 0.39,
+    "max_rss_kib": 290444,
+    "swaps": 0
+  }
+}

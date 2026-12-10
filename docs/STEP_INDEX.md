@@ -14,7 +14,7 @@
 | 04 | Business Features & Time Windows | M2 | 03 | [IMPLEMENT](steps/04_business_features/IMPLEMENT.md) | [VERIFY](steps/04_business_features/VERIFY.md) | [SPEC](steps/04_business_features/SPEC.md) |
 | 05 | Statistical Features & Quality | M3 | 按输入为 03 或 04 | [IMPLEMENT](steps/05_statistical_features/IMPLEMENT.md) | [VERIFY](steps/05_statistical_features/VERIFY.md) | [SPEC](steps/05_statistical_features/SPEC.md) |
 | 06 | Event Detector | M4 | 04, 05 | [IMPLEMENT](steps/06_event_detector/IMPLEMENT.md) | [VERIFY](steps/06_event_detector/VERIFY.md) | [SPEC](steps/06_event_detector/SPEC.md) |
-| 07 | Regime Detector | M4 | 04, 05 | [IMPLEMENT](steps/07_regime_detector/IMPLEMENT.md) | [VERIFY](steps/07_regime_detector/VERIFY.md) | [SPEC](steps/07_regime_detector/SPEC.md) |
+| 07 | Regime Detector | M4 | 05 及其上游结果引用；与 06 并行正交 | [IMPLEMENT](steps/07_regime_detector/IMPLEMENT.md) | [VERIFY](steps/07_regime_detector/VERIFY.md) | [SPEC](steps/07_regime_detector/SPEC.md) |
 | 08 | Phenomenon Discovery | M5 | 04, 05, 06, 07 | [IMPLEMENT](steps/08_phenomenon_discovery/IMPLEMENT.md) | [VERIFY](steps/08_phenomenon_discovery/VERIFY.md) | [SPEC](steps/08_phenomenon_discovery/SPEC.md) |
 | 09 | Hypothesis Generation | M5 | 08 | [IMPLEMENT](steps/09_hypothesis_generation/IMPLEMENT.md) | [VERIFY](steps/09_hypothesis_generation/VERIFY.md) | [SPEC](steps/09_hypothesis_generation/SPEC.md) |
 | 10 | Discovery Cube | M6 | 04, 05, 06, 07, 09 | [IMPLEMENT](steps/10_discovery_cube/IMPLEMENT.md) | [VERIFY](steps/10_discovery_cube/VERIFY.md) | [SPEC](steps/10_discovery_cube/SPEC.md) |

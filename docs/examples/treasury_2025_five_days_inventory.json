@@ -1,0 +1,6252 @@
+{
+  "document_kind": "feature_set_review_inventory",
+  "proposal_version": 2,
+  "approval_status": "awaiting_user_confirmation",
+  "execution_status": "not_submitted",
+  "note": "Review inventory only; not a frozen FeatureSet or an API submission document. Eligibility is not row-level validity or execution evidence.",
+  "proposal_document": "../FEATURE_SET_2025_FIVE_DAYS.md",
+  "source_ref": "cffex_treasury_l2_full79@2",
+  "trade_dates": [
+    "2025-01-06",
+    "2025-01-07",
+    "2025-01-08",
+    "2025-01-09",
+    "2025-01-10"
+  ],
+  "instruments": [
+    "TS2503",
+    "TF2503",
+    "T2503",
+    "TL2503"
+  ],
+  "session_phases": [
+    "continuous_morning",
+    "continuous_afternoon"
+  ],
+  "business_count": 432,
+  "family_counts": {
+    "F01": 8,
+    "F02": 40,
+    "F03": 40,
+    "F04": 120,
+    "F05": 120,
+    "F06": 24,
+    "F07": 24,
+    "F08": 24,
+    "F09": 8,
+    "F10": 8,
+    "F11": 8,
+    "F12": 8
+  },
+  "readiness_counts": {
+    "blocked_metadata": 304,
+    "blocked_semantics_and_metadata": 48,
+    "eligible_for_planning": 80
+  },
+  "execution_budget": {
+    "status": "proposed_pending_user_confirmation",
+    "assessed_at": "2026-11-08T08:14:53Z",
+    "machine_profile": {
+      "host": "brighton",
+      "cpu_model": "AMD Ryzen 7 7840HS",
+      "physical_cores": 8,
+      "logical_cpus": 16,
+      "memory_total_mib": 29867,
+      "memory_available_at_assessment_mib": 26620,
+      "data_available_at_assessment_mib": 156919,
+      "load_average_1m": 0.43
+    },
+    "scope_assumptions": {
+      "instruments": [
+        "T2503",
+        "TF2503",
+        "TL2503",
+        "TS2503"
+      ],
+      "trade_dates": [
+        "2025-01-06",
+        "2025-01-07",
+        "2025-01-08",
+        "2025-01-09",
+        "2025-01-10"
+      ],
+      "sessions": [
+        "continuous_morning",
+        "continuous_afternoon"
+      ],
+      "instrument_date_partitions": 20,
+      "continuous_session_scopes": 40,
+      "raw_rows": 433810,
+      "raw_bytes": 31937740,
+      "raw_mib": 30.46,
+      "source_contracts_available_on_target_dates": 12,
+      "note": "This budget covers only the four proposal contracts. The frozen source also contains T/TF/TL/TS 2503/2506/2509 = 12 contracts, which require a separately confirmed scope."
+    },
+    "planner_budget": {
+      "max_work_units": 30000,
+      "max_partitions": 24,
+      "max_concurrent_jobs": 4,
+      "apply_to": [
+        "Study.limits.budget",
+        "run_request.budget"
+      ],
+      "synthetic_planner_validation": "READY; effective budget matched all three requested limits"
+    },
+    "resource_guard": {
+      "allocation_percent_of_machine": 60,
+      "max_simultaneous_worker_threads": 8,
+      "worker_threads_per_job": 2,
+      "memory_limit_mib": 15360,
+      "new_output_disk_limit_mib": 92160,
+      "temporary_disk_limit_mib": 512,
+      "artifact_storage_root": "/data/src/quant_sage/artifacts/research",
+      "temp_storage_exclusion": "Do not place large artifacts under /tmp; /tmp shares the root filesystem, which was 90% used at assessment."
+    },
+    "work_estimate": {
+      "target_definitions": 610,
+      "estimated_direct_work_units": 24400,
+      "dependency_and_retry_headroom": 5600,
+      "headroom_percent": 22.95,
+      "basis": "610 target definitions x 40 continuous-session scopes before dependency deduplication."
+    },
+    "runtime_estimate": {
+      "historical_stage_mean_seconds": {
+        "business_run": 0.4613,
+        "snapshot_run": 0.5256,
+        "statistical_shape_run": 1.1457
+      },
+      "historical_stage_max_seconds": 2.6816,
+      "historical_execution_spans_seconds": {
+        "business_run": 27.644,
+        "snapshot_run": 31.314,
+        "statistical_shape_run": 5.307
+      },
+      "sequential_planning_estimate_hours": "3.1-6.0",
+      "estimate_scope": "Local synthetic executor and historical selected-subset measurements; not a full-pack SLA."
+    },
+    "enforcement": {
+      "planner_enforced": [
+        "max_work_units",
+        "max_partitions"
+      ],
+      "admission_recorded_not_hard_enforced": [
+        "max_concurrent_jobs"
+      ],
+      "not_enforced_by_current_executor": [
+        "CPU utilization percent",
+        "memory limit",
+        "disk limit",
+        "wall-clock limit"
+      ],
+      "operational_requirement": "If hard isolation is required, run the owner under a systemd/cgroup or container with MemoryMax=15G, CPUQuota=60%, and artifact quota 90G. Do not add max_cpu_seconds or max_memory_bytes to the planner request because the current executor rejects them as unenforceable."
+    }
+  },
+  "business_definitions": [
+    {
+      "factor_name": "spread_ticks__h1s",
+      "family": "F01",
+      "template_ref": "business_spread_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d0__h1s",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "wobi__d0__h1s",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "obi__d1__h1s",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d1__h1s",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d2__h1s",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d2__h1s",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d3__h1s",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d3__h1s",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d5__h1s",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d5__h1s",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d0__q25__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "capacity_imb__d0__q25__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "min_coverage__d0__q50__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "capacity_imb__d0__q50__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "min_coverage__d0__q100__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "capacity_imb__d0__q100__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "min_coverage__d1__q25__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d1__q25__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d1__q50__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d1__q50__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d1__q100__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d1__q100__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d2__q25__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d2__q25__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d2__q50__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d2__q50__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d2__q100__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d2__q100__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d3__q25__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d3__q25__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d3__q50__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d3__q50__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d3__q100__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d3__q100__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d5__q25__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d5__q25__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d5__q50__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d5__q50__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d5__q100__h1s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d5__q100__h1s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "size_spread__q25__h1s",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "fill_dist_asym__q25__h1s",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "1s",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "walk_cost_asym__q25__h1s",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "1s",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "size_spread__q50__h1s",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "fill_dist_asym__q50__h1s",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "1s",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "walk_cost_asym__q50__h1s",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "1s",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "size_spread__q100__h1s",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "fill_dist_asym__q100__h1s",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "1s",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "walk_cost_asym__q100__h1s",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "1s",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "active_flow_imb__h1s",
+      "family": "F09",
+      "template_ref": "business_active_flow_imb@3.0.0",
+      "parameters": {},
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "volume_to_depth__h1s",
+      "family": "F10",
+      "template_ref": "business_volume_to_depth@3.0.0",
+      "parameters": {},
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "mid_move_ticks__h1s",
+      "family": "F11",
+      "template_ref": "business_mid_move_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "flow_impact_eff__h1s",
+      "family": "F12",
+      "template_ref": "business_flow_impact_eff@3.0.0",
+      "parameters": {},
+      "lookback": "1s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "spread_ticks__h3s",
+      "family": "F01",
+      "template_ref": "business_spread_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d0__h3s",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "wobi__d0__h3s",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "obi__d1__h3s",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d1__h3s",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d2__h3s",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d2__h3s",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d3__h3s",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d3__h3s",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d5__h3s",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d5__h3s",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d0__q25__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "capacity_imb__d0__q25__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "min_coverage__d0__q50__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "capacity_imb__d0__q50__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "min_coverage__d0__q100__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "capacity_imb__d0__q100__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "min_coverage__d1__q25__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d1__q25__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d1__q50__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d1__q50__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d1__q100__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d1__q100__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d2__q25__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d2__q25__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d2__q50__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d2__q50__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d2__q100__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d2__q100__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d3__q25__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d3__q25__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d3__q50__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d3__q50__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d3__q100__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d3__q100__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d5__q25__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d5__q25__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d5__q50__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d5__q50__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d5__q100__h3s",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d5__q100__h3s",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "size_spread__q25__h3s",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "fill_dist_asym__q25__h3s",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "3s",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "walk_cost_asym__q25__h3s",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "3s",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "size_spread__q50__h3s",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "fill_dist_asym__q50__h3s",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "3s",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "walk_cost_asym__q50__h3s",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "3s",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "size_spread__q100__h3s",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "fill_dist_asym__q100__h3s",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "3s",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "walk_cost_asym__q100__h3s",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "3s",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "active_flow_imb__h3s",
+      "family": "F09",
+      "template_ref": "business_active_flow_imb@3.0.0",
+      "parameters": {},
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "volume_to_depth__h3s",
+      "family": "F10",
+      "template_ref": "business_volume_to_depth@3.0.0",
+      "parameters": {},
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "mid_move_ticks__h3s",
+      "family": "F11",
+      "template_ref": "business_mid_move_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "flow_impact_eff__h3s",
+      "family": "F12",
+      "template_ref": "business_flow_impact_eff@3.0.0",
+      "parameters": {},
+      "lookback": "3s",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "spread_ticks__h1m",
+      "family": "F01",
+      "template_ref": "business_spread_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d0__h1m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "wobi__d0__h1m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "obi__d1__h1m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d1__h1m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d2__h1m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d2__h1m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d3__h1m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d3__h1m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d5__h1m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d5__h1m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d0__q25__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "capacity_imb__d0__q25__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "min_coverage__d0__q50__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "capacity_imb__d0__q50__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "min_coverage__d0__q100__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "capacity_imb__d0__q100__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "min_coverage__d1__q25__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d1__q25__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d1__q50__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d1__q50__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d1__q100__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d1__q100__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d2__q25__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d2__q25__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d2__q50__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d2__q50__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d2__q100__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d2__q100__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d3__q25__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d3__q25__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d3__q50__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d3__q50__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d3__q100__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d3__q100__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d5__q25__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d5__q25__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d5__q50__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d5__q50__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d5__q100__h1m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d5__q100__h1m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "size_spread__q25__h1m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "fill_dist_asym__q25__h1m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "1m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "walk_cost_asym__q25__h1m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "1m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "size_spread__q50__h1m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "fill_dist_asym__q50__h1m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "1m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "walk_cost_asym__q50__h1m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "1m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "size_spread__q100__h1m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "fill_dist_asym__q100__h1m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "1m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "walk_cost_asym__q100__h1m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "1m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "active_flow_imb__h1m",
+      "family": "F09",
+      "template_ref": "business_active_flow_imb@3.0.0",
+      "parameters": {},
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "volume_to_depth__h1m",
+      "family": "F10",
+      "template_ref": "business_volume_to_depth@3.0.0",
+      "parameters": {},
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "mid_move_ticks__h1m",
+      "family": "F11",
+      "template_ref": "business_mid_move_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "flow_impact_eff__h1m",
+      "family": "F12",
+      "template_ref": "business_flow_impact_eff@3.0.0",
+      "parameters": {},
+      "lookback": "1m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "spread_ticks__h5m",
+      "family": "F01",
+      "template_ref": "business_spread_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d0__h5m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "wobi__d0__h5m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "obi__d1__h5m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d1__h5m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d2__h5m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d2__h5m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d3__h5m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d3__h5m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d5__h5m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d5__h5m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d0__q25__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "capacity_imb__d0__q25__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "min_coverage__d0__q50__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "capacity_imb__d0__q50__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "min_coverage__d0__q100__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "capacity_imb__d0__q100__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "min_coverage__d1__q25__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d1__q25__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d1__q50__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d1__q50__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d1__q100__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d1__q100__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d2__q25__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d2__q25__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d2__q50__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d2__q50__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d2__q100__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d2__q100__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d3__q25__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d3__q25__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d3__q50__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d3__q50__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d3__q100__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d3__q100__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d5__q25__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d5__q25__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d5__q50__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d5__q50__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d5__q100__h5m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d5__q100__h5m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "size_spread__q25__h5m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "fill_dist_asym__q25__h5m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "5m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "walk_cost_asym__q25__h5m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "5m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "size_spread__q50__h5m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "fill_dist_asym__q50__h5m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "5m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "walk_cost_asym__q50__h5m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "5m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "size_spread__q100__h5m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "fill_dist_asym__q100__h5m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "5m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "walk_cost_asym__q100__h5m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "5m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "active_flow_imb__h5m",
+      "family": "F09",
+      "template_ref": "business_active_flow_imb@3.0.0",
+      "parameters": {},
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "volume_to_depth__h5m",
+      "family": "F10",
+      "template_ref": "business_volume_to_depth@3.0.0",
+      "parameters": {},
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "mid_move_ticks__h5m",
+      "family": "F11",
+      "template_ref": "business_mid_move_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "flow_impact_eff__h5m",
+      "family": "F12",
+      "template_ref": "business_flow_impact_eff@3.0.0",
+      "parameters": {},
+      "lookback": "5m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "spread_ticks__h10m",
+      "family": "F01",
+      "template_ref": "business_spread_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d0__h10m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "wobi__d0__h10m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "obi__d1__h10m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d1__h10m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d2__h10m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d2__h10m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d3__h10m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d3__h10m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d5__h10m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d5__h10m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d0__q25__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "capacity_imb__d0__q25__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "min_coverage__d0__q50__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "capacity_imb__d0__q50__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "min_coverage__d0__q100__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "capacity_imb__d0__q100__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "min_coverage__d1__q25__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d1__q25__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d1__q50__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d1__q50__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d1__q100__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d1__q100__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d2__q25__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d2__q25__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d2__q50__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d2__q50__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d2__q100__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d2__q100__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d3__q25__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d3__q25__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d3__q50__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d3__q50__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d3__q100__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d3__q100__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d5__q25__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d5__q25__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d5__q50__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d5__q50__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d5__q100__h10m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d5__q100__h10m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "size_spread__q25__h10m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "fill_dist_asym__q25__h10m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "10m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "walk_cost_asym__q25__h10m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "10m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "size_spread__q50__h10m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "fill_dist_asym__q50__h10m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "10m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "walk_cost_asym__q50__h10m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "10m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "size_spread__q100__h10m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "fill_dist_asym__q100__h10m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "10m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "walk_cost_asym__q100__h10m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "10m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "active_flow_imb__h10m",
+      "family": "F09",
+      "template_ref": "business_active_flow_imb@3.0.0",
+      "parameters": {},
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "volume_to_depth__h10m",
+      "family": "F10",
+      "template_ref": "business_volume_to_depth@3.0.0",
+      "parameters": {},
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "mid_move_ticks__h10m",
+      "family": "F11",
+      "template_ref": "business_mid_move_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "flow_impact_eff__h10m",
+      "family": "F12",
+      "template_ref": "business_flow_impact_eff@3.0.0",
+      "parameters": {},
+      "lookback": "10m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "spread_ticks__h15m",
+      "family": "F01",
+      "template_ref": "business_spread_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d0__h15m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "wobi__d0__h15m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "obi__d1__h15m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d1__h15m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d2__h15m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d2__h15m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d3__h15m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d3__h15m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d5__h15m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d5__h15m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d0__q25__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "capacity_imb__d0__q25__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "min_coverage__d0__q50__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "capacity_imb__d0__q50__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "min_coverage__d0__q100__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "capacity_imb__d0__q100__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "min_coverage__d1__q25__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d1__q25__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d1__q50__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d1__q50__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d1__q100__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d1__q100__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d2__q25__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d2__q25__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d2__q50__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d2__q50__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d2__q100__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d2__q100__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d3__q25__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d3__q25__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d3__q50__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d3__q50__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d3__q100__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d3__q100__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d5__q25__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d5__q25__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d5__q50__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d5__q50__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d5__q100__h15m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d5__q100__h15m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "size_spread__q25__h15m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "fill_dist_asym__q25__h15m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "15m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "walk_cost_asym__q25__h15m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "15m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "size_spread__q50__h15m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "fill_dist_asym__q50__h15m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "15m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "walk_cost_asym__q50__h15m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "15m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "size_spread__q100__h15m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "fill_dist_asym__q100__h15m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "15m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "walk_cost_asym__q100__h15m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "15m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "active_flow_imb__h15m",
+      "family": "F09",
+      "template_ref": "business_active_flow_imb@3.0.0",
+      "parameters": {},
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "volume_to_depth__h15m",
+      "family": "F10",
+      "template_ref": "business_volume_to_depth@3.0.0",
+      "parameters": {},
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "mid_move_ticks__h15m",
+      "family": "F11",
+      "template_ref": "business_mid_move_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "flow_impact_eff__h15m",
+      "family": "F12",
+      "template_ref": "business_flow_impact_eff@3.0.0",
+      "parameters": {},
+      "lookback": "15m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "spread_ticks__h30m",
+      "family": "F01",
+      "template_ref": "business_spread_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d0__h30m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "wobi__d0__h30m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "obi__d1__h30m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d1__h30m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d2__h30m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d2__h30m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d3__h30m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d3__h30m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d5__h30m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d5__h30m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d0__q25__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "capacity_imb__d0__q25__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "min_coverage__d0__q50__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "capacity_imb__d0__q50__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "min_coverage__d0__q100__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "capacity_imb__d0__q100__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "min_coverage__d1__q25__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d1__q25__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d1__q50__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d1__q50__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d1__q100__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d1__q100__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d2__q25__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d2__q25__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d2__q50__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d2__q50__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d2__q100__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d2__q100__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d3__q25__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d3__q25__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d3__q50__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d3__q50__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d3__q100__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d3__q100__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d5__q25__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d5__q25__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d5__q50__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d5__q50__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d5__q100__h30m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d5__q100__h30m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "size_spread__q25__h30m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "fill_dist_asym__q25__h30m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "30m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "walk_cost_asym__q25__h30m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "30m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "size_spread__q50__h30m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "fill_dist_asym__q50__h30m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "30m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "walk_cost_asym__q50__h30m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "30m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "size_spread__q100__h30m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "fill_dist_asym__q100__h30m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "30m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "walk_cost_asym__q100__h30m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "30m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "active_flow_imb__h30m",
+      "family": "F09",
+      "template_ref": "business_active_flow_imb@3.0.0",
+      "parameters": {},
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "volume_to_depth__h30m",
+      "family": "F10",
+      "template_ref": "business_volume_to_depth@3.0.0",
+      "parameters": {},
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "mid_move_ticks__h30m",
+      "family": "F11",
+      "template_ref": "business_mid_move_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "flow_impact_eff__h30m",
+      "family": "F12",
+      "template_ref": "business_flow_impact_eff@3.0.0",
+      "parameters": {},
+      "lookback": "30m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "spread_ticks__h60m",
+      "family": "F01",
+      "template_ref": "business_spread_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d0__h60m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "wobi__d0__h60m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d0"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "obi__d1__h60m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d1__h60m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d1"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d2__h60m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d2__h60m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d2"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d3__h60m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d3__h60m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d3"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "obi__d5__h60m",
+      "family": "F02",
+      "template_ref": "business_obi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "wobi__d5__h60m",
+      "family": "F03",
+      "template_ref": "business_wobi@3.0.0",
+      "parameters": {
+        "space": "d5"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d0__q25__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "capacity_imb__d0__q25__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q25"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "min_coverage__d0__q50__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "capacity_imb__d0__q50__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q50"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "min_coverage__d0__q100__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "capacity_imb__d0__q100__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d0",
+        "size": "q100"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "min_coverage__d1__q25__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d1__q25__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q25"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d1__q50__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d1__q50__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q50"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d1__q100__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d1__q100__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d1",
+        "size": "q100"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d2__q25__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d2__q25__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q25"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d2__q50__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d2__q50__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q50"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d2__q100__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d2__q100__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d2",
+        "size": "q100"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d3__q25__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d3__q25__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q25"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d3__q50__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d3__q50__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q50"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d3__q100__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d3__q100__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d3",
+        "size": "q100"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d5__q25__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d5__q25__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q25"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d5__q50__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d5__q50__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q50"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "min_coverage__d5__q100__h60m",
+      "family": "F04",
+      "template_ref": "business_min_coverage@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "capacity_imb__d5__q100__h60m",
+      "family": "F05",
+      "template_ref": "business_capacity_imb@3.0.0",
+      "parameters": {
+        "space": "d5",
+        "size": "q100"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "size_spread__q25__h60m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "fill_dist_asym__q25__h60m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "60m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "walk_cost_asym__q25__h60m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q25"
+      },
+      "lookback": "60m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "size_spread__q50__h60m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "fill_dist_asym__q50__h60m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "60m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "walk_cost_asym__q50__h60m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q50"
+      },
+      "lookback": "60m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "size_spread__q100__h60m",
+      "family": "F06",
+      "template_ref": "business_size_spread@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "fill_dist_asym__q100__h60m",
+      "family": "F07",
+      "template_ref": "business_fill_dist_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "60m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "walk_cost_asym__q100__h60m",
+      "family": "F08",
+      "template_ref": "business_walk_cost_asym@3.0.0",
+      "parameters": {
+        "size": "q100"
+      },
+      "lookback": "60m",
+      "status": "pending_semantics",
+      "execution_readiness": "blocked_semantics_and_metadata",
+      "blocking_reasons": [
+        "WINDOW_AGGREGATION_UNCONFIRMED",
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "active_flow_imb__h60m",
+      "family": "F09",
+      "template_ref": "business_active_flow_imb@3.0.0",
+      "parameters": {},
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "volume_to_depth__h60m",
+      "family": "F10",
+      "template_ref": "business_volume_to_depth@3.0.0",
+      "parameters": {},
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "eligible_for_planning",
+      "blocking_reasons": []
+    },
+    {
+      "factor_name": "mid_move_ticks__h60m",
+      "family": "F11",
+      "template_ref": "business_mid_move_ticks@3.0.0",
+      "parameters": {},
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    },
+    {
+      "factor_name": "flow_impact_eff__h60m",
+      "family": "F12",
+      "template_ref": "business_flow_impact_eff@3.0.0",
+      "parameters": {},
+      "lookback": "60m",
+      "status": "ready",
+      "execution_readiness": "blocked_metadata",
+      "blocking_reasons": [
+        "VERIFIED_TICK_METADATA_MISSING"
+      ]
+    }
+  ],
+  "operator_audit": {
+    "status": "remediated_verified",
+    "report": "../acceptance/2026-11-08/FEATURE_OPERATOR_REMEDIATION_RESULTS.md",
+    "evidence": "../acceptance/2026-11-08/feature-operator-remediation-verification.json",
+    "historical_audit": "../acceptance/2026-11-08/FEATURE_OPERATOR_AUDIT.md",
+    "historical_evidence": "../acceptance/2026-11-08/feature-operator-audit.json",
+    "confirmed_findings": 5,
+    "remediated_findings": 5,
+    "execution_gate": "A1-A5 are remediated and independently verified. A 60%-capacity executable budget is filled in execution_budget and synthetic planner admission passed. The proposal remains unfrozen and unsubmitted pending verified tick metadata, F07/F08 semantics, budget confirmation and explicit user confirmation; readiness_counts describe dependency eligibility only."
+  }
+}

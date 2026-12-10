@@ -54,5 +54,21 @@ class SourceScopeMissingError(ResearchValidationError):
     code = "SOURCE_SCOPE_MISSING"
 
 
+class DependencyNotReadyError(ResearchValidationError):
+    code = "DEPENDENCY_NOT_READY"
+
+
+class CoverageInsufficientError(DependencyNotReadyError):
+    code = "COVERAGE_INSUFFICIENT"
+
+
+class QueryScopeTooLargeError(ResearchValidationError):
+    code = "QUERY_SCOPE_TOO_LARGE"
+
+
+class QueryBudgetExceededError(ResearchValidationError):
+    code = "QUERY_BUDGET_EXCEEDED"
+
+
 class ArtifactInvalidError(ResearchError):
     code = "ARTIFACT_INVALID"

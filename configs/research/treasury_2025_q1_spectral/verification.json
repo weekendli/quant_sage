@@ -1,0 +1,35 @@
+{
+  "schema_version": "treasury_spectral_configuration_verification_v1",
+  "checked_at": "2026-11-16T15:34:16.733342+00:00",
+  "status": "VALID_CONFIGURATION",
+  "study_id": "treasury_2025_q1_spectral_v1",
+  "configuration_hash": "sha256:9727af4cebe3b43c6d1fce1af2ea144dcdc38c86d4ae7a81e6ed60e4d3660fc3",
+  "native_input_count": 4,
+  "spectral_series_count": 10,
+  "welch_profile_count": 2,
+  "instruments": 16,
+  "declared_instrument_date_partitions": 682,
+  "checks": [
+    "native_study_schema",
+    "native_feature_set_schema",
+    "native_request_schema",
+    "native_split_policy",
+    "native_primitive_template_existence",
+    "configuration_hashes",
+    "source_metadata_bindings_and_artifact_identity",
+    "split_access_binding",
+    "scope_consistency",
+    "spectral_dependencies_and_parameters"
+  ],
+  "not_performed": [
+    "full_source_validation_and_price_artifact_hash_scan",
+    "price_data_quality_or_coverage_scan",
+    "registry_registration",
+    "execution_planning",
+    "run_submission",
+    "numerical_psd_computation"
+  ],
+  "registered": false,
+  "computation_executed": false,
+  "command": "python scripts/validate_treasury_spectral_study.py --write-report"
+}

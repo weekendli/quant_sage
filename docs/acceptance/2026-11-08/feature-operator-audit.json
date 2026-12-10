@@ -1,0 +1,47 @@
+{
+  "scope": "synthetic formula checks and edge-case reproductions; no real market Run",
+  "source_sha256": {
+    "quantsage_discovery/research/l2_primitives.py": "b02ab45a958d320e74d6d0f066630bd5dd7e374aabfbe700c0210a6a02ad81d9",
+    "quantsage_discovery/research/business_windows.py": "45a941e2a38f6382e349ee5c8a9343a2d09fc98df99d84fd7ac9eff2d4b3e340",
+    "quantsage_discovery/research/statistical_windows.py": "1668796cd6406ff10695cfc7c427eab68d5f948662d878010adb04d02a43bd52",
+    "quantsage_discovery/research/statistical_backends.py": "a73e92ddc045f828d2963e57987a9636806b05b4ae4df2b4ac8cb0a7b2311813"
+  },
+  "snapshot_definitions_checked": 50,
+  "snapshot_value_comparisons": 700,
+  "business_definitions_checked": 384,
+  "business_value_comparisons": 5376,
+  "pending_business_definitions_not_numerically_checked": 48,
+  "normal_case_formula_comparison": "PASS",
+  "confirmed_defects": {
+    "F11_asof_crosses_known_gap_before_nominal_start": {
+      "nominal_start_second": 10,
+      "matched_endpoint_second": 8,
+      "gap_second": 9,
+      "actual_value": 200.0,
+      "actual_invalid_reason": null,
+      "expected": "NA with KNOWN_SOURCE_GAP covering the actual as-of dependency"
+    },
+    "statistical_asof_crosses_known_gap_before_first_sample_cell": {
+      "first_sample_second": 6,
+      "matched_observation_second": 3,
+      "gap_second": 4.5,
+      "actual_mean": 7.4,
+      "actual_invalid_reason": null,
+      "expected": "NA with KNOWN_SOURCE_GAP covering the actual as-of dependency"
+    },
+    "F10_unit": {
+      "declared": "source_size_unit",
+      "expected": "dimensionless ratio of source-size quantities"
+    },
+    "F12_unit": {
+      "declared": "dimensionless",
+      "expected": "ticks per dimensionless normalized flow"
+    },
+    "F12_unnecessary_interval_volume_dependency": {
+      "valid_volume_control": 133.33333333324444,
+      "missing_volume_actual_value": null,
+      "actual_invalid_reason": "NO_VALID_OBSERVATIONS",
+      "expected": "Same numerical value: interval TRADEVOLUME is absent from the F12 formula; existing Step04 dependency contract conflicts with the formula"
+    }
+  }
+}

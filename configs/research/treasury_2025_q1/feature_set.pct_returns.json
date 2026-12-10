@@ -1,0 +1,433 @@
+{
+  "schema_version": "feature_set_v1",
+  "feature_set_id": "treasury_q1_low_redundancy_pct_return_v1",
+  "version": 1,
+  "name": "Q1 low redundancy features with signed mid returns",
+  "description": "Q1 baseline candidates plus signed 15m and 30m mid price returns in percent.",
+  "items": [
+    {
+      "item_id": "spread_now",
+      "alias": "spread_now",
+      "recipe": {
+        "template_ref": "l2_spread_ticks@2.0.0",
+        "step": 3,
+        "parameters": {}
+      }
+    },
+    {
+      "item_id": "obi_touch_now",
+      "alias": "obi_touch_now",
+      "recipe": {
+        "template_ref": "l2_obi_snapshot@2.0.0",
+        "step": 3,
+        "parameters": {
+          "space": "d0"
+        }
+      }
+    },
+    {
+      "item_id": "depth_level_now",
+      "alias": "depth_level_now",
+      "recipe": {
+        "template_ref": "l2_depth_ref_5@2.0.0",
+        "step": 3,
+        "parameters": {}
+      }
+    },
+    {
+      "item_id": "quote_interval_now",
+      "alias": "quote_interval_now",
+      "recipe": {
+        "template_ref": "l2_quote_interarrival@2.0.0",
+        "step": 3,
+        "parameters": {}
+      }
+    },
+    {
+      "item_id": "dep_obi_d5",
+      "alias": "dep_obi_d5",
+      "recipe": {
+        "template_ref": "l2_obi_snapshot@2.0.0",
+        "step": 3,
+        "parameters": {
+          "space": "d5"
+        }
+      }
+    },
+    {
+      "item_id": "dep_coverage_d2_q50",
+      "alias": "dep_coverage_d2_q50",
+      "recipe": {
+        "template_ref": "l2_min_coverage_snapshot@2.0.0",
+        "step": 3,
+        "parameters": {
+          "space": "d2",
+          "size": "q50"
+        }
+      }
+    },
+    {
+      "item_id": "dep_size_cost_q50",
+      "alias": "dep_size_cost_q50",
+      "recipe": {
+        "template_ref": "l2_size_spread_snapshot@2.0.0",
+        "step": 3,
+        "parameters": {
+          "size": "q50"
+        }
+      }
+    },
+    {
+      "item_id": "dep_buy",
+      "alias": "dep_buy",
+      "recipe": {
+        "template_ref": "l2_active_buy_cumulative@2.0.0",
+        "step": 3,
+        "parameters": {}
+      }
+    },
+    {
+      "item_id": "dep_sell",
+      "alias": "dep_sell",
+      "recipe": {
+        "template_ref": "l2_active_sell_cumulative@2.0.0",
+        "step": 3,
+        "parameters": {}
+      }
+    },
+    {
+      "item_id": "dep_buy_reset",
+      "alias": "dep_buy_reset",
+      "recipe": {
+        "template_ref": "l2_buy_cumulative_reset@2.0.0",
+        "step": 3,
+        "parameters": {}
+      }
+    },
+    {
+      "item_id": "dep_sell_reset",
+      "alias": "dep_sell_reset",
+      "recipe": {
+        "template_ref": "l2_sell_cumulative_reset@2.0.0",
+        "step": 3,
+        "parameters": {}
+      }
+    },
+    {
+      "item_id": "dep_volume",
+      "alias": "dep_volume",
+      "recipe": {
+        "template_ref": "l2_trade_volume_interval@2.0.0",
+        "step": 3,
+        "parameters": {}
+      }
+    },
+    {
+      "item_id": "dep_mid",
+      "alias": "dep_mid",
+      "recipe": {
+        "template_ref": "l2_mid@2.0.0",
+        "step": 3,
+        "parameters": {}
+      }
+    },
+    {
+      "item_id": "dep_tick",
+      "alias": "dep_tick",
+      "recipe": {
+        "template_ref": "l2_tick_size@2.0.0",
+        "step": 3,
+        "parameters": {}
+      }
+    },
+    {
+      "item_id": "obi_broad",
+      "alias": "obi_broad",
+      "recipe": {
+        "template_ref": "business_obi@3.0.0",
+        "step": 4,
+        "parameters": {
+          "space": "d5"
+        },
+        "lookback": "1m",
+        "input": {
+          "item_id": "dep_obi_d5"
+        }
+      }
+    },
+    {
+      "item_id": "coverage_stress",
+      "alias": "coverage_stress",
+      "recipe": {
+        "template_ref": "business_min_coverage@3.0.0",
+        "step": 4,
+        "parameters": {
+          "space": "d2",
+          "size": "q50"
+        },
+        "lookback": "3s",
+        "input": {
+          "item_id": "dep_coverage_d2_q50"
+        }
+      }
+    },
+    {
+      "item_id": "size_cost",
+      "alias": "size_cost",
+      "recipe": {
+        "template_ref": "business_size_spread@3.0.0",
+        "step": 4,
+        "parameters": {
+          "size": "q50"
+        },
+        "lookback": "3s",
+        "input": {
+          "item_id": "dep_size_cost_q50"
+        }
+      }
+    },
+    {
+      "item_id": "flow_fast",
+      "alias": "flow_fast",
+      "recipe": {
+        "template_ref": "business_active_flow_imb@3.0.0",
+        "step": 4,
+        "parameters": {},
+        "lookback": "3s",
+        "inputs": {
+          "buy": {
+            "item_id": "dep_buy"
+          },
+          "sell": {
+            "item_id": "dep_sell"
+          },
+          "buy_reset": {
+            "item_id": "dep_buy_reset"
+          },
+          "sell_reset": {
+            "item_id": "dep_sell_reset"
+          }
+        },
+        "max_endpoint_age": "5s"
+      }
+    },
+    {
+      "item_id": "flow_slow",
+      "alias": "flow_slow",
+      "recipe": {
+        "template_ref": "business_active_flow_imb@3.0.0",
+        "step": 4,
+        "parameters": {},
+        "lookback": "5m",
+        "inputs": {
+          "buy": {
+            "item_id": "dep_buy"
+          },
+          "sell": {
+            "item_id": "dep_sell"
+          },
+          "buy_reset": {
+            "item_id": "dep_buy_reset"
+          },
+          "sell_reset": {
+            "item_id": "dep_sell_reset"
+          }
+        },
+        "max_endpoint_age": "5s"
+      }
+    },
+    {
+      "item_id": "volume_pressure",
+      "alias": "volume_pressure",
+      "recipe": {
+        "template_ref": "business_volume_to_depth@3.0.0",
+        "step": 4,
+        "parameters": {},
+        "lookback": "1m",
+        "inputs": {
+          "volume": {
+            "item_id": "dep_volume"
+          },
+          "depth": {
+            "item_id": "depth_level_now"
+          }
+        }
+      }
+    },
+    {
+      "item_id": "price_move_fast",
+      "alias": "price_move_fast",
+      "recipe": {
+        "template_ref": "business_mid_move_ticks@3.0.0",
+        "step": 4,
+        "parameters": {},
+        "lookback": "3s",
+        "inputs": {
+          "mid": {
+            "item_id": "dep_mid"
+          },
+          "tick": {
+            "item_id": "dep_tick"
+          }
+        },
+        "max_endpoint_age": "5s"
+      }
+    },
+    {
+      "item_id": "price_move_slow",
+      "alias": "price_move_slow",
+      "recipe": {
+        "template_ref": "business_mid_move_ticks@3.0.0",
+        "step": 4,
+        "parameters": {},
+        "lookback": "5m",
+        "inputs": {
+          "mid": {
+            "item_id": "dep_mid"
+          },
+          "tick": {
+            "item_id": "dep_tick"
+          }
+        },
+        "max_endpoint_age": "5s"
+      }
+    },
+    {
+      "item_id": "price_dispersion",
+      "alias": "price_dispersion",
+      "recipe": {
+        "template_ref": "statistical_trailing@3.0.0",
+        "step": 5,
+        "parameters": {},
+        "input": {
+          "item_id": "price_move_fast"
+        },
+        "profile_window": "5m",
+        "sampling": {
+          "axis": "clock_time",
+          "interval": "1s",
+          "evaluation_stride": "5s",
+          "max_feature_age": "5s"
+        },
+        "validity": {
+          "min_samples": 300
+        },
+        "metrics": [
+          "stat.std@3.0.0"
+        ]
+      }
+    },
+    {
+      "item_id": "obi_memory",
+      "alias": "obi_memory",
+      "recipe": {
+        "template_ref": "statistical_trailing@3.0.0",
+        "step": 5,
+        "parameters": {},
+        "input": {
+          "item_id": "obi_touch_now"
+        },
+        "profile_window": "5m",
+        "sampling": {
+          "axis": "clock_time",
+          "interval": "1s",
+          "evaluation_stride": "30s",
+          "max_feature_age": "5s"
+        },
+        "validity": {
+          "min_samples": 256
+        },
+        "metrics": [
+          "c22.CO_f1ecac@3.0.0"
+        ]
+      }
+    },
+    {
+      "item_id": "depth_instability",
+      "alias": "depth_instability",
+      "recipe": {
+        "template_ref": "statistical_trailing@3.0.0",
+        "step": 5,
+        "parameters": {},
+        "input": {
+          "item_id": "depth_level_now"
+        },
+        "profile_window": "5m",
+        "sampling": {
+          "axis": "clock_time",
+          "interval": "1s",
+          "evaluation_stride": "5s",
+          "max_feature_age": "5s"
+        },
+        "validity": {
+          "min_samples": 300
+        },
+        "metrics": [
+          "stat.iqr@3.0.0"
+        ]
+      }
+    },
+    {
+      "item_id": "activity_structure",
+      "alias": "activity_structure",
+      "recipe": {
+        "template_ref": "statistical_trailing@3.0.0",
+        "step": 5,
+        "parameters": {},
+        "input": {
+          "item_id": "quote_interval_now"
+        },
+        "profile_window": "5m",
+        "sampling": {
+          "axis": "clock_time",
+          "interval": "1s",
+          "evaluation_stride": "30s",
+          "max_feature_age": "5s"
+        },
+        "validity": {
+          "min_samples": 256
+        },
+        "metrics": [
+          "c22.SP_Summaries_welch_rect_centroid@3.0.0"
+        ]
+      }
+    },
+    {
+      "item_id": "mid_return_pct_15m",
+      "alias": "mid_return_pct_15m",
+      "recipe": {
+        "template_ref": "business_mid_return_pct@3.0.0",
+        "step": 4,
+        "parameters": {},
+        "lookback": "15m",
+        "inputs": {
+          "mid": {
+            "item_id": "dep_mid"
+          }
+        },
+        "max_endpoint_age": "5s"
+      }
+    },
+    {
+      "item_id": "mid_return_pct_30m",
+      "alias": "mid_return_pct_30m",
+      "recipe": {
+        "template_ref": "business_mid_return_pct@3.0.0",
+        "step": 4,
+        "parameters": {},
+        "lookback": "30m",
+        "inputs": {
+          "mid": {
+            "item_id": "dep_mid"
+          }
+        },
+        "max_endpoint_age": "5s"
+      }
+    }
+  ],
+  "created_by": {
+    "kind": "agent",
+    "id": "codex"
+  },
+  "change_reason": "Add relative price observations for Q1 trend research."
+}

@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status, hash %}
+{% from "_result_preview.html" import render_preview %}
+{% block content %}
+<header class="detail-header">
+  <div>
+    {% if study_id %}<a class="back-link" href="/studies/{{ study_id }}?tab=results&tz={{ timezone_key }}">← Study Results</a>{% endif %}
+    <span class="eyebrow">FEATURE RESULT</span>
+    <h1><code>{{ result_id }}</code></h1>
+    <p>{{ result.feature_ref }} · {{ result.definition_hash }}</p>
+  </div>
+  <div class="detail-status">
+    {{ status(result.health.status if result.health else 'unverified') }}
+    <span>{{ result.source_ref }}</span>
+  </div>
+</header>
+
+<section class="grid two">
+  <article class="panel">
+    <h2>结果身份与来源</h2>
+    <dl class="meta-grid">
+      <div><dt>Feature</dt><dd><a href="/features/{{ result.feature_ref }}"><code>{{ result.feature_ref }}</code></a></dd></div>
+      <div><dt>Definition hash</dt><dd>{{ hash(result.definition_hash) }}</dd></div>
+      <div><dt>DataSource</dt><dd><a href="/datasets/{{ result.source_ref }}"><code>{{ result.source_ref }}</code></a></dd></div>
+      <div><dt>Split</dt><dd><code>{{ result.split_ref.split_id if result.split_ref else '未知' }}</code></dd></div>
+      <div><dt>Producer Run</dt><dd><a href="/runs/{{ result.producer_run_id }}"><code>{{ result.producer_run_id }}</code></a></dd></div>
+      <div><dt>Processed scope</dt><dd>{{ result.processed_scope|scope_label if result.processed_scope else '未知' }}</dd></div>
+      <div><dt>Health</dt><dd>{{ status(result.health.status if result.health else 'unverified') }} <small>{{ result.health.checked_at|datetime(timezone) if result.health and result.health.checked_at else '未校验' }}</small></dd></div>
+      <div><dt>Quality</dt><dd>n_total={{ result.quality.n_total if result.quality else '未知' }} · n_valid={{ result.quality.n_valid if result.quality else '未知' }}</dd></div>
+    </dl>
+  </article>
+  <article class="panel">
+    <h2>来源时间语义</h2>
+    <p class="muted">event_time 是市场事件时间；available_time 是当时最早可知道该值的时间，未知时保留 null，不能用 event_time 填充。</p>
+    {% if result.artifacts %}
+      <h3>Artifact manifests</h3>
+      <div class="artifact-list">
+        {% for artifact in result.artifacts %}
+          <div>
+            <strong>{{ artifact.artifact_role or 'artifact' }}</strong>
+            <small>{{ artifact.artifact_ref.artifact_type if artifact.artifact_ref else '未知类型' }} · rows {{ artifact.row_count if artifact.row_count is not none else '未知' }}</small>
+            <code>{{ artifact.artifact_ref.uri if artifact.artifact_ref else 'uri 未提供' }}</code>
+          </div>
+        {% endfor %}
+      </div>
+      <p class="muted">URI 仅为文本元数据，不提供下载、文件转发或任意路径访问。</p>
+    {% else %}
+      <p class="muted">未登记 artifact manifest。</p>
+    {% endif %}
+  </article>
+</section>
+
+{% if not study_id %}
+  <section class="notice warn">
+    <strong>未选择 Study</strong>
+    <span>当前显示物理 Result 元数据；要查询当前 Study 的 producer/consumer 关系，请补充 study_id。</span>
+    <form method="get" class="inline-form">
+      <label><span>Study ID</span><input name="study_id" required></label>
+      <button class="button secondary" type="submit">查询血缘</button>
+    </form>
+  </section>
+{% elif lineage %}
+  <section class="panel lineage-panel">
+    <div class="panel-head">
+      <div><span class="eyebrow">LINEAGE</span><h2>生产与消费</h2></div>
+      <span class="muted">consumer 仅限 Study {{ study_id }}</span>
+    </div>
+    <article class="lineage-producer">
+      <span>PRODUCER</span>
+      <strong><a href="/runs/{{ lineage.producer.run_id }}">{{ lineage.producer.run_id }}</a></strong>
+      <small>Study {{ lineage.producer.study_id }} revision {{ lineage.producer.study_revision or '未知' }} · {{ lineage.producer.feature_set_ref or 'set 未知' }}</small>
+      <small>{{ lineage.producer.scope|scope_label }} · split {{ lineage.producer.split_ref.split_id if lineage.producer.split_ref else '未知' }}</small>
+    </article>
+    <div class="lineage-consumers">
+      {% for item in lineage['items'] %}
+        <div>
+          <span>{{ item.relation }}</span>
+          <a href="/runs/{{ item.consumer_run_id }}"><code>{{ item.consumer_run_id }}</code></a>
+          <small>{{ item.feature_set_ref }} · {{ item.scope|scope_label }} · split {{ item.split_ref.split_id if item.split_ref else '未知' }}</small>
+        </div>
+      {% else %}<p class="muted">当前 Study 没有消费此 cached result 的 Run。</p>{% endfor %}
+    </div>
+    {% if lineage_links.next %}
+      <div class="pagination"><a class="button secondary" href="{{ lineage_links.next }}">更多 consumer links →</a></div>
+    {% endif %}
+  </section>
+{% endif %}
+
+{{ render_preview(preview, preview_error, request, title='Result 当前页预览', study_id=study_id) }}
+{% endblock %}

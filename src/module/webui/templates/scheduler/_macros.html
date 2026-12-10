@@ -1,0 +1,23 @@
+{% macro dispatch_status(value) -%}
+  <span class="status-badge {{ value|dispatch_tone }}">{{ value or 'UNKNOWN' }}</span>
+{%- endmacro %}
+
+{% macro run_status(value) -%}
+  <span class="status-badge {{ value|run_tone }}">{{ value or '未知' }}</span>
+{%- endmacro %}
+
+{% macro time_field(field, timezone) -%}
+  {% if field and field.value %}
+    <span>{{ field.value|datetime(timezone) }}</span>
+    {% if field.source %}<small>来源：<code>{{ field.source }}</code></small>{% endif %}
+  {% else %}
+    <span class="null-value">未记录</span>
+  {% endif %}
+{%- endmacro %}
+
+{% macro progress_bar(progress) -%}
+  {% set percent = progress.percent if progress else none %}
+  {% if percent is not none %}
+    <progress class="progress-track" max="1" value="{{ percent }}" aria-label="已完成 {{ (percent * 100)|round(1) }}%"></progress>
+  {% endif %}
+{%- endmacro %}

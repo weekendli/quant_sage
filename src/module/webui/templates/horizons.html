@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status, pagination, empty, page_header %}
+{% block content %}
+{{ page_header('TIME CONTRACT', 'Time horizons',
+  '业务 L、统计 W、sampling interval、evaluation stride 与未来响应 H 分开展示；合法域来自 owner 的权威代码投影。',
+  page|count_hint) }}
+
+{% if page["items"] %}
+<div class="horizon-list">
+  {% for item in page["items"] %}
+    {% set document = item.document or {} %}
+    <article class="horizon-row">
+      <div class="horizon-marker">{{ loop.index }}</div>
+      <div>
+        <span class="eyebrow">{{ document.role or item.kind }}</span>
+        <h2>
+          {% if document.value is not none %}{{ document.value }}
+          {% elif document.domain and document.domain.kind is defined %}{{ document.domain.kind }}
+          {% else %}未指定{% endif %}
+        </h2>
+        <p>{{ document.constraint or '约束未提供。' }}</p>
+      </div>
+      {{ status(item.status) }}
+      <details>
+        <summary>域与来源</summary>
+        <pre>{{ document|prettyjson }}</pre>
+        <code>{{ item.origin_ref }}</code>
+      </details>
+    </article>
+  {% endfor %}
+</div>
+{{ pagination(page, request) }}
+{% else %}
+  {{ empty(empty_title, empty_hint) }}
+{% endif %}
+{% endblock %}

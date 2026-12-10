@@ -1,0 +1,104 @@
+{
+  "schema_version": "hypothesis_real_integration_evidence_v1",
+  "status": "complete_for_bounded_real_artifact_run",
+  "does_not_claim": [
+    "empirical significance",
+    "predictive validity",
+    "causal identification",
+    "tradability",
+    "production deployment"
+  ],
+  "config": {
+    "path": "docs/steps/09_hypothesis_generation/real_integration.json",
+    "file_hash": "sha256:98ff0249e13f7870f2f2de78855c8a62e54f6a6458310b0a4613c05f3628ffd5"
+  },
+  "input": {
+    "source_run_id": "run_phenomenon_9db3631694dbead6577cb9b45fa07365",
+    "source_stage_run_id": "stage_phenomenon_9db3631694dbead6577cb9b45fa07365",
+    "source_artifact_id": "art_abb7791d54d18fb552eaf4ab1c2354d1cd19b737a186ea638ac3ea127c8b7a3f",
+    "source_content_hash": "sha256:abb7791d54d18fb552eaf4ab1c2354d1cd19b737a186ea638ac3ea127c8b7a3f",
+    "source_phenomenon_ids": [
+      "P-4875b080da17"
+    ],
+    "split_id": "treasury_2025_q1_research_v1",
+    "availability": "research_only",
+    "quality_flags": [
+      "availability_unverified",
+      "event_time_assumed_replay"
+    ]
+  },
+  "run": {
+    "artifact_root": "/tmp/quantsage-step09-real-r5Uzej",
+    "run_id": "run_hypothesis_f4ab61137fcf7860a600c326b50841a2",
+    "stage_run_id": "stage_hypothesis_f4ab61137fcf7860a600c326b50841a2",
+    "config_hash": "sha256:d196863dd7eab417b5378ebb164d6800d6a5fa3d9887e29b08808ff4fc6efaa7",
+    "code_revision": "hypothesis_generation_v1+source:090d3e6a58ea3053",
+    "status": "COMPLETE",
+    "cached_on_retry": true,
+    "attempts": 6,
+    "hypothesis_count": 2,
+    "evidence_rows": 2,
+    "proposal_log_rows": 6,
+    "accepted_generators": [
+      "G2",
+      "G4"
+    ],
+    "skipped_generators": [
+      "G1",
+      "G3",
+      "G5",
+      "G6"
+    ],
+    "hypothesis_cards": [
+      {
+        "hypothesis_id": "H-773063daefb8",
+        "generator": "G2",
+        "source_phenomenon_ids": [
+          "P-4875b080da17"
+        ],
+        "status": "proposed"
+      },
+      {
+        "hypothesis_id": "H-b191498c76a4",
+        "generator": "G4",
+        "source_phenomenon_ids": [
+          "P-4875b080da17"
+        ],
+        "status": "proposed"
+      }
+    ],
+    "artifacts": {
+      "registry": "sha256:6dd7cb000c2c8b32256c558224f573413e5748abd2eac9046cb421bc2a5c32d1",
+      "evidence": "sha256:a164d895524a6238a33aadda78d489b3d71266c325da4fb769e7eafa72d81913",
+      "proposal_log": "sha256:43a742af807a79cfec3059d8256f8940ee1205ada9c4fd95503d5e8e8fc8362c",
+      "quality": "sha256:703adc7b38c467d443946259957a1c075cb1b316610774095a67586e0a1048bf",
+      "manifest": "sha256:dd07cef64979f2175832c58d2b78aa73869733369673e8f46fafbe613dd2b182"
+    }
+  },
+  "resource": {
+    "wall_seconds": 0.35,
+    "max_rss_kib": 144168,
+    "swap": false
+  },
+  "verification": {
+    "input_artifact_hash_verified": true,
+    "all_six_generators_covered_by_synthetic_tests": true,
+    "every_card_has_competing_explanations": true,
+    "every_card_has_controls_and_falsifiers": true,
+    "direction_frozen_two_sided": true,
+    "future_outcomes_used": false,
+    "llm_used": false,
+    "empirical_evaluation_executed": false,
+    "idempotent_cache_reuse_tested": true,
+    "fault_before_manifest_recovery_tested": true,
+    "main_registry_modified": false,
+    "main_owner_touched": false
+  },
+  "limitations": [
+    "The real phenomenon Card is a divergence, so only G2 and G4 are applicable; all six generators are covered by serialized synthetic Cards.",
+    "The real target reference is an existing price-move artifact used as an outcome candidate, not a fitted future-return label.",
+    "No empirical significance, Sharpe ratio or causal mechanism is computed.",
+    "The source artifacts have unknown historical availability and remain conservative research-only replay.",
+    "Shared Registry/owner/RPC scheduling has not yet been connected."
+  ]
+}

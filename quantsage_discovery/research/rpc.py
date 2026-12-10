@@ -15,11 +15,12 @@ import time
 import uuid
 from collections.abc import Callable
 from concurrent.futures import Future, ThreadPoolExecutor
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 from quantsage_discovery.core.errors import WorkflowError, WorkspaceBusyError
-from quantsage_discovery.core.registry import Registry
+from quantsage_discovery.core.registry import Registry, utc_now
 
 from .errors import ResearchError, ResearchValidationError
 from .planner import MAX_PLAN_PARTITIONS, MAX_PLAN_WORK_UNITS
@@ -70,6 +71,10 @@ class RpcPeerRejectedError(RpcError):
 class RpcOwnerUnavailableError(RpcError):
     code = "OWNER_UNAVAILABLE"
     retryable = True
+
+
+class RpcOwnerSocketPermissionError(RpcError):
+    code = "OWNER_SOCKET_PERMISSION_DENIED"
 
 
 class RpcRequestTimeoutError(RpcError):
@@ -240,6 +245,17 @@ def _bool(value: Any, field: str) -> bool:
     return value
 
 
+def _offset(value: Any) -> int:
+    if type(value) is not int or value < 0:
+        raise RpcProtocolError("offset must be a non-negative integer")
+    return value
+
+
+def _redact_paths(message: str) -> str:
+    """Keep recovery diagnostics without exposing host absolute paths."""
+    return re.sub(r"(?<![A-Za-z0-9_.-])/(?:[^\s,;:'\"]+)", "<path>", message)
+
+
 class ResearchOwner:
     """Single owner process for one Registry and its ResearchService."""
 
@@ -255,8 +271,26 @@ class ResearchOwner:
         self._request_pool: ThreadPoolExecutor | None = None
         self._execution_pool: ThreadPoolExecutor | None = None
         self._scheduler: threading.Thread | None = None
+        self._recovery_thread: threading.Thread | None = None
         self._inflight: dict[str, Future[Any]] = {}
         self._inflight_lock = threading.RLock()
+        self._recovery_lock = threading.Lock()
+        self._recovery_status: dict[str, Any] = {
+            "phase": "NOT_STARTED",
+            "socket_ready": False,
+            "candidate_recovery_complete": False,
+            "background_scan_complete": False,
+            "candidate_runs": 0,
+            "runs_recovered": 0,
+            "historical_complete": False,
+            "inventory_ready": False,
+            "inventory_page": 0,
+            "inventory_files": 0,
+            "files_scanned": 0,
+            "files_quarantined": 0,
+            "orphan_scan_complete": False,
+            "error": None,
+        }
         self._client_slots = threading.BoundedSemaphore(MAX_CONNECTION_WORKERS)
         self._socket_identity: tuple[int, int] | None = None
         self._client_count = 0
@@ -347,9 +381,10 @@ class ResearchOwner:
     def _startup(self) -> None:
         self._registry = Registry(self.database_path)
         self._service = ResearchService(self._registry)
-        # Receipt reconciliation is independent of dispatch intent: it restores
-        # durable publications without scheduling any merely registered Run.
-        self._service.recover_runs()
+        self._set_recovery_status(phase="CANDIDATE_RECOVERY")
+        # Recover only unfinished/abnormal Run ledgers before opening the
+        # socket. Historical terminal Runs are not reconstructed on this path.
+        startup = self._service.recover_startup_candidates()
         self._registry.recover_research_dispatches()
         self._request_pool = ThreadPoolExecutor(
             max_workers=MAX_CONNECTION_WORKERS, thread_name_prefix="quantsage-rpc"
@@ -358,10 +393,89 @@ class ResearchOwner:
             max_workers=MAX_EXECUTION_WORKERS, thread_name_prefix="quantsage-run"
         )
         self._bind_socket()
+        self._set_recovery_status(
+            phase="BACKGROUND_SCAN",
+            socket_ready=True,
+            candidate_recovery_complete=True,
+            candidate_runs=len(startup["candidate_run_ids"]),
+        )
+        self._recovery_thread = threading.Thread(
+            target=self._background_receipt_scan,
+            name="quantsage-recovery",
+            daemon=True,
+        )
+        self._recovery_thread.start()
         self._scheduler = threading.Thread(
             target=self._schedule_loop, name="quantsage-dispatcher", daemon=True
         )
         self._scheduler.start()
+
+    def _set_recovery_status(self, **changes: Any) -> None:
+        with self._recovery_lock:
+            self._recovery_status.update(changes)
+            self._recovery_status["updated_at"] = time.time()
+
+    def _recovery_status_document(self) -> dict[str, Any]:
+        with self._recovery_lock:
+            return dict(self._recovery_status)
+
+    def _background_receipt_scan(self) -> None:
+        if self._service is None:
+            return
+        try:
+            runs_recovered = 0
+            while not self._stop.is_set():
+                result = self._service.recover_historical_run_page(
+                    max_runs=1,
+                    fault_hook=self._fault_hook,
+                )
+                runs_recovered += int(result["runs_recovered"])
+                self._set_recovery_status(
+                    phase="HISTORICAL_RECOVERY",
+                    runs_recovered=runs_recovered,
+                )
+                if result["complete"]:
+                    self._set_recovery_status(historical_complete=True)
+                    break
+            if self._stop.is_set():
+                self._set_recovery_status(phase="STOPPING")
+                return
+            known_run_ids = set(self._registry.list_research_run_ids())
+            scanned = 0
+            quarantined = 0
+            while not self._stop.is_set():
+                result = self._service.scan_orphan_receipts(
+                    known_run_ids=known_run_ids,
+                    max_files=512,
+                    fault_hook=self._fault_hook,
+                )
+                scanned += int(result["files_scanned"])
+                quarantined += int(result["files_quarantined"])
+                self._set_recovery_status(
+                    phase="ORPHAN_SCAN",
+                    inventory_ready=bool(result.get("inventory_ready")),
+                    inventory_page=int(result.get("inventory_page", 0)),
+                    inventory_files=int(result.get("total_files", 0)),
+                    files_scanned=scanned,
+                    files_quarantined=quarantined,
+                )
+                if result["complete"]:
+                    self._set_recovery_status(
+                        phase="READY",
+                        background_scan_complete=True,
+                        orphan_scan_complete=True,
+                    )
+                    return
+            self._set_recovery_status(phase="STOPPING")
+        except Exception as exc:  # noqa: BLE001 — report background recovery failure without killing serving.
+            self._set_recovery_status(
+                phase="DEGRADED",
+                error={
+                    "code": getattr(exc, "code", "RECOVERY_SCAN_FAILED"),
+                    "message": str(exc),
+                },
+            )
+            _LOG.exception("background receipt recovery failed")
 
     def _schedule_loop(self) -> None:
         while not self._stop.is_set():
@@ -380,19 +494,36 @@ class ResearchOwner:
                 capacity = MAX_EXECUTION_WORKERS - len(self._inflight)
             if capacity > 0:
                 try:
-                    run_ids = self.registry.claim_research_dispatches(limit=capacity)
+                    tasks = self.registry.claim_research_tasks(limit=capacity)
                 except (WorkflowError, OSError):
-                    run_ids = []
-                for run_id in run_ids:
-                    future = pool.submit(self._execute_queued_run, run_id)
+                    tasks = []
+                for task in tasks:
+                    run_id = task["run_id"]
+                    future = pool.submit(
+                        self._execute_queued_run, run_id, task["task_kind"],
+                    )
                     with self._inflight_lock:
                         self._inflight[run_id] = future
             self._stop.wait(0.1)
 
-    def _execute_queued_run(self, run_id: str) -> None:
+    def _execute_queued_run(self, run_id: str, claimed_kind: str) -> None:
         error = None
         try:
-            self.service.execute_run(run_id, fault_hook=self._fault_hook)
+            actual_kind = self.registry.get_run_task_kind(run_id)
+            if actual_kind != claimed_kind:
+                raise WorkflowError(
+                    "persisted dispatch task_kind disagrees with the registered Run"
+                )
+            result = self.service.execute_run(run_id, fault_hook=self._fault_hook)
+            if actual_kind in {
+                "event", "composite", "phenomenon", "falsification",
+            } and not (
+                isinstance(result, dict)
+                and result.get("status") in {"COMPLETE", "CACHED"}
+            ):
+                raise WorkflowError(
+                    f"{actual_kind} executor returned a non-success terminal result"
+                )
         except Exception as exc:  # noqa: BLE001 — persist any worker failure before acknowledging completion.
             error = {
                 "code": getattr(exc, "code", "EXECUTION_ERROR"),
@@ -423,6 +554,58 @@ class ResearchOwner:
         params = _object(value["params"])
         return request_id, method, params
 
+    def _scheduler_owner_snapshot(self) -> dict[str, Any]:
+        """Copy bounded in-memory owner evidence without holding its lock over SQL."""
+        with self._inflight_lock:
+            active_runs = sorted(self._inflight)[:MAX_DISPATCH_QUEUE]
+        active_tasks: dict[str, str] = {}
+        for run_id in active_runs:
+            try:
+                active_tasks[run_id] = self.registry.get_run_task_kind(run_id)
+            except Exception:  # noqa: BLE001 — a removed Run remains visible as unknown evidence.
+                active_tasks[run_id] = "unknown"
+        recovery = self._recovery_status_document()
+        recovery_view = {
+            key: recovery.get(key)
+            for key in (
+                "phase",
+                "socket_ready",
+                "candidate_recovery_complete",
+                "background_scan_complete",
+                "candidate_runs",
+                "runs_recovered",
+                "historical_complete",
+                "inventory_ready",
+                "inventory_page",
+                "inventory_files",
+                "files_scanned",
+                "files_quarantined",
+                "orphan_scan_complete",
+            )
+        }
+        updated_at = recovery.get("updated_at")
+        if isinstance(updated_at, (int, float)) and not isinstance(updated_at, bool):
+            recovery_view["updated_at"] = datetime.fromtimestamp(
+                updated_at, UTC
+            ).isoformat(timespec="microseconds")
+        error = recovery.get("error")
+        if isinstance(error, dict):
+            message = str(error.get("message") or "")
+            recovery_view["error"] = {
+                "code": str(error.get("code") or "RECOVERY_ERROR"),
+                "message": _redact_paths(message)[:4096],
+            }
+        elif error is not None:
+            recovery_view["error"] = None
+        return {
+            "connected": True,
+            "owner_sampled_at": utc_now(),
+            "execution_workers": MAX_EXECUTION_WORKERS,
+            "active_tasks": active_tasks,
+            "dispatch_capacity": MAX_DISPATCH_QUEUE,
+            "recovery": recovery_view,
+        }
+
     def _dispatch(self, method: str, params: dict[str, Any]) -> Any:
         # This explicit table is the entire callable RPC surface. No arbitrary attribute
         # lookup, SQL, import path, or Python expression crosses the socket.
@@ -430,12 +613,17 @@ class ResearchOwner:
             _fields(params, required=set(), optional=set())
             with self._inflight_lock:
                 active_runs = sorted(self._inflight)
+                active_tasks = {
+                    run_id: self.registry.get_run_task_kind(run_id)
+                    for run_id in active_runs
+                }
             with self._client_count_lock:
                 clients = self._client_count
             return {
                 "status": "RUNNING", "pid": os.getpid(), "uid": os.getuid(),
                 "database": str(self.database_path), "socket": str(self.socket_path),
                 "active_clients": clients, "active_runs": active_runs,
+                "active_tasks": active_tasks,
                 "execution_workers": MAX_EXECUTION_WORKERS,
                 "dispatch_capacity": MAX_DISPATCH_QUEUE,
                 "request_workers": MAX_CONNECTION_WORKERS,
@@ -450,11 +638,76 @@ class ResearchOwner:
                 "query_deadline_seconds": MAX_QUERY_SECONDS,
                 "socket_read_deadline_seconds": SOCKET_IO_TIMEOUT_SECONDS,
                 "dispatch_counts": self.registry.research_dispatch_status(),
+                "dispatch_kind_counts": self.registry.research_dispatch_kind_status(),
+                "recovery": self._recovery_status_document(),
             }
         if method == "owner.stop":
             _fields(params, required=set(), optional=set())
             self._stop.set()
             return {"status": "STOPPING", "pid": os.getpid()}
+
+        if method == "scheduler.summary":
+            _fields(params, required=set(), optional=set())
+            return self.service.scheduler_summary(owner=self._scheduler_owner_snapshot())
+        if method == "scheduler.tasks.list":
+            _fields(params, required=set(), optional={
+                "view",
+                "task_kind",
+                "dispatch_status",
+                "run_status",
+                "run_id",
+                "run_id_prefix",
+                "created_from",
+                "created_to",
+                "limit",
+                "cursor",
+            })
+            return self.service.scheduler_tasks(
+                view=params.get("view"),
+                task_kind=params.get("task_kind"),
+                dispatch_status=params.get("dispatch_status"),
+                run_status=params.get("run_status"),
+                run_id=params.get("run_id"),
+                run_id_prefix=params.get("run_id_prefix"),
+                created_from=params.get("created_from"),
+                created_to=params.get("created_to"),
+                limit=_limit(
+                    params.get("limit", 50),
+                    maximum=MAX_LIST_LIMIT,
+                ),
+                cursor=params.get("cursor"),
+            )
+        if method == "scheduler.tasks.get":
+            _fields(params, required={"run_id"}, optional=set())
+            return self.service.scheduler_task(
+                _nonempty_text(params["run_id"], "run_id"),
+                owner=self._scheduler_owner_snapshot(),
+            )
+        if method == "scheduler.tasks.stages":
+            _fields(params, required={"run_id"}, optional={"limit", "cursor"})
+            return self.service.scheduler_task_stages(
+                _nonempty_text(params["run_id"], "run_id"),
+                limit=_limit(
+                    params.get("limit", 50),
+                    maximum=MAX_LIST_LIMIT,
+                ),
+                cursor=params.get("cursor"),
+            )
+        if method == "scheduler.tasks.refs":
+            _fields(
+                params,
+                required={"run_id", "section"},
+                optional={"limit", "cursor"},
+            )
+            return self.service.scheduler_task_refs(
+                _nonempty_text(params["run_id"], "run_id"),
+                section=_nonempty_text(params["section"], "section"),
+                limit=_limit(
+                    params.get("limit", 50),
+                    maximum=MAX_LIST_LIMIT,
+                ),
+                cursor=params.get("cursor"),
+            )
 
         if method == "sources.register":
             _fields(params, required={"document"}, optional=set())
@@ -480,6 +733,23 @@ class ResearchOwner:
             _fields(params, required={"study_id"}, optional={"revision"})
             return self.service.get_study(
                 _nonempty_text(params["study_id"], "study_id"), params.get("revision")
+            )
+        if method == "studies.list":
+            _fields(params, required=set(), optional={
+                "q", "status", "source_ref", "limit", "cursor",
+            })
+            return self.service.list_studies(
+                q=params.get("q"), status=params.get("status"),
+                source_ref=params.get("source_ref"),
+                limit=_limit(params.get("limit", MAX_LIST_LIMIT), maximum=MAX_LIST_LIMIT),
+                cursor=params.get("cursor"),
+            )
+        if method == "studies.history":
+            _fields(params, required={"study_id"}, optional={"limit", "cursor"})
+            return self.service.list_study_history(
+                study_id=_nonempty_text(params["study_id"], "study_id"),
+                limit=_limit(params.get("limit", MAX_LIST_LIMIT), maximum=MAX_LIST_LIMIT),
+                cursor=params.get("cursor"),
             )
         if method == "studies.coverage":
             _fields(params, required={"study_id"}, optional={
@@ -539,6 +809,42 @@ class ResearchOwner:
             )
             return page
 
+        if method == "catalog.capabilities.list":
+            _fields(params, required=set(), optional={
+                "category", "kind", "q", "status", "origin", "limit", "cursor",
+            })
+            return self.service.list_capabilities(
+                category=params.get("category"), kind=params.get("kind"),
+                q=params.get("q"), status=params.get("status"),
+                origin=params.get("origin"),
+                limit=_limit(params.get("limit", MAX_LIST_LIMIT), maximum=MAX_LIST_LIMIT),
+                cursor=params.get("cursor"),
+            )
+        if method == "catalog.environment.get":
+            _fields(params, required=set(), optional={"probe"})
+            return self.service.get_environment(
+                probe=_bool(params.get("probe", False), "probe"),
+            )
+        if method == "sources.list":
+            _fields(params, required=set(), optional={
+                "q", "source_id", "limit", "cursor",
+            })
+            return self.service.list_sources(
+                q=params.get("q"), source_id=params.get("source_id"),
+                limit=_limit(params.get("limit", MAX_LIST_LIMIT), maximum=MAX_LIST_LIMIT),
+                cursor=params.get("cursor"),
+            )
+        if method == "feature_sets.list":
+            _fields(params, required=set(), optional={
+                "q", "study_id", "feature_set_id", "status", "limit", "cursor",
+            })
+            return self.service.list_feature_sets(
+                q=params.get("q"), study_id=params.get("study_id"),
+                feature_set_id=params.get("feature_set_id"), status=params.get("status"),
+                limit=_limit(params.get("limit", MAX_LIST_LIMIT), maximum=MAX_LIST_LIMIT),
+                cursor=params.get("cursor"),
+            )
+
         if method == "runs.plan":
             _fields(params, required={"request"}, optional=set())
             return self.service.plan_run(_object(params["request"], "request"))
@@ -549,18 +855,241 @@ class ResearchOwner:
                 request_key=_nonempty_text(params["request_key"], "request_key"),
                 expected_plan_hash=params.get("expected_plan_hash"),
             )
+        if method == "events.validate":
+            _fields(params, required={"request"}, optional=set())
+            from .event_scheduling import validate_event_run
+
+            return validate_event_run(
+                self.registry, _object(params["request"], "request"),
+            )
+        if method == "events.submit":
+            _fields(params, required={"request"}, optional=set())
+            from .event_scheduling import submit_event_run
+
+            return submit_event_run(
+                self.registry, _object(params["request"], "request"),
+            )
+        if method == "composites.validate":
+            _fields(params, required={"request"}, optional=set())
+            from .composite_scheduling import validate_composite_run
+
+            return validate_composite_run(
+                self.registry, _object(params["request"], "request"),
+            )
+        if method == "composites.submit":
+            _fields(params, required={"request"}, optional=set())
+            from .composite_scheduling import submit_composite_run
+
+            return submit_composite_run(
+                self.registry, _object(params["request"], "request"),
+            )
+        if method == "composites.get":
+            _fields(params, required={"run_id"}, optional=set())
+            from .composite_scheduling import get_composite_run
+
+            return get_composite_run(
+                self.registry, _nonempty_text(params["run_id"], "run_id"),
+            )
+        if method == "composites.list":
+            _fields(params, required=set(), optional={"offset", "limit"})
+            from .composite_scheduling import list_composite_runs
+
+            return list_composite_runs(
+                self.registry,
+                offset=_offset(params.get("offset", 0)),
+                limit=_limit(
+                    params.get("limit", MAX_LIST_LIMIT),
+                    maximum=MAX_LIST_LIMIT,
+                ),
+            )
+        if method == "phenomena.validate":
+            _fields(params, required={"request"}, optional=set())
+            from .phenomenon_scheduling import validate_phenomenon_run
+
+            return validate_phenomenon_run(
+                self.registry, _object(params["request"], "request"),
+            )
+        if method == "phenomena.submit":
+            _fields(params, required={"request"}, optional=set())
+            from .phenomenon_scheduling import submit_phenomenon_run
+
+            return submit_phenomenon_run(
+                self.registry, _object(params["request"], "request"),
+            )
+        if method == "phenomena.get":
+            _fields(params, required={"run_id"}, optional=set())
+            from .phenomenon_scheduling import get_phenomenon_run
+
+            return get_phenomenon_run(
+                self.registry, _nonempty_text(params["run_id"], "run_id"),
+            )
+        if method == "phenomena.list":
+            _fields(params, required=set(), optional={"offset", "limit"})
+            from .phenomenon_scheduling import list_phenomenon_runs
+
+            return list_phenomenon_runs(
+                self.registry,
+                offset=_offset(params.get("offset", 0)),
+                limit=_limit(
+                    params.get("limit", MAX_LIST_LIMIT),
+                    maximum=MAX_LIST_LIMIT,
+                ),
+            )
+        if method == "falsifications.validate":
+            _fields(params, required={"request"}, optional=set())
+            from .falsification_scheduling import validate_falsification_run
+
+            return validate_falsification_run(
+                self.registry, _object(params["request"], "request"),
+            )
+        if method == "falsifications.submit":
+            _fields(params, required={"request"}, optional=set())
+            from .falsification_scheduling import submit_falsification_run
+
+            return submit_falsification_run(
+                self.registry, _object(params["request"], "request"),
+            )
+        if method == "falsifications.get":
+            _fields(params, required={"run_id"}, optional=set())
+            from .falsification_scheduling import get_falsification_run
+
+            return get_falsification_run(
+                self.registry, _nonempty_text(params["run_id"], "run_id"),
+            )
+        if method == "falsifications.list":
+            _fields(params, required=set(), optional={"offset", "limit"})
+            from .falsification_scheduling import list_falsification_runs
+
+            return list_falsification_runs(
+                self.registry,
+                offset=_offset(params.get("offset", 0)),
+                limit=_limit(
+                    params.get("limit", MAX_LIST_LIMIT),
+                    maximum=MAX_LIST_LIMIT,
+                ),
+            )
         if method in {"runs.execute", "runs.resume"}:
             _fields(params, required={"run_id"}, optional=set())
             run_id = _nonempty_text(params["run_id"], "run_id")
+            task_kind = self.registry.get_run_task_kind(run_id)
+            stored = self.registry.get_run(run_id)
+            if task_kind == "event" and stored is not None and stored["status"] == "COMPLETE":
+                from .event_scheduling import execute_event_run
+
+                result = execute_event_run(self.registry, run_id)
+                return {
+                    "run_id": run_id,
+                    "task_kind": "event",
+                    "dispatch_status": "DONE",
+                    "already_queued": True,
+                    "completed": True,
+                    "reused": result.get("status") == "COMPLETE",
+                }
+            if (
+                task_kind == "composite"
+                and stored is not None
+                and stored["status"] == "COMPLETE"
+            ):
+                from .composite_scheduling import execute_composite_run
+
+                result = execute_composite_run(self.registry, run_id)
+                return {
+                    "run_id": run_id,
+                    "task_kind": "composite",
+                    "dispatch_status": "DONE",
+                    "already_queued": True,
+                    "completed": True,
+                    "reused": result.get("status") == "COMPLETE",
+                }
+            if (
+                task_kind == "phenomenon"
+                and stored is not None
+                and stored["status"] == "COMPLETE"
+            ):
+                from .phenomenon_scheduling import execute_phenomenon_run
+
+                result = execute_phenomenon_run(self.registry, run_id)
+                return {
+                    "run_id": run_id,
+                    "task_kind": "phenomenon",
+                    "dispatch_status": "DONE",
+                    "already_queued": True,
+                    "completed": True,
+                    "reused": result.get("status") == "COMPLETE",
+                }
+            if (
+                task_kind == "falsification"
+                and stored is not None
+                and stored["status"] == "COMPLETE"
+            ):
+                from .falsification_scheduling import execute_falsification_run
+
+                result = execute_falsification_run(self.registry, run_id)
+                return {
+                    "run_id": run_id,
+                    "task_kind": "falsification",
+                    "dispatch_status": "DONE",
+                    "already_queued": True,
+                    "completed": True,
+                    "reused": result.get("status") == "COMPLETE",
+                }
             result = self.registry.enqueue_research_run(run_id, max_queued=MAX_DISPATCH_QUEUE)
             return {
                 "run_id": run_id,
+                "task_kind": result["task_kind"],
                 "dispatch_status": result["status"],
                 "already_queued": result["already_queued"],
             }
         if method == "runs.get":
             _fields(params, required={"run_id"}, optional=set())
             return self.service.get_run(_nonempty_text(params["run_id"], "run_id"))
+        if method == "runs.list":
+            _fields(params, required=set(), optional={
+                "study_id", "feature_set_ref", "status", "source_ref",
+                "instrument_id", "start", "end", "limit", "cursor",
+                "task_kind", "offset",
+            })
+            task_kind = params.get("task_kind", "feature")
+            if task_kind not in {
+                "feature", "event", "composite", "phenomenon",
+                "falsification", "all",
+            }:
+                raise ResearchValidationError(
+                    "task_kind must be feature, event, composite, phenomenon, "
+                    "falsification, or all"
+                )
+            if task_kind in {
+                "event", "composite", "phenomenon", "falsification", "all",
+            }:
+                unsupported = sorted(
+                    name for name in (
+                        "study_id", "feature_set_ref", "status", "source_ref",
+                        "instrument_id", "start", "end", "cursor",
+                    )
+                    if params.get(name) is not None
+                )
+                if unsupported:
+                    raise ResearchValidationError(
+                        "typed event/all listing for event, composite, or "
+                        "phenomenon/falsification does not "
+                        "accept feature-run filters",
+                        details={"unsupported_filters": unsupported},
+                    )
+                return self.service.list_task_runs(
+                    task_kind=task_kind,
+                    offset=_offset(params.get("offset", 0)),
+                    limit=_limit(params.get("limit", MAX_LIST_LIMIT),
+                                 maximum=MAX_LIST_LIMIT),
+                )
+            return self.service.list_research_runs(
+                study_id=params.get("study_id"),
+                feature_set_ref=params.get("feature_set_ref"),
+                status=params.get("status"), source_ref=params.get("source_ref"),
+                instrument_id=params.get("instrument_id"),
+                start=params.get("start"), end=params.get("end"),
+                limit=_limit(params.get("limit", MAX_LIST_LIMIT), maximum=MAX_LIST_LIMIT),
+                cursor=params.get("cursor"),
+            )
         if method == "runs.compare":
             _fields(params, required={"left_run_id", "right_run_id"},
                     optional={"scope", "verify"})
@@ -594,6 +1123,14 @@ class ResearchOwner:
             return self.service.read_results(
                 refs, columns=columns, scope=params.get("scope"),
                 limit=_limit(params.get("limit", MAX_READ_ROWS), maximum=MAX_READ_ROWS),
+                cursor=params.get("cursor"),
+            )
+        if method == "results.lineage":
+            _fields(params, required={"result_id", "study_id"}, optional={"limit", "cursor"})
+            return self.service.result_lineage(
+                result_id=_nonempty_text(params["result_id"], "result_id"),
+                study_id=_nonempty_text(params["study_id"], "study_id"),
+                limit=_limit(params.get("limit", MAX_LIST_LIMIT), maximum=MAX_LIST_LIMIT),
                 cursor=params.get("cursor"),
             )
 
@@ -738,6 +1275,9 @@ class ResearchOwner:
             if self._scheduler is not None:
                 self._scheduler.join()
                 self._scheduler = None
+            if self._recovery_thread is not None:
+                self._recovery_thread.join()
+                self._recovery_thread = None
             if self._execution_pool is not None:
                 self._execution_pool.shutdown(wait=True, cancel_futures=False)
                 self._execution_pool = None
@@ -773,7 +1313,13 @@ def rpc_call(database_path: str | Path, method: str, params: dict[str, Any], *,
     try:
         try:
             connection.connect(str(endpoint))
-        except (FileNotFoundError, ConnectionRefusedError, TimeoutError, OSError) as exc:
+        except PermissionError as exc:
+            raise RpcOwnerSocketPermissionError(
+                f"OWNER_SOCKET_PERMISSION_DENIED: access to the owner socket at {endpoint} "
+                f"was denied ({exc.strerror})",
+                details={"socket": str(endpoint), "database": str(database), "errno": exc.errno},
+            ) from exc
+        except OSError as exc:
             raise RpcOwnerUnavailableError(
                 f"OWNER_UNAVAILABLE: no ResearchService owner is reachable at {endpoint}",
                 details={"socket": str(endpoint), "database": str(database)},

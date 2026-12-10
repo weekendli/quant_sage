@@ -1,0 +1,77 @@
+{% from "_macros.html" import status, hash %}
+{% macro render_preview(preview, preview_error, request, cursor_name='preview_cursor', title='当前页数值预览', study_id=None) -%}
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <span class="eyebrow">BOUNDED PREVIEW</span>
+        <h2>{{ title }}</h2>
+        <p class="muted">仅当前分页样本；不是全范围趋势、回测矩阵或自动填充后的宽表。</p>
+      </div>
+      {% if preview %}<span class="muted">{{ preview.rows|length }} rows · {{ preview.health_verification or 'verified' }}</span>{% endif %}
+    </div>
+    {% if preview_error %}
+      <div class="notice bad">
+        <strong>预览失败：{{ preview_error.code }}</strong>
+        <p>{{ preview_error }}</p>
+        <small>缺失或损坏的文件不会被旧缓存、零行或空表替代。</small>
+      </div>
+    {% elif not preview %}
+      <p class="muted">尚未请求数值预览。</p>
+    {% elif not preview.rows %}
+      <div class="empty-state compact">
+        <h2>当前页为 0 行</h2>
+        <p>零行是已完成的空结果，不等同于文件缺失、失败或未执行。</p>
+      </div>
+    {% else %}
+      <div class="table-wrap preview-table">
+        <table>
+          <thead>
+            <tr>{% for column in preview.columns %}<th>{{ column }}</th>{% endfor %}</tr>
+          </thead>
+          <tbody>
+            {% for row in preview.rows %}
+              <tr>
+                {% for column in preview.columns %}
+                  {% set value = row.get(column) %}
+                  <td>
+                    {% if column in ['event_time', 'available_time'] %}
+                      {{ value|datetime(timezone) if value is not none else 'null / 未知' }}
+                    {% elif column == 'result_id' %}
+                      <a href="/results/{{ value }}{% if study_id %}?study_id={{ study_id|urlencode }}{% endif %}"><code>{{ value }}</code></a>
+                    {% elif column == 'definition_hash' %}
+                      {{ hash(value) }}
+                    {% elif value is none %}
+                      <span class="null-value">null</span>
+                    {% else %}
+                      {{ value }}
+                    {% endif %}
+                  </td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% set links = preview|page_query_links(request, cursor_name=cursor_name) %}
+      <div class="pagination">
+        <span>{{ '已截断，继续读取下一页' if preview.truncated else '当前预览已到末尾' }}</span>
+        {% if links.next %}<a class="button secondary" href="{{ links.next }}">下一页 →</a>{% endif %}
+      </div>
+    {% endif %}
+    {% if preview and preview.result_metadata %}
+      <details>
+        <summary>Result 来源、split 与健康元数据（{{ preview.result_metadata|length }} 个唯一 ref）</summary>
+        <div class="result-meta-grid">
+          {% for item in preview.result_metadata %}
+            <article>
+              <code>{{ item.result_id }}</code>
+              <small>{{ item.source_ref }} · split {{ item.split_id or '未知' }}</small>
+              <small>{{ item.feature_ref }}</small>
+              <small>producer {{ item.producer_run_id }}</small>
+            </article>
+          {% endfor %}
+        </div>
+      </details>
+    {% endif %}
+  </section>
+{%- endmacro %}

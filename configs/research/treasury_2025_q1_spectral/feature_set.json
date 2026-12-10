@@ -1,0 +1,50 @@
+{
+  "schema_version": "feature_set_v1",
+  "feature_set_id": "treasury_spectral_inputs_v1",
+  "version": 1,
+  "name": "国债期货频谱研究：价格与质量诊断输入",
+  "description": "Supported Step03 inputs only. Complete spectral definitions are in features.json; no full-PSD template is installed by this configuration.",
+  "items": [
+    {
+      "item_id": "mid_now",
+      "alias": "mid_now",
+      "recipe": {
+        "template_ref": "l2_mid@2.0.0",
+        "step": 3,
+        "parameters": {}
+      }
+    },
+    {
+      "item_id": "tick_now",
+      "alias": "tick_now",
+      "recipe": {
+        "template_ref": "l2_tick_size@2.0.0",
+        "step": 3,
+        "parameters": {}
+      }
+    },
+    {
+      "item_id": "spread_now",
+      "alias": "spread_now",
+      "recipe": {
+        "template_ref": "l2_spread_ticks@2.0.0",
+        "step": 3,
+        "parameters": {}
+      }
+    },
+    {
+      "item_id": "quote_interval_now",
+      "alias": "quote_interval_now",
+      "recipe": {
+        "template_ref": "l2_quote_interarrival@2.0.0",
+        "step": 3,
+        "parameters": {}
+      }
+    }
+  ],
+  "created_by": {
+    "kind": "agent",
+    "id": "codex"
+  },
+  "change_reason": "Independent study for exploratory Fourier power and variance decomposition."
+}

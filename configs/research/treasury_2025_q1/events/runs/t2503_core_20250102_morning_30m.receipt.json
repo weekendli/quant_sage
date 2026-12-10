@@ -1,0 +1,78 @@
+{
+  "schema_version": "event_run_receipt_v1",
+  "completed_at": "2026-11-13T15:12:21.238907+00:00",
+  "request_file": "configs/research/treasury_2025_q1/events/runs/t2503_core_20250102_morning_30m.request.json",
+  "config_file": "configs/research/treasury_2025_q1/events/runs/t2503_core_20250102_morning_30m.yaml",
+  "request_key": "step6-base-core-t2503-20250102-morning-30m-v1",
+  "run_id": "run_event_7becb2d7f44665824297bc8a6f937a85",
+  "stage_run_id": "stage_event_7becb2d7f44665824297bc8a6f937a85",
+  "task_kind": "event",
+  "run_status": "COMPLETE",
+  "stage_status": "SUCCEEDED",
+  "dispatch_status": "DONE",
+  "dispatch_attempt": 1,
+  "scope": {
+    "instruments": [
+      "T2503"
+    ],
+    "session_filter": [
+      "CN_STOCK:2025-01-02:continuous_morning"
+    ],
+    "start": "2025-01-02T01:30:00+00:00",
+    "end": "2025-01-02T02:00:00+00:00"
+  },
+  "feature_set_ref": "treasury_low_redundancy_v1@2",
+  "selected_items": [
+    "spread_now",
+    "obi_touch_now",
+    "depth_level_now",
+    "quote_interval_now",
+    "obi_broad",
+    "coverage_stress",
+    "size_cost",
+    "price_move_fast",
+    "price_move_slow"
+  ],
+  "config_hash": "sha256:62e35b64ce7d5382e92357f9fd6c7235ec5e9fd6084534a3ef6eeee4d8b9cfbb",
+  "identity_hash": "sha256:61916c63db0f93aef52030f12d16b9ccff24a748df93f516d462b2d4260f4884",
+  "execution_identity_hash": "sha256:24b3fe823d11b23d006006daea2f530ea900c4b1b8028c3ed24f61d6a21aaae7",
+  "request_hash": "sha256:f2736136e892b466a132f9a6b3715d85c18e5f1468831287a88e2942767a6fbb",
+  "code_revision": "git:8d60afac46d456a15fd3785841ec706f22b7d84c+tree:sha256:983d459d4c785e8649383147eeb04c10a5cb8ac091b4bc629a31b19472b317d1",
+  "counts": {
+    "scores": 16200,
+    "triggers": 1075,
+    "episodes": 525,
+    "new_episodes": 525,
+    "left_truncated_episodes": 0,
+    "right_censored_episodes": 2
+  },
+  "artifact_hashes": {
+    "scores": "sha256:e7c7977bf2691a69575acffa92867d0cf79b6e8ec26708b2f6eaed2bb6eb7709",
+    "triggers": "sha256:575db8ff708875cf08b7484028e464ac14f5082842e38229a87e9a71a5cd098e",
+    "episodes": "sha256:05ceaaeaf01754c2c78996bc555b09223800e5d9aa00378875e6bd107bc12772",
+    "quality": "sha256:a533b585a2d4ef08aaccc5abec86fcd773b2b7d0bb9f1124794bb079682af29b",
+    "checkpoint": "sha256:961a5637dae2b9f3beb0e283bddd987603ed45d940843a1e9f027591d4c77ce1",
+    "manifest": "sha256:01f83252498b54c48df9f85d9ed73273387b31de3df01cf795dbfffdb8d736f7"
+  },
+  "quality_flags": [
+    "SOURCE_WARNINGS_PRESENT",
+    "availability_unverified",
+    "event_time_assumed_replay",
+    "input_health_unverified",
+    "research_only"
+  ],
+  "temporary_workspace": "/tmp/qs-step6-base-run.RKhrYz",
+  "execution_isolation": {
+    "temporary_registry_copy": true,
+    "temporary_owner_used": true,
+    "production_registry_modified": false,
+    "production_owner_touched": false
+  },
+  "does_not_claim": [
+    "threshold calibration",
+    "market significance",
+    "predictive validity",
+    "real-time availability",
+    "tradability"
+  ]
+}

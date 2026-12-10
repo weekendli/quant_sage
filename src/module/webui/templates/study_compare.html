@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status, hash %}
+{% from "_result_preview.html" import render_preview %}
+{% block content %}
+<header class="detail-header">
+  <div>
+    <a class="back-link" href="/studies/{{ study.study_id }}?tab=results&revision={{ study.revision }}&tz={{ timezone_key }}">← Study Results</a>
+    <span class="eyebrow">FEATURESET COMPARISON</span>
+    <h1>{{ study.name or study.study_id }} · 集合对照</h1>
+    <p>按 feature_ref + definition_hash 对照；不按名称合并，不自动构造可回测宽表。</p>
+  </div>
+  <div class="detail-status">{{ status(study.status) }}<span>revision {{ study.revision }}</span></div>
+</header>
+
+<section class="panel">
+  <form method="get" action="/studies/{{ study.study_id }}/compare" class="filter-grid" data-loading-form>
+    <input type="hidden" name="revision" value="{{ study.revision }}">
+    <input type="hidden" name="tz" value="{{ timezone_key }}">
+    <label><span>左侧 frozen FeatureSet</span>
+      <select name="left" required>
+        <option value="">请选择</option>
+        {% for ref in study.feature_set_refs %}<option value="{{ ref }}" {{ 'selected' if ref == left_ref else '' }}>{{ ref }}</option>{% endfor %}
+      </select>
+    </label>
+    <label><span>右侧 frozen FeatureSet</span>
+      <select name="right" required>
+        <option value="">请选择</option>
+        {% for ref in study.feature_set_refs %}<option value="{{ ref }}" {{ 'selected' if ref == right_ref else '' }}>{{ ref }}</option>{% endfor %}
+      </select>
+    </label>
+    <label><span>DataSource</span>
+      <select name="source" required>
+        <option value="">请选择</option>
+        {% for ref in study.source_refs %}<option value="{{ ref }}" {{ 'selected' if ref == source_ref else '' }}>{{ ref }}</option>{% endfor %}
+      </select>
+    </label>
+    <label><span>真实合约</span><input name="instrument" value="{{ scope.get('instruments', [])|join(', ') }}" required></label>
+    <label><span>Start（带时区）</span><input name="start" value="{{ scope.get('start', '') }}" required></label>
+    <label><span>End（不含）</span><input name="end" value="{{ scope.get('end', '') }}" required></label>
+    <label><span>交易日（可选，逗号分隔）</span><input name="trade_date" value="{{ scope.get('trade_dates', [])|join(', ') }}"></label>
+    <label><span>Session（可选，逗号分隔）</span><input name="session" value="{{ scope.get('session_filter', [])|join(', ') }}"></label>
+    <label class="checkbox-field">
+      <input type="checkbox" name="verify" value="1" {{ 'checked' if request.query_params.get('verify') in ['1', 'true'] else '' }}>
+      <span>显式校验文件健康</span>
+    </label>
+    <div class="form-actions"><button class="button" type="submit">比较集合</button></div>
+  </form>
+</section>
+
+{% if selection_reasons %}
+  <section class="notice warn">
+    <strong>需要补充比较上下文</strong>
+    <ul>{% for reason in selection_reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
+  </section>
+{% endif %}
+
+{% if comparison %}
+  <section class="metric-grid">
+    <article class="metric-card"><span>共同定义</span><strong>{{ comparison.common_definitions|length }}</strong><small>{{ comparison.left.feature_set_ref }} ∩ {{ comparison.right.feature_set_ref }}</small></article>
+    <article class="metric-card"><span>仅左侧</span><strong>{{ comparison.left_only|length }}</strong><small>removed on right</small></article>
+    <article class="metric-card"><span>仅右侧</span><strong>{{ comparison.right_only|length }}</strong><small>added on right</small></article>
+    <article class="metric-card"><span>联合 result refs</span><strong>{{ comparison.joint_result_refs|length }}</strong><small>按 result_id 去重</small></article>
+    <article class="metric-card"><span>范围</span><strong>{{ comparison.scope|scope_label }}</strong><small>{{ comparison.health_verification }}</small></article>
+  </section>
+
+  <div class="grid three definition-columns">
+    {% for title, rows, tone in [
+      ('共同定义', comparison.common_definitions, 'shared'),
+      ('仅左侧', comparison.left_only, 'left'),
+      ('仅右侧', comparison.right_only, 'right')
+    ] %}
+      <article class="panel definition-panel {{ tone }}">
+        <div class="panel-head"><h2>{{ title }}</h2><span class="muted">{{ rows|length }}</span></div>
+        {% for row in rows %}
+          <div class="definition-row">
+            <a href="/features/{{ row.feature_ref }}"><code>{{ row.feature_ref }}</code></a>
+            {{ hash(row.definition_hash) }}
+            {% for ref in row.references %}<small>{{ ref.item_id }} / {{ ref.output_id or 'output' }} · {{ ref.alias }}</small>{% endfor %}
+          </div>
+        {% else %}<p class="muted">无</p>{% endfor %}
+      </article>
+    {% endfor %}
+  </div>
+
+  <section class="grid two">
+    {% for side_label, side in [('左侧', comparison.left), ('右侧', comparison.right)] %}
+      <article class="panel">
+        <div class="panel-head">
+          <div><span class="eyebrow">{{ side_label }}</span><h2><code>{{ side.feature_set_ref }}</code></h2></div>
+          <span>{{ side.result_refs|length }} result refs</span>
+        </div>
+        {% for group in side.coverage_groups %}
+          <div class="coverage-group">
+            <strong>{{ group.source_ref }} · split {{ group.split_label }}</strong>
+            <span>{{ group.status_counts|tojson }}</span>
+            {% for target in group.targets %}
+              <div class="coverage-row">
+                <span><code>{{ target.feature_ref }}</code><small>{{ target.definition_hash|truncate(20) }}</small></span>
+                {{ status(target.status) }}
+                <small>{{ target.processed_intervals|length }}/{{ target.requested_intervals|length }} intervals · {{ target.result_refs|length }} refs</small>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}<p class="muted">没有 coverage target。</p>{% endfor %}
+      </article>
+    {% endfor %}
+  </section>
+
+  {% if comparison.result_metadata_truncated %}
+    <div class="notice warn">
+      <strong>Result 元数据已截断</strong>
+      <span>当前对照超过 100 个唯一 refs；未返回 split 元数据的 target 保持 unknown。</span>
+    </div>
+  {% endif %}
+
+  <div class="notice">
+    <strong>联合预览</strong>
+    <span>只并列显示唯一 result_id 的长表行；source/split 保留在 metadata，不做跨 source/split 互换或补齐。</span>
+    <a class="button secondary"
+       href="{{ request.url.include_query_params(preview='1') }}">读取当前联合页</a>
+  </div>
+  {{ render_preview(preview, preview_error, request, title='联合长表预览', study_id=study.study_id) }}
+  {% if comparison.result_metadata_truncated %}
+    <div class="notice warn">Result 元数据只展示前 100 个唯一引用；联合预览仍由服务器执行 100 refs 上限检查。</div>
+  {% endif %}
+{% endif %}
+{% endblock %}

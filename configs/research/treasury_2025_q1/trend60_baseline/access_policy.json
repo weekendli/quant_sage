@@ -1,0 +1,13 @@
+{
+  "schema_version": "access_policy_v1",
+  "access_policy_id": "treasury_2025_q1_trend60_baseline",
+  "allowed_uses": [
+    "research"
+  ],
+  "split_refs": [
+    {
+      "uri": "file:///data/src/quant_sage/configs/research/treasury_2025_q1/trend60_baseline/split.walk_forward.json",
+      "content_hash": "sha256:5d65139b748a6d4802ae60f552397e1076123d839ad4901d0cbf05aa6f4f5497"
+    }
+  ]
+}
